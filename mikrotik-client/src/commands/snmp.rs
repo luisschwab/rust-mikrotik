@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `RouterOS` SNMP print command paths.
 
 /// `RouterOS` print command `/snmp/print`.

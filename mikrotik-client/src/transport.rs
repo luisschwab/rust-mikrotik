@@ -1,7 +1,10 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Tokio transport for the sans-IO `RouterOS` protocol state machines.
 
 use core::fmt;
 use core::result;
+use std::io;
 use std::sync::Arc;
 
 use mikrotik_proto2::Connection;
@@ -10,11 +13,13 @@ use mikrotik_proto2::handshake::Handshaking;
 use rustls::ClientConfig;
 use rustls::DigitallySignedStruct;
 use rustls::Error as RustlsError;
+use rustls::RootCertStore;
 use rustls::SignatureScheme;
 use rustls::client::danger::HandshakeSignatureValid;
 use rustls::client::danger::ServerCertVerified;
 use rustls::client::danger::ServerCertVerifier;
 use rustls::crypto::CryptoProvider;
+use rustls::crypto::ring;
 use rustls::pki_types::CertificateDer;
 use rustls::pki_types::ServerName;
 use rustls::pki_types::UnixTime;
@@ -24,7 +29,9 @@ use tokio::io::AsyncWrite;
 use tokio::io::AsyncWriteExt;
 use tokio::net::TcpStream;
 use tokio_rustls::TlsConnector;
+use webpki_roots::TLS_SERVER_ROOTS;
 
+use crate::TlsPolicy;
 use crate::builder::ClientBuilder;
 use crate::builder::Protocol;
 use crate::error::Error;
@@ -41,9 +48,19 @@ pub(crate) struct Session {
     pub(crate) stream: Box<dyn AsyncStream>,
     /// Sans-IO connection state machine.
     pub(crate) connection: Connection,
+    /// Reuse one read buffer across replies and keep it out of nested command futures.
+    pub(crate) buffer: Box<[u8]>,
 }
 
 impl Session {
+    /// Attach an authenticated connection to its stream.
+    pub(crate) fn new(stream: Box<dyn AsyncStream>, connection: Connection) -> Self {
+        Self {
+            stream,
+            connection,
+            buffer: vec![0; 8192].into_boxed_slice(),
+        }
+    }
     /// Connect to a `RouterOS` API endpoint and complete login.
     pub(crate) async fn connect(config: &ClientBuilder) -> Result<Self> {
         let stream = connect_stream(config).await?;
@@ -61,29 +78,17 @@ impl fmt::Debug for Session {
 
 /// Open the configured TCP or TLS stream.
 async fn connect_stream(config: &ClientBuilder) -> Result<Box<dyn AsyncStream>> {
+    let tcp_stream = TcpStream::connect(config.socket_address()).await?;
+    tcp_stream.set_nodelay(true)?;
     match config.protocol {
-        Protocol::Api => {
-            let tcp_stream = TcpStream::connect(config.socket_address()).await?;
-            tcp_stream.set_nodelay(true)?;
-            let stream: Box<dyn AsyncStream> = Box::new(tcp_stream);
-            Ok(stream)
-        }
+        Protocol::Api => Ok(Box::new(tcp_stream)),
         Protocol::ApiSsl => {
-            let tcp_stream = TcpStream::connect(config.socket_address()).await?;
-            tcp_stream.set_nodelay(true)?;
-            let connector = TlsConnector::from(insecure_client_config());
-            let server_name = ServerName::try_from("mikrotik").expect("\"mikrotik\" is a valid DNS name");
-            let stream = connector.connect(server_name, tcp_stream).await?;
-            let stream: Box<dyn AsyncStream> = Box::new(stream);
-            Ok(stream)
+            let connector = TlsConnector::from(tls_client_config(config));
+            let server_name = ServerName::try_from(config.host.clone())
+                .map_err(|error| Error::Tls(io::Error::new(io::ErrorKind::InvalidInput, error)))?;
+            let stream = connector.connect(server_name, tcp_stream).await.map_err(Error::Tls)?;
+            Ok(Box::new(stream))
         }
-        Protocol::Ssh => Err(Error::UnsupportedProtocol("ssh")),
-        Protocol::Telnet => Err(Error::UnsupportedProtocol("telnet")),
-        Protocol::Ftp => Err(Error::UnsupportedProtocol("ftp")),
-        Protocol::Http => Err(Error::UnsupportedProtocol("http")),
-        Protocol::Https => Err(Error::UnsupportedProtocol("https")),
-        Protocol::WinBox => Err(Error::UnsupportedProtocol("winbox")),
-        Protocol::MacTelnet => Err(Error::UnsupportedProtocol("mac-telnet")),
     }
 }
 
@@ -109,7 +114,7 @@ async fn login(mut stream: Box<dyn AsyncStream>, config: &ClientBuilder) -> Resu
         }
     };
 
-    Ok(Session { stream, connection })
+    Ok(Session::new(stream, connection))
 }
 
 /// Write all pending login handshake transmissions.
@@ -159,28 +164,54 @@ impl ServerCertVerifier for NoVerifier {
     }
 }
 
-/// Build a TLS client configuration matching `RouterOS` API-SSL's local-test needs.
-fn insecure_client_config() -> Arc<ClientConfig> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+/// Build the selected trust store without implicitly adding public roots to a private policy.
+fn trusted_roots(builder: &ClientBuilder) -> RootCertStore {
+    let public = TLS_SERVER_ROOTS.iter();
+    match builder.tls_policy() {
+        TlsPolicy::Verify => RootCertStore::from_iter(public.cloned()),
+        TlsPolicy::VerifyWith(cas) => RootCertStore::from_iter(public.chain(cas.anchors()).cloned()),
+        TlsPolicy::VerifyOnly(cas) => RootCertStore::from_iter(cas.anchors().iter().cloned()),
+        TlsPolicy::Insecure => RootCertStore::empty(),
+    }
+}
+
+/// Keep the unverified test configuration separate from normal connections.
+fn tls_client_config(builder: &ClientBuilder) -> Arc<ClientConfig> {
+    #[allow(
+        deprecated,
+        reason = "rustls 0.23.48 deprecated ring for lack of post-quantum support. The client explicitly selects ring."
+    )]
+    let provider = Arc::new(ring::default_provider());
 
     let config = ClientConfig::builder_with_provider(Arc::clone(&provider))
         .with_safe_default_protocol_versions()
-        .expect("the ring provider supports rustls default protocol versions")
-        .dangerous()
-        .with_custom_certificate_verifier(Arc::new(NoVerifier(provider)))
-        .with_no_client_auth();
+        .expect("the ring provider supports rustls default protocol versions");
+    let config = match builder.tls_policy() {
+        TlsPolicy::Verify | TlsPolicy::VerifyWith(_) | TlsPolicy::VerifyOnly(_) => {
+            config.with_root_certificates(trusted_roots(builder))
+        }
+        TlsPolicy::Insecure => config
+            .dangerous()
+            .with_custom_certificate_verifier(Arc::new(NoVerifier(provider))),
+    }
+    .with_no_client_auth();
 
     Arc::new(config)
 }
 
 #[cfg(test)]
 mod tests {
+    use core::time::Duration;
+
     use mikrotik_proto2::codec;
     use mikrotik_proto2::codec::Decode;
     use mikrotik_proto2::word::Word;
     use mikrotik_types::target::Credentials;
+    use rustls::client::WebPkiServerVerifier;
+    use rustls::pki_types::pem::PemObject as _;
 
     use super::*;
+    use crate::TrustedCas;
 
     fn config(protocol: Protocol) -> ClientBuilder {
         ClientBuilder::new(
@@ -220,24 +251,6 @@ mod tests {
         }
         codec::encode_terminator(&mut data);
         data
-    }
-
-    #[tokio::test]
-    async fn unsupported_transport_protocols_fail_before_network_io() {
-        for (protocol, expected) in [
-            (Protocol::Ssh, "ssh"),
-            (Protocol::Telnet, "telnet"),
-            (Protocol::Ftp, "ftp"),
-            (Protocol::Http, "http"),
-            (Protocol::Https, "https"),
-            (Protocol::WinBox, "winbox"),
-            (Protocol::MacTelnet, "mac-telnet"),
-        ] {
-            assert!(matches!(
-                connect_stream(&config(protocol)).await,
-                Err(Error::UnsupportedProtocol(value)) if value == expected
-            ));
-        }
     }
 
     #[tokio::test]
@@ -316,14 +329,94 @@ mod tests {
             },
         )
         .with_port(port);
-        assert!(connect_stream(&tls).await.is_err());
+        assert!(matches!(connect_stream(&tls).await, Err(Error::Tls(_))));
         server.await.unwrap();
+    }
+
+    const CA: &[u8] = include_bytes!("../tests/fixtures/router-ca.pem");
+    const ROUTER: &[u8] = include_bytes!("../tests/fixtures/router.pem");
+
+    #[test]
+    fn private_ca_is_scoped_to_the_client_and_preserves_hostname_checks() {
+        let defaults = config(Protocol::ApiSsl);
+        let pem = defaults
+            .clone()
+            .with_tls_policy(TlsPolicy::Insecure)
+            .with_trusted_ca_pem(CA)
+            .unwrap();
+        let der = CertificateDer::from_pem_slice(CA).unwrap();
+        assert_eq!(pem, defaults.clone().with_trusted_ca_der(&der).unwrap());
+        assert!(matches!(pem.tls_policy(), TlsPolicy::VerifyWith(_)));
+        let reset = pem
+            .clone()
+            .with_tls_policy(TlsPolicy::Insecure)
+            .with_tls_policy(TlsPolicy::Verify);
+        assert_eq!(reset, defaults);
+        assert_eq!(trusted_roots(&pem).len(), TLS_SERVER_ROOTS.len() + 1);
+
+        let router = CertificateDer::from_pem_slice(ROUTER).unwrap();
+        // 2027-01-01 falls within the fixture certificate's validity period.
+        let now = UnixTime::since_unix_epoch(Duration::from_secs(1_798_761_600));
+        let verify = |builder: &ClientBuilder, name: &'static str| {
+            let verifier = WebPkiServerVerifier::builder_with_provider(
+                Arc::new(trusted_roots(builder)),
+                Arc::clone(tls_client_config(builder).crypto_provider()),
+            )
+            .build()
+            .unwrap();
+            verifier.verify_server_cert(&router, &[], &ServerName::try_from(name).unwrap(), &[], now)
+        };
+        assert!(verify(&defaults, "router.example.test").is_err());
+        verify(&pem, "router.example.test").unwrap();
+        assert!(verify(&pem, "other.example.test").is_err());
+    }
+
+    #[test]
+    fn private_only_policy_never_imports_public_roots() {
+        let cas = TrustedCas::from_pem(CA).unwrap();
+        let private = config(Protocol::ApiSsl).with_tls_policy(TlsPolicy::VerifyOnly(cas.clone()));
+        assert_eq!(trusted_roots(&private).roots, cas.anchors());
+
+        let der = CertificateDer::from_pem_slice(CA).unwrap();
+        let extended = private
+            .with_trusted_ca_der(&der)
+            .unwrap()
+            .with_trusted_ca_pem(CA)
+            .unwrap();
+        assert!(matches!(extended.tls_policy(), TlsPolicy::VerifyOnly(_)));
+        let roots = trusted_roots(&extended);
+        assert_eq!(roots.len(), 3);
+        assert!(roots.roots.iter().all(|root| cas.anchors().contains(root)));
+
+        let public = extended.with_tls_policy(TlsPolicy::Verify);
+        assert_eq!(trusted_roots(&public).roots, TLS_SERVER_ROOTS);
+    }
+
+    #[test]
+    fn ca_bundles_accumulate_and_reject_invalid_input() {
+        let builder = config(Protocol::ApiSsl);
+        let bundle = [CA, CA].concat();
+        assert_eq!(
+            builder.clone().with_trusted_ca_pem(&bundle).unwrap(),
+            builder
+                .clone()
+                .with_trusted_ca_pem(CA)
+                .unwrap()
+                .with_trusted_ca_pem(CA)
+                .unwrap()
+        );
+        let bad = b"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n";
+        for input in [b"".as_slice(), b"not PEM", &[CA, bad].concat()] {
+            assert!(matches!(builder.clone().with_trusted_ca_pem(input), Err(Error::Tls(_))));
+        }
+        assert!(builder.with_trusted_ca_der(b"invalid").is_err());
+        assert!(config(Protocol::Api).with_trusted_ca_pem(CA).is_err());
     }
 
     #[test]
     fn insecure_tls_config_supports_routeros_signature_schemes() {
-        let provider = Arc::new(rustls::crypto::ring::default_provider());
-        let verifier = NoVerifier(Arc::clone(&provider));
+        let config = tls_client_config(&config(Protocol::ApiSsl).with_tls_policy(TlsPolicy::Insecure));
+        let verifier = NoVerifier(Arc::clone(config.crypto_provider()));
         assert!(!verifier.supported_verify_schemes().is_empty());
         assert!(
             verifier
@@ -332,12 +425,11 @@ mod tests {
                     &[],
                     &ServerName::try_from("mikrotik").unwrap(),
                     &[],
-                    UnixTime::since_unix_epoch(core::time::Duration::ZERO),
+                    UnixTime::since_unix_epoch(Duration::ZERO),
                 )
                 .is_ok()
         );
 
-        let config = insecure_client_config();
         assert!(
             !config
                 .crypto_provider()

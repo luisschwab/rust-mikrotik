@@ -1,19 +1,13 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! # `MikroTik` Client
 //!
 //! `RouterOS` API client for interfacing with `MikroTik` devices.
 //!
 //! ## Protocol Support
 //!
-//! This client has support for the following protocols:
-//! - [x] API
-//! - [x] API SSL
-//! - [ ] SSH
-//! - [ ] Telnet
-//! - [ ] MAC Telnet
-//! - [ ] FTP
-//! - [ ] HTTP
-//! - [ ] HTTPS
-//! - [ ] `WinBox`
+//! API-SSL verifies the server name and certificate chain by default. Select
+//! [`Protocol::Api`] only for explicitly trusted plaintext connections.
 //!
 //! This crate uses the sans-IO `mikrotik-proto2` protocol implementation with a
 //! Tokio transport, then exposes raw command execution and typed print commands
@@ -22,16 +16,16 @@
 //! ## Usage
 //!
 //! ```rust,no_run
-//! use mikrotik_client::builder::ClientBuilder;
-//! use mikrotik_client::builder::Protocol;
-//! use mikrotik_client::client::Client;
+//! use mikrotik_client::Client;
+//! use mikrotik_client::ClientBuilder;
+//! use mikrotik_client::Protocol;
 //! use mikrotik_client::commands;
 //! use mikrotik_client::types::target::Credentials;
 //!
-//! # async fn example() -> mikrotik_client::error::Result<()> {
+//! # async fn example() -> mikrotik_client::Result<()> {
 //! let client = Client::connect(ClientBuilder::new(
-//!     "10.21.21.1",
-//!     Protocol::Api,
+//!     "router.example.com",
+//!     Protocol::ApiSsl,
 //!     Credentials {
 //!         username: "admin".to_owned(),
 //!         password: Some("password".to_owned()),
@@ -52,11 +46,28 @@
 //! # }
 //! ```
 
-pub mod builder;
-pub mod client;
+mod builder;
+mod client;
 pub mod commands;
-pub mod error;
+mod error;
 pub mod print;
+mod tls;
 mod transport;
 
+pub use builder::API_PORT;
+pub use builder::API_SSL_PORT;
+pub use builder::ClientBuilder;
+pub use builder::Protocol;
+pub use client::AuditedRows;
+pub use client::BinaryCallResult;
+pub use client::Client;
+pub use client::RawCallResult;
+pub use client::RawStreamSample;
+pub use client::RowFieldAudit;
+pub use client::StreamTermination;
+pub use error::DecodeError;
+pub use error::Error;
+pub use error::Result;
 pub use mikrotik_types as types;
+pub use tls::TlsPolicy;
+pub use tls::TrustedCas;

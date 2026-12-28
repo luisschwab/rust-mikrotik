@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Execute one raw `RouterOS` API command and print returned rows.
 //!
 //! Usage:
@@ -12,10 +14,10 @@
 use std::env;
 use std::process;
 
-use mikrotik_client::builder::ClientBuilder;
-use mikrotik_client::builder::Protocol;
-use mikrotik_client::client::Client;
-use mikrotik_client::error::Result;
+use mikrotik_client::Client;
+use mikrotik_client::ClientBuilder;
+use mikrotik_client::Protocol;
+use mikrotik_client::Result;
 use mikrotik_client::types::target::Credentials;
 use mikrotik_common::redaction::redact_command_row;
 

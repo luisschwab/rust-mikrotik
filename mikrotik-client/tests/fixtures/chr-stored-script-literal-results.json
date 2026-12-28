@@ -1,0 +1,170 @@
+[
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "no such command (:error; line 1)"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "permission denied"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "permission denied (:error; line 1)"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown command"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "unknown command (:error; line 1)"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "operation not permitted"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "operation not permitted (:error; line 1)"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "permission denied"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/run",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "operation not permitted"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter"
+      }
+    ],
+    "version": "6.49.22"
+  }
+]

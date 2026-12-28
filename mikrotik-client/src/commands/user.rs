@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `RouterOS` user print command paths.
 
 /// `RouterOS` print command `/user/active/print`.
@@ -18,6 +20,9 @@ const USER_USER_SETTINGS_PRINT: &str = "/user/settings/print";
 /// `RouterOS` print command `/user/ssh-keys/print`.
 const USER_SSH_KEY_PRINT: &str = "/user/ssh-keys/print";
 
+/// `RouterOS` private user-key metadata endpoint.
+const USER_SSH_PRIVATE_KEY_PRINT: &str = "/user/ssh-keys/private/print";
+
 /// `RouterOS` print commands in this command family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum User {
@@ -25,6 +30,8 @@ pub enum User {
     ActiveUser,
     /// `RouterOS` print command.
     SshKey,
+    /// Private SSH key metadata; the endpoint does not expose key material.
+    SshPrivateKey,
     /// `RouterOS` print command.
     User,
     /// `RouterOS` print command.
@@ -40,6 +47,7 @@ impl User {
     pub const ALL: &[Self] = &[
         Self::ActiveUser,
         Self::SshKey,
+        Self::SshPrivateKey,
         Self::User,
         Self::UserAaa,
         Self::UserGroup,
@@ -51,6 +59,7 @@ impl User {
         match self {
             Self::ActiveUser => USER_ACTIVE_USER_PRINT,
             Self::SshKey => USER_SSH_KEY_PRINT,
+            Self::SshPrivateKey => USER_SSH_PRIVATE_KEY_PRINT,
             Self::User => USER_USER_PRINT,
             Self::UserAaa => USER_USER_AAA_PRINT,
             Self::UserGroup => USER_USER_GROUP_PRINT,

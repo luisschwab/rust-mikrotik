@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `RouterOS` IP and IPv6 print command paths.
 
 /// `RouterOS` print command `/ip/address/print`.
@@ -135,6 +137,166 @@ const IP_VRF_PRINT: &str = "/ip/vrf/print";
 /// `RouterOS` print commands in this command family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Ip {
+    /// `/ip/accounting/print`.
+    IpAccounting,
+    /// `/ip/accounting/uncounted/print`.
+    IpAccountingUncounted,
+    /// `/ip/accounting/web-access/print`.
+    IpAccountingWebAccess,
+    /// `/ip/packing/print`.
+    IpPacking,
+    /// `/ip/socksify/print`.
+    Socksify,
+    /// `/ip/reverse-proxy/print`.
+    ReverseProxy,
+    /// `/ip/route/cache/print`.
+    IpRouteCache,
+    /// `/ip/route/nexthop/print`.
+    IpRouteNexthop,
+    /// `RouterOS` 6 `/ip/route/rule/print`.
+    IpRouteRuleV6,
+    /// `RouterOS` 6 `/ip/route/vrf/print`.
+    IpRouteVrfV6,
+    /// `/ip/hotspot/walled-garden/ip/print`.
+    HotspotWalledGardenIpRule,
+    /// `/ip/dhcp-server/matcher/print`.
+    DhcpServerMatcher,
+    /// `/ip/dhcp-server/vendor-class-id/print`.
+    DhcpServerVendorClassId,
+    /// `/ip/nat-pmp/interfaces/print`.
+    NatPmpInterface,
+    /// `/ip/proxy/direct/print`.
+    ProxyDirectRule,
+    /// `/ip/proxy/connections/print` runtime connections.
+    ProxyConnection,
+    /// `/ip/socks/connections/print` runtime connections.
+    SocksConnection,
+    /// `/ip/proxy/cache/print` cache policy rules.
+    ProxyCacheRule,
+    /// `/ip/socks/users/print`.
+    SocksUser,
+    /// `/ip/hotspot/print`.
+    HotspotServer,
+    /// `/ip/ipsec/identity/print`.
+    IpsecIdentity,
+    /// `/ip/tftp/print`.
+    TftpRule,
+    /// `/ipv6/firewall/address-list/print`.
+    Ipv6FirewallAddressList,
+    /// `/ipv6/dhcp-client/print`.
+    Ipv6DhcpClient,
+    /// `/ipv6/dhcp-client/option/print`.
+    Ipv6DhcpClientOption,
+    /// `/ipv6/dhcp-server/print`.
+    Ipv6DhcpServer,
+    /// `/ipv6/dhcp-server/binding/print`.
+    Ipv6DhcpServerBinding,
+    /// `/ipv6/dhcp-server/option/print`.
+    Ipv6DhcpServerOption,
+    /// `/ipv6/dhcp-server/option/sets/print`.
+    Ipv6DhcpServerOptionSet,
+    /// `/ipv6/dhcp-relay/print`.
+    Ipv6DhcpRelay,
+    /// `/ipv6/firewall/filter/print`.
+    Ipv6FirewallFilter,
+    /// `/ipv6/firewall/connection/print`.
+    Ipv6FirewallConnection,
+    /// `/ipv6/firewall/mangle/print`.
+    Ipv6FirewallMangle,
+    /// `/ipv6/firewall/nat/print`.
+    Ipv6FirewallNat,
+    /// `/ipv6/firewall/raw/print`.
+    Ipv6FirewallRaw,
+    /// `/ipv6/pool/print`.
+    Ipv6Pool,
+    /// `/ip/dhcp-server/alert/print`.
+    DhcpServerAlert,
+    /// `/ip/dhcp-server/option/sets/print`.
+    DhcpServerOptionSet,
+    /// `/ip/hotspot/walled-garden/print`.
+    HotspotWalledGarden,
+    /// `/ip/proxy/access/print`.
+    ProxyAccess,
+    /// `/ip/socks/access/print`.
+    SocksAccess,
+    /// `/ip/upnp/interfaces/print`.
+    UpnpInterface,
+    /// `/ip/dhcp-server/option/print`.
+    DhcpServerOption,
+    /// `/ip/hotspot/ip-binding/print`.
+    HotspotIpBinding,
+    /// `/ip/traffic-flow/target/print`.
+    TrafficFlowTarget,
+    /// `/ip/dhcp-relay/print`.
+    DhcpRelay,
+    /// `/ip/firewall/layer7-protocol/print`.
+    FirewallLayer7Protocol,
+    /// `/ip/cloud/advanced/print`.
+    IpCloudAdvanced,
+    /// `/ip/cloud/back-to-home-file/settings/print`.
+    IpCloudBackToHomeFileSettings,
+    /// `/ip/dhcp-server/config/print`.
+    IpDhcpServerConfig,
+    /// `/ip/hotspot/service-port/print`.
+    IpHotspotServicePort,
+    /// `/ip/ipsec/key/qkd/print`.
+    IpIpsecKeyQkd,
+    /// Stored RSA key metadata.
+    IpsecRsaKey,
+    /// Legacy stored RSA key metadata.
+    LegacyIpsecRsaKey,
+    /// Stored preshared keys.
+    IpsecPskKey,
+    /// `/ip/ipsec/policy/group/print`.
+    IpIpsecPolicyGroup,
+    /// `/ip/media/settings/print`.
+    IpMediaSettings,
+    /// `/ip/proxy/inserts/print`.
+    IpProxyInserts,
+    /// `/ip/proxy/lookups/print`.
+    IpProxyLookups,
+    /// `/ip/proxy/refreshes/print`.
+    IpProxyRefreshes,
+    /// `/ip/service/webserver/print`.
+    IpServiceWebserver,
+    /// `/ip/smb/users/print`.
+    IpSmbUsers,
+    /// `/ip/tftp/settings/print`.
+    IpTftpSettings,
+    /// `/ip/traffic-flow/ipfix/print`.
+    IpTrafficFlowIpfix,
+    /// `/ipv6/dhcp-relay/option/print`.
+    Ipv6DhcpRelayOption,
+    /// `/ipv6/nd/prefix/default/print`.
+    Ipv6NdPrefixDefault,
+    /// `/ipv6/nd/prefix/print`.
+    Ipv6NdPrefix,
+    /// `/ipv6/nd/proxy/print`.
+    Ipv6NdProxy,
+    /// `/ipv6/nd/settings/print`.
+    Ipv6NdSettings,
+    /// `/ip/dns/cache/all/print`.
+    DnsCacheAllEntry,
+    /// `/ip/dhcp-client/option/print`.
+    DhcpClientOption,
+    /// `/ip/ipsec/mode-config/print`.
+    IpsecModeConfig,
+    /// `/ip/ipsec/settings/print`.
+    IpsecSettings,
+    /// `/ip/hotspot/user/profile/print`.
+    HotspotUserProfile,
+    /// `RouterOS` print command `/ip/ipsec/peer/print`.
+    IpsecPeer,
+    /// `RouterOS` print command `/ip/dns/static/print`.
+    DnsStaticEntry,
+    /// `RouterOS` print command `/ip/dns/adlist/print`.
+    DnsAdlist,
+    /// `/ip/dns/forwarders/print`.
+    DnsForwarder,
+    /// `/ip/kid-control/print`.
+    KidControl,
+    /// `/ip/kid-control/device/print`.
+    KidControlDevice,
     /// `RouterOS` print command.
     Address,
     /// `RouterOS` print command.
@@ -165,6 +327,8 @@ pub enum Ip {
     FirewallRuleNat,
     /// `RouterOS` print command.
     FirewallRuleRaw,
+    /// `/ip/firewall/calea/print`.
+    FirewallCaleaRule,
     /// `RouterOS` print command.
     FirewallServicePort,
     /// `RouterOS` print command.
@@ -185,6 +349,10 @@ pub enum Ip {
     IpSettings,
     /// `RouterOS` print command.
     IpsecPolicy,
+    /// Live phase-one peers.
+    IpsecActivePeer,
+    /// Installed phase-two security associations.
+    IpsecInstalledSa,
     /// `RouterOS` print command.
     IpsecProfile,
     /// `RouterOS` print command.
@@ -228,6 +396,86 @@ pub enum Ip {
 impl Ip {
     /// All command variants in generated order.
     pub const ALL: &[Self] = &[
+        Self::IpAccounting,
+        Self::IpAccountingUncounted,
+        Self::IpAccountingWebAccess,
+        Self::IpPacking,
+        Self::Socksify,
+        Self::ReverseProxy,
+        Self::IpRouteCache,
+        Self::IpRouteNexthop,
+        Self::IpRouteRuleV6,
+        Self::IpRouteVrfV6,
+        Self::HotspotWalledGardenIpRule,
+        Self::DhcpServerMatcher,
+        Self::DhcpServerVendorClassId,
+        Self::NatPmpInterface,
+        Self::ProxyDirectRule,
+        Self::ProxyConnection,
+        Self::SocksConnection,
+        Self::ProxyCacheRule,
+        Self::SocksUser,
+        Self::HotspotServer,
+        Self::IpsecIdentity,
+        Self::TftpRule,
+        Self::Ipv6FirewallAddressList,
+        Self::Ipv6DhcpClient,
+        Self::Ipv6DhcpClientOption,
+        Self::Ipv6DhcpServer,
+        Self::Ipv6DhcpServerBinding,
+        Self::Ipv6DhcpServerOption,
+        Self::Ipv6DhcpServerOptionSet,
+        Self::Ipv6DhcpRelay,
+        Self::Ipv6FirewallFilter,
+        Self::Ipv6FirewallConnection,
+        Self::Ipv6FirewallMangle,
+        Self::Ipv6FirewallNat,
+        Self::Ipv6FirewallRaw,
+        Self::Ipv6Pool,
+        Self::DhcpServerAlert,
+        Self::DhcpServerOptionSet,
+        Self::HotspotWalledGarden,
+        Self::ProxyAccess,
+        Self::SocksAccess,
+        Self::UpnpInterface,
+        Self::DhcpServerOption,
+        Self::HotspotIpBinding,
+        Self::TrafficFlowTarget,
+        Self::DhcpRelay,
+        Self::FirewallLayer7Protocol,
+        Self::IpCloudAdvanced,
+        Self::IpCloudBackToHomeFileSettings,
+        Self::IpDhcpServerConfig,
+        Self::IpHotspotServicePort,
+        Self::IpIpsecKeyQkd,
+        Self::IpsecRsaKey,
+        Self::LegacyIpsecRsaKey,
+        Self::IpsecPskKey,
+        Self::IpIpsecPolicyGroup,
+        Self::IpMediaSettings,
+        Self::IpProxyInserts,
+        Self::IpProxyLookups,
+        Self::IpProxyRefreshes,
+        Self::IpServiceWebserver,
+        Self::IpSmbUsers,
+        Self::IpTftpSettings,
+        Self::IpTrafficFlowIpfix,
+        Self::Ipv6DhcpRelayOption,
+        Self::Ipv6NdPrefixDefault,
+        Self::Ipv6NdPrefix,
+        Self::Ipv6NdProxy,
+        Self::Ipv6NdSettings,
+        Self::DnsCacheAllEntry,
+        Self::DhcpClientOption,
+        Self::IpsecModeConfig,
+        Self::IpsecSettings,
+        Self::HotspotUserProfile,
+        Self::IpsecPeer,
+        Self::DnsStaticEntry,
+        Self::DnsAdlist,
+        Self::DnsForwarder,
+        Self::KidControl,
+        Self::KidControlDevice,
         Self::Address,
         Self::ArpEntry,
         Self::DhcpClient,
@@ -243,6 +491,7 @@ impl Ip {
         Self::FirewallRuleMangle,
         Self::FirewallRuleNat,
         Self::FirewallRuleRaw,
+        Self::FirewallCaleaRule,
         Self::FirewallServicePort,
         Self::HotspotProfile,
         Self::HotspotUser,
@@ -253,6 +502,8 @@ impl Ip {
         Self::IpService,
         Self::IpSettings,
         Self::IpsecPolicy,
+        Self::IpsecActivePeer,
+        Self::IpsecInstalledSa,
         Self::IpsecProfile,
         Self::IpsecProposal,
         Self::IpsecStatistics,
@@ -275,8 +526,92 @@ impl Ip {
     ];
 
     /// Return the `RouterOS` API command path.
+    #[allow(
+        clippy::too_many_lines,
+        reason = "the exhaustive command-to-path mapping is clearest as one match"
+    )]
     pub const fn as_path(self) -> &'static str {
         match self {
+            Self::IpAccounting => "/ip/accounting/print",
+            Self::IpAccountingUncounted => "/ip/accounting/uncounted/print",
+            Self::IpAccountingWebAccess => "/ip/accounting/web-access/print",
+            Self::IpPacking => "/ip/packing/print",
+            Self::Socksify => "/ip/socksify/print",
+            Self::ReverseProxy => "/ip/reverse-proxy/print",
+            Self::IpRouteCache => "/ip/route/cache/print",
+            Self::IpRouteNexthop => "/ip/route/nexthop/print",
+            Self::IpRouteRuleV6 => "/ip/route/rule/print",
+            Self::IpRouteVrfV6 => "/ip/route/vrf/print",
+            Self::HotspotWalledGardenIpRule => "/ip/hotspot/walled-garden/ip/print",
+            Self::DhcpServerMatcher => "/ip/dhcp-server/matcher/print",
+            Self::DhcpServerVendorClassId => "/ip/dhcp-server/vendor-class-id/print",
+            Self::NatPmpInterface => "/ip/nat-pmp/interfaces/print",
+            Self::ProxyDirectRule => "/ip/proxy/direct/print",
+            Self::ProxyConnection => "/ip/proxy/connections/print",
+            Self::SocksConnection => "/ip/socks/connections/print",
+            Self::ProxyCacheRule => "/ip/proxy/cache/print",
+            Self::SocksUser => "/ip/socks/users/print",
+            Self::HotspotServer => "/ip/hotspot/print",
+            Self::IpsecIdentity => "/ip/ipsec/identity/print",
+            Self::TftpRule => "/ip/tftp/print",
+            Self::Ipv6FirewallAddressList => "/ipv6/firewall/address-list/print",
+            Self::Ipv6DhcpClient => "/ipv6/dhcp-client/print",
+            Self::Ipv6DhcpClientOption => "/ipv6/dhcp-client/option/print",
+            Self::Ipv6DhcpServer => "/ipv6/dhcp-server/print",
+            Self::Ipv6DhcpServerBinding => "/ipv6/dhcp-server/binding/print",
+            Self::Ipv6DhcpServerOption => "/ipv6/dhcp-server/option/print",
+            Self::Ipv6DhcpServerOptionSet => "/ipv6/dhcp-server/option/sets/print",
+            Self::Ipv6DhcpRelay => "/ipv6/dhcp-relay/print",
+            Self::Ipv6FirewallFilter => "/ipv6/firewall/filter/print",
+            Self::Ipv6FirewallConnection => "/ipv6/firewall/connection/print",
+            Self::Ipv6FirewallMangle => "/ipv6/firewall/mangle/print",
+            Self::Ipv6FirewallNat => "/ipv6/firewall/nat/print",
+            Self::Ipv6FirewallRaw => "/ipv6/firewall/raw/print",
+            Self::Ipv6Pool => "/ipv6/pool/print",
+            Self::DhcpServerAlert => "/ip/dhcp-server/alert/print",
+            Self::DhcpServerOptionSet => "/ip/dhcp-server/option/sets/print",
+            Self::HotspotWalledGarden => "/ip/hotspot/walled-garden/print",
+            Self::ProxyAccess => "/ip/proxy/access/print",
+            Self::SocksAccess => "/ip/socks/access/print",
+            Self::UpnpInterface => "/ip/upnp/interfaces/print",
+            Self::DhcpServerOption => "/ip/dhcp-server/option/print",
+            Self::HotspotIpBinding => "/ip/hotspot/ip-binding/print",
+            Self::TrafficFlowTarget => "/ip/traffic-flow/target/print",
+            Self::DhcpRelay => "/ip/dhcp-relay/print",
+            Self::FirewallLayer7Protocol => "/ip/firewall/layer7-protocol/print",
+            Self::IpCloudAdvanced => "/ip/cloud/advanced/print",
+            Self::IpCloudBackToHomeFileSettings => "/ip/cloud/back-to-home-file/settings/print",
+            Self::IpDhcpServerConfig => "/ip/dhcp-server/config/print",
+            Self::IpHotspotServicePort => "/ip/hotspot/service-port/print",
+            Self::LegacyIpsecRsaKey => "/ip/ipsec/key/print",
+            Self::IpsecRsaKey => "/ip/ipsec/key/rsa/print",
+            Self::IpsecPskKey => "/ip/ipsec/key/psk/print",
+            Self::IpIpsecKeyQkd => "/ip/ipsec/key/qkd/print",
+            Self::IpIpsecPolicyGroup => "/ip/ipsec/policy/group/print",
+            Self::IpMediaSettings => "/ip/media/settings/print",
+            Self::IpProxyInserts => "/ip/proxy/inserts/print",
+            Self::IpProxyLookups => "/ip/proxy/lookups/print",
+            Self::IpProxyRefreshes => "/ip/proxy/refreshes/print",
+            Self::IpServiceWebserver => "/ip/service/webserver/print",
+            Self::IpSmbUsers => "/ip/smb/users/print",
+            Self::IpTftpSettings => "/ip/tftp/settings/print",
+            Self::IpTrafficFlowIpfix => "/ip/traffic-flow/ipfix/print",
+            Self::Ipv6DhcpRelayOption => "/ipv6/dhcp-relay/option/print",
+            Self::Ipv6NdPrefixDefault => "/ipv6/nd/prefix/default/print",
+            Self::Ipv6NdPrefix => "/ipv6/nd/prefix/print",
+            Self::Ipv6NdProxy => "/ipv6/nd/proxy/print",
+            Self::Ipv6NdSettings => "/ipv6/nd/settings/print",
+            Self::DnsCacheAllEntry => "/ip/dns/cache/all/print",
+            Self::DhcpClientOption => "/ip/dhcp-client/option/print",
+            Self::IpsecModeConfig => "/ip/ipsec/mode-config/print",
+            Self::IpsecSettings => "/ip/ipsec/settings/print",
+            Self::HotspotUserProfile => "/ip/hotspot/user/profile/print",
+            Self::IpsecPeer => "/ip/ipsec/peer/print",
+            Self::DnsStaticEntry => "/ip/dns/static/print",
+            Self::DnsAdlist => "/ip/dns/adlist/print",
+            Self::DnsForwarder => "/ip/dns/forwarders/print",
+            Self::KidControlDevice => "/ip/kid-control/device/print",
+            Self::KidControl => "/ip/kid-control/print",
             Self::Address => IP_ADDRESS_PRINT,
             Self::ArpEntry => IP_ARP_ENTRY_PRINT,
             Self::DhcpClient => IP_DHCP_CLIENT_PRINT,
@@ -292,6 +627,7 @@ impl Ip {
             Self::FirewallRuleMangle => IP_FIREWALL_RULE_MANGLE_PRINT,
             Self::FirewallRuleNat => IP_FIREWALL_RULE_NAT_PRINT,
             Self::FirewallRuleRaw => IP_FIREWALL_RULE_RAW_PRINT,
+            Self::FirewallCaleaRule => "/ip/firewall/calea/print",
             Self::FirewallServicePort => IP_FIREWALL_SERVICE_PORT_PRINT,
             Self::HotspotProfile => IP_HOTSPOT_PROFILE_PRINT,
             Self::HotspotUser => IP_HOTSPOT_USER_PRINT,
@@ -301,6 +637,8 @@ impl Ip {
             Self::IpProxy => IP_IP_PROXY_PRINT,
             Self::IpService => IP_IP_SERVICE_PRINT,
             Self::IpSettings => IP_IP_SETTINGS_PRINT,
+            Self::IpsecActivePeer => "/ip/ipsec/active-peers/print",
+            Self::IpsecInstalledSa => "/ip/ipsec/installed-sa/print",
             Self::IpsecPolicy => IP_IPSEC_POLICY_PRINT,
             Self::IpsecProfile => IP_IPSEC_PROFILE_PRINT,
             Self::IpsecProposal => IP_IPSEC_PROPOSAL_PRINT,

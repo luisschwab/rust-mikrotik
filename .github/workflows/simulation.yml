@@ -21,12 +21,12 @@ jobs:
             contents: read
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
 
             - name: Setup Rust Cache
-              uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2.9.1
+              uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
               with:
                   cache-on-failure: true
 
@@ -72,7 +72,7 @@ jobs:
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
 
@@ -82,7 +82,7 @@ jobs:
                   sudo apt install -y qemu-system-x86 qemu-utils
 
             - name: Setup Rust Cache
-              uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2.9.1
+              uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
               with:
                   cache-on-failure: true
 
@@ -98,6 +98,13 @@ jobs:
             - name: 'Run ${{ matrix.name }} Scenario'
               run: cargo rbmt -p mikrotik-qemu-runner run -- test --test scenarios ${{ matrix.test }} -- --ignored --exact --nocapture
 
+            - name: Audit RouterOS Responses and Commands
+              if: matrix.test == 'config_stress_scenario'
+              run: |
+                  cargo rbmt with --toolchain stable --lockfile recent -- \
+                      cargo run --locked -p mikrotik-audit \
+                      --example schema_audit -- --discover --output mikrotik-qemu-runner/.chr-cache/routeros-api-coverage.json
+
             - name: Upload MikroTik QEMU Runner Logs
               if: always()
               uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -111,3 +118,4 @@ jobs:
                       mikrotik-qemu-runner/.chr-cache/runs/**/*.qemu.log
                       mikrotik-qemu-runner/.chr-cache/runs/**/*.serial.log
                       mikrotik-qemu-runner/.chr-cache/runs/**/scenario.csv
+                      mikrotik-qemu-runner/.chr-cache/routeros-api-coverage.json

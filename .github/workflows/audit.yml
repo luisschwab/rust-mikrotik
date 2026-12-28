@@ -5,14 +5,17 @@ on:
         branches: [ master ]
     pull_request:
     schedule:
-        - cron: '0 12 * * *' # Daily, 12:00:00 UTC
+        - cron: '0 12 * * *' # Daily @ 12:00:00 UTC
     workflow_dispatch:
 
 permissions: {}
 env:
     CARGO_TERM_COLOR: always
-    RUST_BACKTRACE: 1
-    RBMT_LOG_LEVEL: verbose
+
+concurrency:
+    # Cancel in-progress runs on PR branch updates.
+    group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+    cancel-in-progress: true
 
 jobs:
     cargo-audit:
@@ -20,14 +23,16 @@ jobs:
         runs-on: ubuntu-latest
         permissions:
             contents: read
-            checks: write
-            issues: write
+            checks: write # Publish audit results as GitHub check runs.
+            issues: write # Open issues for advisories found by scheduled audits.
         strategy:
             fail-fast: false
             matrix:
                 include:
                     - name: Fresh Lockfile
                       lockfile: Cargo.lock
+                    - name: Maximum Lockfile
+                      lockfile: Cargo-maximum.lock
                     - name: Recent Lockfile
                       lockfile: Cargo-recent.lock
                     - name: Minimal Lockfile
@@ -35,14 +40,12 @@ jobs:
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
 
             - name: Setup Rust Cache
-              uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2.9.1
-              with:
-                  cache-on-failure: true
+              uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
             - name: Setup cargo-rbmt
               uses: $/.github/actions/setup-rbmt
@@ -55,41 +58,43 @@ jobs:
             - name: Select Lockfile
               if: ${{ matrix.lockfile != 'Cargo.lock' }}
               shell: bash
-              run: cp ${{ matrix.lockfile }} Cargo.lock
+              env:
+                  LOCKFILE: ${{ matrix.lockfile }}
+              run: cp -- "$LOCKFILE" Cargo.lock
 
-            - name: Audit ${{ matrix.lockfile }}
-              uses: rustsec/audit-check@69366f33c96575abad1ee0dba8212993eecbe998 # v2.0.0
+            - uses: rustsec/audit-check@69366f33c96575abad1ee0dba8212993eecbe998 # v2.0.0
               with:
                   token: ${{ secrets.GITHUB_TOKEN }}
 
     shellcheck:
         name: ShellCheck
         runs-on: ubuntu-latest
-        permissions:
-            contents: read
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
 
             - name: Run ShellCheck
+              shell: bash
               run: find . -name '*.sh' -print -exec shellcheck {} +
 
     zizmor:
         name: Zizmor
         runs-on: ubuntu-latest
-        permissions:
-            contents: read
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
-                persist-credentials: false
+                  persist-credentials: false
+
+            - name: Setup Rust Cache
+              uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
             - name: Setup cargo-rbmt
               uses: $/.github/actions/setup-rbmt
 
             - name: Run Zizmor
+              shell: bash
               run: zizmor .

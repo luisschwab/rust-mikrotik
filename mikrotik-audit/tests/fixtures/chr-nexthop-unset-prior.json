@@ -1,0 +1,40 @@
+{
+  "observations": [],
+  "decode_failures": [],
+  "coverage_failures": [],
+  "inventories": [
+    {
+      "router": "audit-menu-batch",
+      "router_os_version": "7.24.5",
+      "discovery": "Unsupported",
+      "discovery_failures": [],
+      "commands": [
+        {
+          "command": "/routing/nexthop/unset",
+          "origin": "Discovered",
+          "bootstrap_calls": 0,
+          "assertions": 0,
+          "arguments": [
+            "numbers",
+            "value-name"
+          ],
+          "readable_properties": [],
+          "model": null,
+          "modeled_fields": [],
+          "observed_fields": [],
+          "returned_properties": [],
+          "verified_properties": [],
+          "verified_arguments": [],
+          "argument_failures": [],
+          "property_failures": [],
+          "unmodeled_properties": [],
+          "unobserved_model_fields": [],
+          "exercise": {
+            "NeedsFixture": "Configuration"
+          }
+        }
+      ]
+    }
+  ],
+  "target_failures": []
+}

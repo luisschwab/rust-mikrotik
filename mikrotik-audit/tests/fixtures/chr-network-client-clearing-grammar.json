@@ -1,0 +1,90 @@
+[
+  {
+    "path": "ipv6,dhcp-client,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "custom-iana-id | custom-iapd-id | pool-prefix-length",
+        "type": "syntax"
+      },
+      {
+        "nested": "2",
+        "nonorm": "false",
+        "symbol": "pool-prefix-length",
+        "symbol-type": "explanation",
+        "text": "prefix length of the pool created from the received prefix (applied only if prefix was requested); if unset, prefix length is determined automatically",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "path": "interface,wifi,network,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "beacon-interval | datapath.bridge | datapath.bridge-cost | datapath.bridge-horizon | datapath.client-isolation | ...",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "path": "interface,wifi,network,set,beacon-interval",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "BeaconInterval",
+        "symbol-type": "explanation",
+        "text": "100ms..1s    (time interval)",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "path": "ipv6,dhcp-client,unset,value-name",
+    "router_os_version": "7.20.7",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "custom-iana-id | custom-iapd-id",
+        "type": "syntax"
+      }
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
+  "mikrotik-audit",
   "mikrotik-client",
   "mikrotik-common",
   "mikrotik-crawler",

@@ -1,0 +1,39 @@
+{
+  "before": [
+    {
+      ".id": "*1",
+      "disk": "QEMU HARDDISK",
+      "free": "62345216",
+      "label": "",
+      "name": "disk1",
+      "size": "67108352",
+      "type": "ext3"
+    },
+    {
+      ".id": "*2",
+      "disk": "QEMU HARDDISK",
+      "label": "",
+      "name": "",
+      "size": "100663296",
+      "type": "unknown"
+    }
+  ],
+  "after": [
+    {
+      ".id": "*1",
+      "disk": "QEMU HARDDISK",
+      "label": "",
+      "name": "",
+      "size": "67108864",
+      "type": "unknown"
+    },
+    {
+      ".id": "*2",
+      "disk": "QEMU HARDDISK",
+      "label": "",
+      "name": "",
+      "size": "100663296",
+      "type": "unknown"
+    }
+  ]
+}

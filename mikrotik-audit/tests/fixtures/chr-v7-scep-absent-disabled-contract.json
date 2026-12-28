@@ -1,0 +1,9 @@
+{
+  "version": "7.24.5",
+  "command": "/certificate/scep-server/get",
+  "property": "disabled",
+  "rows": [],
+  "completion": {
+    "ret": "false"
+  }
+}

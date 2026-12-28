@@ -1,0 +1,62 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/system/scheduler/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "audit-scheduler-wire",
+        "start-date": "2026-10-07",
+        "start-time": "07:16:36",
+        "interval": "1d",
+        "on-event": "",
+        "owner": "admin",
+        "policy": "ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon",
+        "run-count": "0",
+        "next-run": "2026-10-08 07:16:36",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/scheduler/get",
+    "rows": [],
+    "completion": {
+      "ret": "1d00:00:00"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/scheduler/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-scheduler-wire",
+        "start-date": "2026-10-07",
+        "start-time": "07:16:36",
+        "interval": "30m",
+        "on-event": "",
+        "owner": "admin",
+        "policy": "ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon",
+        "run-count": "0",
+        "next-run": "2026-10-07 07:46:36",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/scheduler/get",
+    "rows": [],
+    "completion": {
+      "ret": "00:30:00"
+    },
+    "traps": []
+  }
+]

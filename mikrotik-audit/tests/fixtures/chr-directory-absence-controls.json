@@ -1,0 +1,150 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/__audit_absent_command__",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (__audit_absent_command__)"
+      },
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/__audit_absent_directory__/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (__audit_absent_directory__)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wireless/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (wireless)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/ups/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (ups)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/upgrade/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (upgrade)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/routerboard/print",
+    "rows": [
+      {
+        "routerboard": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/system/__audit_absent_command__",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (__audit_absent_command__)"
+      },
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/system/__audit_absent_directory__/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (__audit_absent_directory__)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/wireless/print",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/system/ups/print",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/system/upgrade/print",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/system/routerboard/print",
+    "rows": [
+      {
+        "routerboard": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

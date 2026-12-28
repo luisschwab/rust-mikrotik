@@ -1,0 +1,16 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/radius/get",
+    "property": "timeout",
+    "printed": "1s100ms",
+    "scalar": "00:00:01.100"
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/radius/get",
+    "property": "timeout",
+    "printed": "300ms",
+    "scalar": "00:00:00.300"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  [
+    {
+      ".id": "*1",
+      "list": "auditCaptureOrderNum",
+      "range": "64512-64520",
+      "comment": "auditCaptureOrder0"
+    },
+    {
+      ".id": "*2",
+      "list": "auditCaptureOrderNum",
+      "range": "64522-64530",
+      "comment": "auditCaptureOrder1"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      "list": "auditCaptureOrderNum",
+      "range": "64512-64520",
+      "comment": "auditCaptureOrder0"
+    },
+    {
+      ".id": "*2",
+      ".nextid": "*1",
+      "list": "auditCaptureOrderNum",
+      "range": "64522-64530",
+      "comment": "auditCaptureOrder1"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      "list": "auditCaptureOrderNum",
+      "range": "64512-64520",
+      "comment": "auditCaptureOrder0"
+    },
+    {
+      ".id": "*2",
+      ".nextid": "*FFFFFFFF",
+      "list": "auditCaptureOrderNum",
+      "range": "64522-64530",
+      "comment": "auditCaptureOrder1"
+    }
+  ]
+]

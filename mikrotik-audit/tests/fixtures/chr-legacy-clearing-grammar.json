@@ -1,0 +1,138 @@
+{
+  "router_os_version": "6.49.20",
+  "unset_completions": {
+    "/caps-man/access-list": [
+      "action",
+      "ap-tx-limit",
+      "client-to-client-forwarding",
+      "client-tx-limit",
+      "interface",
+      "mac-address",
+      "mac-address-mask",
+      "private-passphrase",
+      "radius-accounting",
+      "signal-range",
+      "time",
+      "vlan-id",
+      "vlan-mode"
+    ],
+    "/caps-man/actual-interface-configuration": [
+      "channel....",
+      "channel.band",
+      "channel.control-channel-width",
+      "channel.extension-channel",
+      "channel.frequency",
+      "channel.reselect-interval",
+      "configuration....",
+      "datapath....",
+      "security...."
+    ],
+    "/caps-man/interface": [
+      "channel",
+      "channel....",
+      "channel.band",
+      "channel.control-channel-width",
+      "channel.extension-channel",
+      "channel.frequency",
+      "configuration",
+      "configuration....",
+      "datapath",
+      "datapath....",
+      "rates",
+      "rates.basic",
+      "rates.ht-basic-mcs",
+      "rates.ht-supported-mcs",
+      "rates.supported",
+      "rates.vht-basic-mcs",
+      "rates.vht-supported-mcs",
+      "security",
+      "security...."
+    ],
+    "/caps-man/provisioning": [
+      "add",
+      "comment",
+      "disable",
+      "edit",
+      "enable",
+      "export",
+      "find",
+      "get",
+      "move",
+      "print",
+      "remove",
+      "set"
+    ],
+    "/interface/bridge/host": [
+      "vid"
+    ],
+    "/interface/vpls/bgp-vpls": [
+      "export-route-targets",
+      "import-route-targets",
+      "route-distinguisher"
+    ],
+    "/interface/vpls/cisco-bgp-vpls": [
+      "export-route-targets",
+      "import-route-targets",
+      "route-distinguisher",
+      "vpls-id"
+    ],
+    "/ip/route/vrf": [
+      "bgp-nexthop",
+      "export-route-targets",
+      "import-route-targets",
+      "route-distinguisher",
+      "routing-mark"
+    ],
+    "/ip/upnp/interfaces": [
+      "forced-ip"
+    ],
+    "/port/remote-access": [
+      "local-address"
+    ],
+    "/routing/bgp/peer": [
+      "allow-as-in",
+      "keepalive-time",
+      "max-prefix-limit",
+      "max-prefix-restart-time"
+    ],
+    "/routing/filter": [
+      "address-family",
+      "append-bgp-communities",
+      "append-route-targets",
+      "bgp-as-path",
+      "bgp-as-path-length",
+      "bgp-atomic-aggregate",
+      "bgp-communities",
+      "bgp-local-pref",
+      "bgp-med",
+      "bgp-origin",
+      "bgp-weight",
+      "distance",
+      "locally-originated-bgp",
+      "match-chain",
+      "ospf-type",
+      "pref-src",
+      "prefix",
+      "prefix-length",
+      "protocol",
+      "route-comment",
+      "route-tag",
+      "route-targets",
+      "routing-mark",
+      "scope",
+      "set-...",
+      "site-of-origin",
+      "target-scope"
+    ],
+    "/routing/prefix-lists": [
+      "prefix-length",
+      "set-metric"
+    ],
+    "/tool/traffic-generator/raw-packet-template": [
+      "port"
+    ],
+    "/tool/traffic-generator/stream": [
+      "port"
+    ]
+  }
+}

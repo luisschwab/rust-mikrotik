@@ -1,0 +1,290 @@
+[
+  {
+    "router_os_version": "7.20.7",
+    "menu": "/routing/filter/community-list",
+    "before": [
+      {
+        ".id": "*1",
+        "communities": "64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-0"
+      },
+      {
+        ".id": "*2",
+        "communities": "64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-1"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*1",
+        "communities": "64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "communities": "64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-1"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        "communities": "64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "communities": "64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "menu": "/routing/filter/community-large-list",
+    "before": [
+      {
+        ".id": "*1",
+        "communities": "64512:1:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-0"
+      },
+      {
+        ".id": "*2",
+        "communities": "64512:1:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-1"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*1",
+        "communities": "64512:1:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "communities": "64512:1:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-1"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        "communities": "64512:1:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "communities": "64512:1:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "menu": "/routing/filter/community-ext-list",
+    "before": [
+      {
+        ".id": "*1",
+        "communities": "rt:64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-0"
+      },
+      {
+        ".id": "*2",
+        "communities": "rt:64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-1"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*1",
+        "communities": "rt:64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "communities": "rt:64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-1"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        "communities": "rt:64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "communities": "rt:64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "menu": "/routing/filter/community-list",
+    "before": [
+      {
+        ".id": "*1",
+        "communities": "64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-0"
+      },
+      {
+        ".id": "*2",
+        "communities": "64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-1"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*1",
+        "communities": "64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "communities": "64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-1"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        "communities": "64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "communities": "64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-list-1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "menu": "/routing/filter/community-large-list",
+    "before": [
+      {
+        ".id": "*1",
+        "communities": "64512:1:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-0"
+      },
+      {
+        ".id": "*2",
+        "communities": "64512:1:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-1"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*1",
+        "communities": "64512:1:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "communities": "64512:1:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-1"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        "communities": "64512:1:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "communities": "64512:1:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-large-list-1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "menu": "/routing/filter/community-ext-list",
+    "before": [
+      {
+        ".id": "*1",
+        "communities": "rt:64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-0"
+      },
+      {
+        ".id": "*2",
+        "communities": "rt:64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-1"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*1",
+        "communities": "rt:64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "communities": "rt:64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-1"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        "communities": "rt:64512:100",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "communities": "rt:64512:101",
+        "disabled": "true",
+        "list": "audit-batch-routing-filter-community-ext-list-1"
+      }
+    ]
+  }
+]

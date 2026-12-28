@@ -1,0 +1,12 @@
+[
+  {
+    "version": "7.24.5",
+    "printed": "read,write,test",
+    "scalar": "read;write;test"
+  },
+  {
+    "version": "6.49.22",
+    "printed": "read,write,test",
+    "scalar": "read;write;test"
+  }
+]

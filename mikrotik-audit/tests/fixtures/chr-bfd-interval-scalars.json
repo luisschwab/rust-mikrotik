@@ -1,0 +1,12 @@
+[
+  {
+    "property": "interval",
+    "scalar": "200",
+    "printed": "0.2"
+  },
+  {
+    "property": "min-rx",
+    "scalar": "200",
+    "printed": "0.2"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "before": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-0",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether2"
+      },
+      {
+        ".id": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-1",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether3"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "comment": "audit-batch-routing-bfd-configuration-1",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether3"
+      },
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-0",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether2"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-0",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether2"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "comment": "audit-batch-routing-bfd-configuration-1",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether3"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "before": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-0",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether2"
+      },
+      {
+        ".id": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-1",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether3"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "comment": "audit-batch-routing-bfd-configuration-1",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether3"
+      },
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-0",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether2"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "comment": "audit-batch-routing-bfd-configuration-0",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether2"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "comment": "audit-batch-routing-bfd-configuration-1",
+        "disabled": "true",
+        "inactive": "true",
+        "interfaces": "ether3"
+      }
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "router_os_version": "7.24.5",
+  "calls": [
+    {
+      "command": "/system/ntp/key/add",
+      "rows": [],
+      "completion": {
+        "ret": "*1"
+      },
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/print",
+      "rows": [
+        {
+          ".id": "*1",
+          "key-id": "4300",
+          "key-val": "audit-public-fixture-key"
+        }
+      ],
+      "completion": {},
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/get",
+      "rows": [],
+      "completion": {
+        "ret": ""
+      },
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/comment",
+      "rows": [],
+      "completion": {},
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/print",
+      "rows": [
+        {
+          ".id": "*1",
+          "key-id": "4300",
+          "key-val": "audit-public-fixture-key"
+        }
+      ],
+      "completion": {},
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/get",
+      "rows": [],
+      "completion": {
+        "ret": ""
+      },
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/set",
+      "rows": [],
+      "completion": {},
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/print",
+      "rows": [
+        {
+          ".id": "*1",
+          "key-id": "4300",
+          "key-val": "audit-public-fixture-key"
+        }
+      ],
+      "completion": {},
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/get",
+      "rows": [],
+      "completion": {
+        "ret": ""
+      },
+      "traps": []
+    },
+    {
+      "command": "/system/ntp/key/remove",
+      "rows": [],
+      "completion": {},
+      "traps": []
+    }
+  ]
+}

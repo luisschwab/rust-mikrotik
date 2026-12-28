@@ -1,0 +1,236 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/file/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::service::File",
+    "projection": [
+      "package-architecture",
+      "package-build-time",
+      "package-name",
+      "package-version"
+    ],
+    "synthetic_fields": [],
+    "row": {
+      "package-name": "routeros-x86",
+      "package-version": "6.49.21",
+      "package-build-time": "sep/03/2026 11:45:39",
+      "package-architecture": "i386"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/dns/cache/all/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::DnsCacheEntry",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "static": "true",
+      "type": "A",
+      "ttl": "1d"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/proxy/access/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::access::ProxyAccess",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "action": "deny",
+      "redirect-to": "lab18.invalid",
+      "dst-host": "example.invalid",
+      "disabled": "false",
+      "hits": "0"
+    }
+  },
+  {
+    "router_os_version": "6.49.24",
+    "command": "/ip/dns/cache/all/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::DnsCacheEntry",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "static": "true",
+      "type": "A",
+      "ttl": "1d"
+    }
+  },
+  {
+    "router_os_version": "6.49.24",
+    "command": "/ip/proxy/access/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::access::ProxyAccess",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "action": "deny",
+      "redirect-to": "lab18.invalid",
+      "dst-host": "example.invalid",
+      "disabled": "false",
+      "hits": "0"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/ip/dns/cache/all/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::DnsCacheEntry",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "static": "true",
+      "type": "A",
+      "ttl": "0s"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/ip/firewall/filter/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::FirewallRule",
+    "projection": [
+      ".about",
+      "hw-offload"
+    ],
+    "synthetic_fields": [],
+    "row": {
+      "hw-offload": "true"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/ip/vrf/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::Vrf",
+    "projection": [
+      "comment"
+    ],
+    "synthetic_fields": [],
+    "row": {
+      "comment": "test18"
+    }
+  },
+  {
+    "router_os_version": "7.23.4",
+    "command": "/ip/dns/cache/all/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::DnsCacheEntry",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "static": "true",
+      "type": "A",
+      "ttl": "0s"
+    }
+  },
+  {
+    "router_os_version": "7.23.4",
+    "command": "/ip/vrf/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::Vrf",
+    "projection": [
+      "comment"
+    ],
+    "synthetic_fields": [],
+    "row": {
+      "comment": "test18"
+    }
+  },
+  {
+    "router_os_version": "7.24.7",
+    "command": "/file/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::service::File",
+    "projection": [
+      "package-architecture",
+      "package-build-time",
+      "package-name",
+      "package-version"
+    ],
+    "synthetic_fields": [],
+    "row": {
+      "package-name": "system",
+      "package-version": "7.24.8",
+      "package-build-time": "2026-12-07 11:13:53",
+      "package-architecture": "i386"
+    }
+  },
+  {
+    "router_os_version": "7.24.7",
+    "command": "/ip/dns/cache/all/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::DnsCacheEntry",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "static": "true",
+      "type": "A",
+      "ttl": "0s"
+    }
+  },
+  {
+    "router_os_version": "7.24.7",
+    "command": "/ip/kid-control/device/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::kid_device::KidControlDevice",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "ip-address": "fe80::2,fec0::2"
+    }
+  },
+  {
+    "router_os_version": "7.24.7",
+    "command": "/ip/vrf/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::Vrf",
+    "projection": [
+      "comment"
+    ],
+    "synthetic_fields": [],
+    "row": {
+      "comment": "test18"
+    }
+  },
+  {
+    "router_os_version": "7.25.3",
+    "command": "/ip/dns/cache/all/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::DnsCacheEntry",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "static": "true",
+      "type": "A",
+      "ttl": "0s"
+    }
+  },
+  {
+    "router_os_version": "7.25.3",
+    "command": "/ip/kid-control/device/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::kid_device::KidControlDevice",
+    "projection": [],
+    "synthetic_fields": [],
+    "row": {
+      "ip-address": "fe80::2,fec0::2"
+    }
+  },
+  {
+    "router_os_version": "7.25.3",
+    "command": "/ip/vrf/print",
+    "fixture": "phase18-owned-subset",
+    "model": "mikrotik_types::api::ip::Vrf",
+    "projection": [
+      "comment"
+    ],
+    "synthetic_fields": [],
+    "row": {
+      "comment": "test18"
+    }
+  }
+]

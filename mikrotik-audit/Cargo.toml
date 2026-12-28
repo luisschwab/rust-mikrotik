@@ -1,0 +1,65 @@
+[package]
+name = "mikrotik-audit"
+description = "RouterOS schema audit, coverage and CHR evidence replay"
+version = "0.0.0"
+publish = false
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+# Exercise CLI selection and strict coverage gates in the routine test matrix.
+[[example]]
+name = "audit_menu_batch"
+test = true
+
+[[example]]
+name = "audit_resume"
+test = true
+
+[[example]]
+name = "audit_coverage"
+test = true
+
+[[example]]
+name = "schema_audit"
+test = true
+
+[[example]]
+name = "benchmark_chr_audits"
+test = true
+
+[dependencies]
+# Workspace Dependencies
+mikrotik-client = { path = "../mikrotik-client" }
+mikrotik-common = { path = "../mikrotik-common" }
+mikrotik-crawler = { path = "../mikrotik-crawler", default-features = false }
+mikrotik-qemu-runner = { path = "../mikrotik-qemu-runner" }
+mikrotik-types = { path = "../mikrotik-types" }
+# External Dependencies
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tracing = { workspace = true }
+
+[dev-dependencies]
+mikrotik-common = { path = "../mikrotik-common", features = ["log"] }
+argh = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+xshell = { workspace = true }
+
+[lints]
+workspace = true
+
+[package.metadata.rbmt]
+lint = { allowed_duplicates = [
+  "getrandom",
+  "syn",
+  "windows-link",
+  "windows-sys",
+] }

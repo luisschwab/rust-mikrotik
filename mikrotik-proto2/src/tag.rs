@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Command tag, a unique identifier for correlating commands with responses.
 //!
 //! Each command sent to a `MikroTik` router is assigned a [`Tag`] that the

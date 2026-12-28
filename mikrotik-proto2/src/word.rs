@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Word types: the fundamental unit of the MikroTik API protocol.
 //!
 //! Every MikroTik API sentence is composed of *words*. Each word is a
@@ -11,6 +13,7 @@
 use core::error::Error;
 use core::fmt;
 use core::fmt::Display;
+use core::str::FromStr;
 use core::str::Utf8Error;
 use core::str::from_utf8;
 
@@ -145,6 +148,14 @@ pub enum WordCategory {
     Empty,
 }
 
+impl FromStr for WordCategory {
+    type Err = ();
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Self::try_from(value)
+    }
+}
+
 impl TryFrom<&str> for WordCategory {
     type Error = ();
 
@@ -180,9 +191,9 @@ impl Display for WordCategory {
 pub struct WordAttribute<'a> {
     /// The key of the attribute (always valid UTF-8).
     pub key: &'a str,
-    /// The value as a UTF-8 string, if it is valid UTF-8. `None` if empty or non-UTF-8.
+    /// The value as a UTF-8 string, if it is valid UTF-8. `None` if absent or non-UTF-8.
     pub value: Option<&'a str>,
-    /// The raw byte value. `None` if the value is empty.
+    /// The raw byte value. `None` if the value separator is absent.
     pub value_raw: Option<&'a [u8]>,
 }
 
@@ -202,10 +213,10 @@ impl<'a> TryFrom<&'a [u8]> for WordAttribute<'a> {
         let key_bytes = parts.next().ok_or(WordError::Attribute)?;
         let key = from_utf8(key_bytes).map_err(|_| WordError::AttributeKeyNotUtf8)?;
 
-        // Value part is optional; treat an empty value as None.
-        let value_raw = parts.next().filter(|value| !value.is_empty());
+        // Keep an explicit empty value distinct from a bare attribute flag.
+        let value_raw = parts.next();
 
-        // If we have a non-empty value, try to decode as UTF-8
+        // Decode present values, including the empty string.
         let value = value_raw.and_then(|v| from_utf8(v).ok());
 
         Ok(Self { key, value, value_raw })
@@ -270,6 +281,16 @@ mod tests {
     }
 
     #[test]
+    fn explicit_empty_attribute_is_distinct_from_bare_flag() {
+        let empty = WordAttribute::try_from(b"=passive=".as_slice()).unwrap();
+        assert_eq!(empty.value, Some(""));
+        assert_eq!(empty.value_raw, Some(b"".as_slice()));
+        let bare = WordAttribute::try_from(b"=passive".as_slice()).unwrap();
+        assert_eq!(bare.value, None);
+        assert_eq!(bare.value_raw, None);
+    }
+
+    #[test]
     fn test_word_parsing() {
         assert_eq!(
             Word::try_from(b"!done".as_ref()).unwrap(),
@@ -290,7 +311,7 @@ mod tests {
 
         assert_eq!(
             Word::try_from(b"=tag=".as_ref()).unwrap(),
-            Word::Attribute(("tag", None).into())
+            Word::Attribute(("tag", Some("")).into())
         );
 
         assert_eq!(
@@ -369,7 +390,7 @@ mod tests {
             ("!fatal", WordCategory::Fatal),
             ("!empty", WordCategory::Empty),
         ] {
-            assert_eq!(WordCategory::try_from(wire), Ok(category));
+            assert_eq!(wire.parse::<WordCategory>(), Ok(category));
             assert_eq!(format!("{category}"), wire);
         }
         assert_eq!(WordCategory::try_from("!unknown"), Err(()));

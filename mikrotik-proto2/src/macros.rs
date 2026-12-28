@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Compile-time command path validation and `command!` macro.
 //!
 //! The `command!` macro provides a convenient syntax for building `MikroTik`

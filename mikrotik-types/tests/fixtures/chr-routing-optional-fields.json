@@ -1,0 +1,621 @@
+[
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-isis-instance-0",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*2",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-isis-instance-1",
+      "system-id": "0000.0000.0011"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-policy-changed",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "l1.lsp-max-size": "1400",
+      "name": "audit-batch-policy-changed",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-reset-change.invalid",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-routing-bfd-configuration-0",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether2"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*1",
+      ".nextid": "*2",
+      "comment": "audit-batch-routing-bfd-configuration-0",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether2"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*2",
+      "comment": "audit-batch-routing-bfd-configuration-1",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether3"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*1",
+      ".nextid": "*2",
+      "comment": "audit-batch-routing-bfd-configuration-0",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether2",
+      "min-rx": "300ms"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*2",
+      ".nextid": "*1",
+      "comment": "audit-batch-routing-bfd-configuration-1",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether3"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*2",
+      ".nextid": "*FFFFFFFF",
+      "comment": "audit-batch-routing-bfd-configuration-1",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether3"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/template/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-template-0"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/template/print",
+    "row": {
+      ".id": "*3",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-template-1"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/template/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "hold-time": "2m",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-template-0"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-isis-instance-0",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*2",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-isis-instance-1",
+      "system-id": "0000.0000.0011"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-policy-changed",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "l1.lsp-max-size": "1400",
+      "name": "audit-batch-policy-changed",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/isis/instance/print",
+    "row": {
+      ".id": "*1",
+      "afi": "ip",
+      "areas": "49.0001",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-reset-change.invalid",
+      "system-id": "0000.0000.0010"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-routing-bfd-configuration-0",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether2"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*1",
+      ".nextid": "*2",
+      "comment": "audit-batch-routing-bfd-configuration-0",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether2"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*2",
+      "comment": "audit-batch-routing-bfd-configuration-1",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether3"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*1",
+      ".nextid": "*2",
+      "comment": "audit-batch-routing-bfd-configuration-0",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether2",
+      "min-rx": "300ms"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*2",
+      ".nextid": "*1",
+      "comment": "audit-batch-routing-bfd-configuration-1",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether3"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bfd/configuration/print",
+    "row": {
+      ".id": "*2",
+      ".nextid": "*FFFFFFFF",
+      "comment": "audit-batch-routing-bfd-configuration-1",
+      "disabled": "true",
+      "inactive": "true",
+      "interfaces": "ether3"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/template/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-template-0"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/template/print",
+    "row": {
+      ".id": "*3",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-template-1"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/template/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "hold-time": "2m",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-template-0"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*1",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-bgp-connection-clearing-parent",
+      "router-id": "192.0.2.229"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/connection/print",
+    "row": {
+      ".about": "instance not active",
+      ".id": "*1",
+      "disabled": "true",
+      "inactive": "true",
+      "instance": "audit-batch-bgp-connection-clearing-parent",
+      "local.role": "ebgp",
+      "name": "audit-batch-routing-bgp-connection-0",
+      "remote.address": "192.0.2.240/32",
+      "remote.as": "64515",
+      "routing-table": "main"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/connection/print",
+    "row": {
+      ".about": "instance not active",
+      ".id": "*2",
+      "disabled": "true",
+      "inactive": "true",
+      "instance": "audit-batch-bgp-connection-clearing-parent",
+      "local.role": "ebgp",
+      "name": "audit-batch-routing-bgp-connection-1",
+      "remote.address": "192.0.2.241/32",
+      "remote.as": "64515",
+      "routing-table": "main"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/connection/print",
+    "row": {
+      ".about": "instance not active",
+      ".id": "*1",
+      "disabled": "true",
+      "hold-time": "2m",
+      "inactive": "true",
+      "instance": "audit-batch-bgp-connection-clearing-parent",
+      "local.role": "ebgp",
+      "name": "audit-batch-routing-bgp-connection-0",
+      "remote.address": "192.0.2.240/32",
+      "remote.as": "64515",
+      "routing-table": "main"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*1",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-bgp-connection-clearing-parent",
+      "router-id": "192.0.2.229"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-0",
+      "router-id": "192.0.2.230"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*3",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-1",
+      "router-id": "192.0.2.231"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-0"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-0",
+      "router-id": "192.0.2.200"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/connection/print",
+    "row": {
+      ".about": "instance not active",
+      ".id": "*1",
+      "disabled": "true",
+      "inactive": "true",
+      "instance": "audit-batch-bgp-connection-clearing-parent",
+      "local.role": "ebgp",
+      "name": "audit-batch-routing-bgp-connection-0",
+      "remote.address": "192.0.2.240/32",
+      "remote.as": "64515",
+      "routing-table": "main"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/connection/print",
+    "row": {
+      ".about": "instance not active",
+      ".id": "*2",
+      "disabled": "true",
+      "inactive": "true",
+      "instance": "audit-batch-bgp-connection-clearing-parent",
+      "local.role": "ebgp",
+      "name": "audit-batch-routing-bgp-connection-1",
+      "remote.address": "192.0.2.241/32",
+      "remote.as": "64515",
+      "routing-table": "main"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/connection/print",
+    "row": {
+      ".about": "instance not active",
+      ".id": "*1",
+      "disabled": "true",
+      "hold-time": "2m",
+      "inactive": "true",
+      "instance": "audit-batch-bgp-connection-clearing-parent",
+      "local.role": "ebgp",
+      "name": "audit-batch-routing-bgp-connection-0",
+      "remote.address": "192.0.2.240/32",
+      "remote.as": "64515",
+      "routing-table": "main"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-0",
+      "router-id": "192.0.2.230"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*3",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-1",
+      "router-id": "192.0.2.231"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-0"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-routing-bgp-instance-0",
+      "router-id": "192.0.2.200"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*1",
+      "as": "64514",
+      "client-to-client-reflection": "true",
+      "disabled": "true",
+      "ignore-as-path-len": "false",
+      "name": "audit-batch-routing-bgp-instance-0",
+      "out-filter": "",
+      "redistribute-connected": "false",
+      "redistribute-ospf": "false",
+      "redistribute-other-bgp": "false",
+      "redistribute-rip": "false",
+      "redistribute-static": "false",
+      "router-id": "192.0.2.230",
+      "routing-table": ""
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*2",
+      "as": "64514",
+      "client-to-client-reflection": "true",
+      "disabled": "true",
+      "ignore-as-path-len": "false",
+      "name": "audit-batch-routing-bgp-instance-1",
+      "out-filter": "",
+      "redistribute-connected": "false",
+      "redistribute-ospf": "false",
+      "redistribute-other-bgp": "false",
+      "redistribute-rip": "false",
+      "redistribute-static": "false",
+      "router-id": "192.0.2.231",
+      "routing-table": ""
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/routing/bgp/instance/print",
+    "row": {
+      ".id": "*1",
+      "as": "64514",
+      "client-to-client-reflection": "true",
+      "cluster-id": "192.0.2.220",
+      "disabled": "true",
+      "ignore-as-path-len": "false",
+      "name": "audit-batch-routing-bgp-instance-0",
+      "out-filter": "",
+      "redistribute-connected": "false",
+      "redistribute-ospf": "false",
+      "redistribute-other-bgp": "false",
+      "redistribute-rip": "false",
+      "redistribute-static": "false",
+      "router-id": "192.0.2.230",
+      "routing-table": ""
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*10000000",
+        "ca-identity": "DummyCAIdentity",
+        "disabled": "true",
+        "fingerprint-algorithm": "sha256",
+        "name": "audit-scep-ra",
+        "on-smart-card": "false",
+        "ra-path": "/scep/audit-ra",
+        "ra-transaction-lifetime": "1h",
+        "server-url": "http://127.0.0.1/scep/audit",
+        "smart-card-key": "false",
+        "status": "idle",
+        "template": "audit-scep-ra-template"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*10000000",
+        "ca-identity": "DummyCAIdentity",
+        "disabled": "true",
+        "fingerprint-algorithm": "sha256",
+        "name": "audit-scep-ra",
+        "on-smart-card": "false",
+        "ra-path": "/scep/audit-ra",
+        "ra-transaction-lifetime": "1h",
+        "server-url": "http://127.0.0.1/scep/audit",
+        "smart-card-key": "false",
+        "status": "idle",
+        "template": "audit-scep-ra-template"
+      }
+    ]
+  }
+]

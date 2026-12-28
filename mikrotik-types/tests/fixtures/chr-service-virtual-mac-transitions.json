@@ -1,0 +1,1584 @@
+[
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*E",
+        "name": "dhcp",
+        "port": "67",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*F",
+        "name": "dhcpclient",
+        "port": "68",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*A",
+        "name": "reverse-proxy",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*B",
+        "name": "btest",
+        "port": "2000",
+        "proto": "tcp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*D",
+        "name": "discover",
+        "port": "5678",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*C",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "local": "10.64.1.100",
+        "remote": "10.64.1.2:50024",
+        "dynamic": "true",
+        "invalid": "false",
+        "connection": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/ip/service/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*E",
+        "name": "dhcp",
+        "port": "67",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*F",
+        "name": "dhcpclient",
+        "port": "68",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*A",
+        "name": "reverse-proxy",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*B",
+        "name": "btest",
+        "port": "2000",
+        "proto": "tcp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*D",
+        "name": "discover",
+        "port": "5678",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*C",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "local": "10.64.1.100",
+        "remote": "10.64.1.2:50024",
+        "dynamic": "true",
+        "invalid": "false",
+        "connection": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/ip/service/enable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*E",
+        "name": "dhcp",
+        "port": "67",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*F",
+        "name": "dhcpclient",
+        "port": "68",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*A",
+        "name": "reverse-proxy",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*B",
+        "name": "btest",
+        "port": "2000",
+        "proto": "tcp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*D",
+        "name": "discover",
+        "port": "5678",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*C",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "local": "10.64.1.100",
+        "remote": "10.64.1.2:50024",
+        "dynamic": "true",
+        "invalid": "false",
+        "connection": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/ip/service/disable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*E",
+        "name": "dhcp",
+        "port": "67",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*F",
+        "name": "dhcpclient",
+        "port": "68",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*A",
+        "name": "reverse-proxy",
+        "port": "443",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*B",
+        "name": "btest",
+        "port": "2000",
+        "proto": "tcp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*D",
+        "name": "discover",
+        "port": "5678",
+        "proto": "udp",
+        "dynamic": "true",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "available-from": "",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*C",
+        "name": "api",
+        "port": "8728",
+        "proto": "tcp",
+        "local": "10.64.1.100",
+        "remote": "10.64.1.2:50024",
+        "dynamic": "true",
+        "invalid": "false",
+        "connection": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "proto": "tcp",
+        "available-from": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "vrf": "main",
+        "max-sessions": "20",
+        "dynamic": "false",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/reset-mac-address",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/reset-mac-address",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "",
+        "bandwidth": "unlimited/unlimited",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/ip/service/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "address": "",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/ip/service/enable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/ip/service/disable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/ip/service/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "telnet",
+        "port": "23",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*1",
+        "name": "ftp",
+        "port": "21",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "www",
+        "port": "80",
+        "address": "",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "name": "ssh",
+        "port": "22",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "name": "www-ssl",
+        "port": "443",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*7",
+        "name": "api",
+        "port": "8728",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "name": "winbox",
+        "port": "8291",
+        "address": "",
+        "invalid": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "name": "api-ssl",
+        "port": "8729",
+        "address": "",
+        "certificate": "none",
+        "tls-version": "any",
+        "invalid": "false",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/reset-mac-address",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/reset-mac-address",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/ethernet/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "ether1",
+        "default-name": "ether1",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:00",
+        "orig-mac-address": "02:52:00:00:00:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "ether2",
+        "default-name": "ether2",
+        "mtu": "1500",
+        "mac-address": "02:52:00:00:00:01",
+        "orig-mac-address": "02:52:00:00:00:01",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "loop-protect": "default",
+        "loop-protect-status": "off",
+        "loop-protect-send-interval": "5s",
+        "loop-protect-disable-time": "5m",
+        "disable-running-check": "false",
+        "auto-negotiation": "true",
+        "advertise": "10M-half,10M-full,100M-half,100M-full,1000M-half,1000M-full,2500M-full,5000M-full,10000M-full",
+        "full-duplex": "true",
+        "cable-settings": "default",
+        "speed": "100Mbps",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  }
+]

@@ -1,0 +1,1116 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/routing/settings/print",
+    "rows": [
+      {
+        "single-process": "false",
+        "check-gateway-ping-interval": "10s",
+        "check-gateway-ping-timeout": "1s",
+        "check-gateway-ping-count": "2",
+        "policy-rules": "mangle,vrf-lookup,vrf-unreach,local,user,main"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/settings/get",
+    "rows": [],
+    "completion": {
+      "ret": "2"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/settings/print",
+    "rows": [
+      {
+        "single-process": "false",
+        "check-gateway-ping-interval": "10s",
+        "check-gateway-ping-timeout": "1s",
+        "check-gateway-ping-count": "3",
+        "policy-rules": "mangle,vrf-lookup,vrf-unreach,local,user,main"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/settings/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/settings/print",
+    "rows": [
+      {
+        "single-process": "false",
+        "check-gateway-ping-interval": "10s",
+        "check-gateway-ping-timeout": "1s",
+        "check-gateway-ping-count": "2",
+        "policy-rules": "mangle,vrf-lookup,vrf-unreach,local,user,main"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/settings/print",
+    "rows": [
+      {
+        "minimum-password-length": "0",
+        "minimum-categories": "0"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/settings/get",
+    "rows": [],
+    "completion": {
+      "ret": "0"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/settings/print",
+    "rows": [
+      {
+        "minimum-password-length": "2",
+        "minimum-categories": "0"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/settings/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/settings/print",
+    "rows": [
+      {
+        "minimum-password-length": "0",
+        "minimum-categories": "0"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/print",
+    "rows": [
+      {
+        "time": "06:42:20",
+        "date": "2026-10-07",
+        "time-zone-autodetect": "true",
+        "time-zone-name": "manual",
+        "gmt-offset": "+00:00",
+        "dst-active": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/get",
+    "rows": [],
+    "completion": {
+      "ret": "true"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/print",
+    "rows": [
+      {
+        "time": "06:42:21",
+        "date": "2026-10-07",
+        "time-zone-autodetect": "false",
+        "time-zone-name": "manual",
+        "gmt-offset": "+00:00",
+        "dst-active": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/print",
+    "rows": [
+      {
+        "time": "06:42:21",
+        "date": "2026-10-07",
+        "time-zone-autodetect": "true",
+        "time-zone-name": "manual",
+        "gmt-offset": "+00:00",
+        "dst-active": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/manual/print",
+    "rows": [
+      {
+        "time-zone": "+00:00",
+        "dst-delta": "+00:00",
+        "dst-start": "1970-01-01 00:00:00",
+        "dst-end": "1970-01-01 00:00:00"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/manual/get",
+    "rows": [],
+    "completion": {
+      "ret": "0"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/manual/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "invalid value of dst-delta, must be in form [+|-]HOURS[:MINUTES]"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/manual/print",
+    "rows": [
+      {
+        "time-zone": "+00:00",
+        "dst-delta": "+00:00",
+        "dst-start": "1970-01-01 00:00:00",
+        "dst-end": "1970-01-01 00:00:00"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/manual/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/manual/print",
+    "rows": [
+      {
+        "time-zone": "+00:00",
+        "dst-delta": "+00:00",
+        "dst-start": "1970-01-01 00:00:00",
+        "dst-end": "1970-01-01 00:00:00"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/clock/manual/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/leds/settings/print",
+    "rows": [
+      {
+        "all-leds-off": "never"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/leds/settings/get",
+    "rows": [],
+    "completion": {
+      "ret": "never"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/leds/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "failure: This feature is not supported on this board!"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/leds/settings/print",
+    "rows": [
+      {
+        "all-leds-off": "never"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/leds/settings/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/leds/settings/print",
+    "rows": [
+      {
+        "all-leds-off": "never"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/leds/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/advanced/print",
+    "rows": [
+      {
+        "use-local-address": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/advanced/get",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/advanced/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/advanced/print",
+    "rows": [
+      {
+        "use-local-address": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/advanced/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/advanced/print",
+    "rows": [
+      {
+        "use-local-address": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/advanced/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/back-to-home-file/settings/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "certificate": "none"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/back-to-home-file/settings/get",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/back-to-home-file/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter enabled"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/back-to-home-file/settings/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "certificate": "none"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/back-to-home-file/settings/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/back-to-home-file/settings/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "certificate": "none"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/cloud/back-to-home-file/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter enabled"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/settings/print",
+    "rows": [
+      {
+        "router-advertisement-route-distance": "1",
+        "router-advertisement-ignored-options": ""
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/settings/get",
+    "rows": [],
+    "completion": {
+      "ret": "1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/settings/print",
+    "rows": [
+      {
+        "router-advertisement-route-distance": "5",
+        "router-advertisement-ignored-options": ""
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/settings/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/settings/print",
+    "rows": [
+      {
+        "router-advertisement-route-distance": "1",
+        "router-advertisement-ignored-options": ""
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/prefix/default/print",
+    "rows": [
+      {
+        "autonomous": "true",
+        "dhcp6-pd-preferred": "false",
+        "valid-lifetime": "4w2d",
+        "preferred-lifetime": "1w"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/prefix/default/get",
+    "rows": [],
+    "completion": {
+      "ret": "true"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/prefix/default/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/prefix/default/print",
+    "rows": [
+      {
+        "autonomous": "false",
+        "dhcp6-pd-preferred": "false",
+        "valid-lifetime": "4w2d",
+        "preferred-lifetime": "1w"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/prefix/default/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/prefix/default/print",
+    "rows": [
+      {
+        "autonomous": "true",
+        "dhcp6-pd-preferred": "false",
+        "valid-lifetime": "4w2d",
+        "preferred-lifetime": "1w"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/prefix/default/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/service/webserver/print",
+    "rows": [
+      {
+        "index-plain": "true",
+        "webfig-plain": "true",
+        "graphs-plain": "true",
+        "rest-plain": "true",
+        "crl-plain": "true",
+        "scep-plain": "true",
+        "acme-plain": "true",
+        "index-secure": "true",
+        "webfig-secure": "true",
+        "graphs-secure": "true",
+        "rest-secure": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/service/webserver/get",
+    "rows": [],
+    "completion": {
+      "ret": "true"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/service/webserver/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/service/webserver/print",
+    "rows": [
+      {
+        "index-plain": "true",
+        "webfig-plain": "true",
+        "graphs-plain": "false",
+        "rest-plain": "true",
+        "crl-plain": "true",
+        "scep-plain": "true",
+        "acme-plain": "true",
+        "index-secure": "true",
+        "webfig-secure": "true",
+        "graphs-secure": "true",
+        "rest-secure": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/service/webserver/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/service/webserver/print",
+    "rows": [
+      {
+        "index-plain": "true",
+        "webfig-plain": "true",
+        "graphs-plain": "false",
+        "rest-plain": "true",
+        "crl-plain": "true",
+        "scep-plain": "true",
+        "acme-plain": "true",
+        "index-secure": "true",
+        "webfig-secure": "true",
+        "graphs-secure": "true",
+        "rest-secure": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/service/webserver/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/shutdown",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/settings/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/user/settings/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (settings)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/print",
+    "rows": [
+      {
+        "time": "06:42:26",
+        "date": "oct/07/2026",
+        "time-zone-autodetect": "true",
+        "time-zone-name": "manual",
+        "gmt-offset": "+00:00",
+        "dst-active": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/get",
+    "rows": [],
+    "completion": {
+      "ret": "true"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/print",
+    "rows": [
+      {
+        "time": "06:42:26",
+        "date": "oct/07/2026",
+        "time-zone-autodetect": "false",
+        "time-zone-name": "manual",
+        "gmt-offset": "+00:00",
+        "dst-active": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/print",
+    "rows": [
+      {
+        "time": "06:42:26",
+        "date": "oct/07/2026",
+        "time-zone-autodetect": "false",
+        "time-zone-name": "manual",
+        "gmt-offset": "+00:00",
+        "dst-active": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/manual/print",
+    "rows": [
+      {
+        "time-zone": "+00:00",
+        "dst-delta": "+00:00",
+        "dst-start": "jan/01/1970 00:00:00",
+        "dst-end": "jan/01/1970 00:00:00"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/manual/get",
+    "rows": [],
+    "completion": {
+      "ret": "0"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/manual/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "invalid value of dst-delta, must be in form [+|-]HOURS[:MINUTES]"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/manual/print",
+    "rows": [
+      {
+        "time-zone": "+00:00",
+        "dst-delta": "+00:00",
+        "dst-start": "jan/01/1970 00:00:00",
+        "dst-end": "jan/01/1970 00:00:00"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/manual/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/manual/print",
+    "rows": [
+      {
+        "time-zone": "+00:00",
+        "dst-delta": "+00:00",
+        "dst-start": "jan/01/1970 00:00:00",
+        "dst-end": "jan/01/1970 00:00:00"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/clock/manual/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/leds/settings/print",
+    "rows": [
+      {
+        "all-leds-off": "never"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/leds/settings/get",
+    "rows": [],
+    "completion": {
+      "ret": "never"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/leds/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "failure: This feature is not supported on this board!"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/leds/settings/print",
+    "rows": [
+      {
+        "all-leds-off": "never"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/leds/settings/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/leds/settings/print",
+    "rows": [
+      {
+        "all-leds-off": "never"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/leds/settings/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/advanced/print",
+    "rows": [
+      {
+        "use-local-address": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/advanced/get",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/advanced/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/advanced/print",
+    "rows": [
+      {
+        "use-local-address": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/advanced/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/advanced/print",
+    "rows": [
+      {
+        "use-local-address": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/advanced/set",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/cloud/back-to-home-file/settings/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/nd/settings/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/nd/prefix/default/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/service/webserver/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/shutdown",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  }
+]

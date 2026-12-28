@@ -1,0 +1,564 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-pim",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-pim",
+        "rp-hash-mask-length": "28",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "ether2",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "ether2",
+        "cost": "3",
+        "split-horizon": "true",
+        "poison-reverse": "true",
+        "use-bfd": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "ether2",
+        "cost": "3",
+        "split-horizon": "true",
+        "poison-reverse": "true",
+        "use-bfd": "false",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-pim",
+        "interfaces": "ether2",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-pim",
+        "interfaces": "ether2",
+        "hello-period": "40s",
+        "priority": "3",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-pim",
+        "interfaces": "ether2",
+        "hello-period": "40s",
+        "priority": "3",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/static-rp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-pim",
+        "group": "239.0.0.0/8",
+        "address": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/static-rp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-pim",
+        "group": "239.0.0.0/8",
+        "address": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rpki/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "group": "audit-next-rpki",
+        "address": "127.0.0.1",
+        "port": "3323",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rpki/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "group": "audit-next-rpki",
+        "address": "127.0.0.1",
+        "port": "3323",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rpki/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "group": "audit-next-rpki",
+        "address": "127.0.0.1",
+        "port": "3323",
+        "vrf": "main",
+        "refresh-interval": "3600",
+        "retry-interval": "600",
+        "expire-interval": "7200",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "route-timeout": "120",
+        "route-gc-timeout": "180",
+        "update-interval": "45",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "route-timeout": "120",
+        "route-gc-timeout": "180",
+        "update-interval": "45",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-pim",
+        "rp-hash-mask-length": "28",
+        "inactive": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "all",
+        "cost": "3",
+        "split-horizon": "true",
+        "poison-reverse": "true",
+        "use-bfd": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "ether2",
+        "cost": "3",
+        "split-horizon": "true",
+        "poison-reverse": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "ether2",
+        "cost": "3",
+        "split-horizon": "true",
+        "poison-reverse": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-pim",
+        "interfaces": "all",
+        "hello-period": "40s",
+        "priority": "3",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rpki/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "group": "audit-next-rpki",
+        "address": "127.0.0.1",
+        "port": "3323",
+        "preference": "3",
+        "refresh-interval": "120",
+        "retry-interval": "180",
+        "expire-interval": "900",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rpki/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "group": "audit-next-rpki",
+        "address": "127.0.0.1",
+        "port": "3323",
+        "vrf": "main",
+        "preference": "3",
+        "refresh-interval": "120",
+        "retry-interval": "180",
+        "expire-interval": "900",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "originate-default": "always",
+        "route-timeout": "120",
+        "route-gc-timeout": "180",
+        "update-interval": "45",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "originate-default": "always",
+        "route-timeout": "120",
+        "route-gc-timeout": "180",
+        "update-interval": "45",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "ether2",
+        "source-addresses": "192.0.2.200",
+        "cost": "3",
+        "split-horizon": "true",
+        "poison-reverse": "true",
+        "use-bfd": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-rip",
+        "interfaces": "all",
+        "source-addresses": "192.0.2.200",
+        "cost": "3",
+        "split-horizon": "true",
+        "poison-reverse": "true",
+        "use-bfd": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "ether2",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "all",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "ether2",
+        "hello-period": "40s",
+        "priority": "3",
+        "source-addresses": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "all",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "all",
+        "hello-period": "40s",
+        "priority": "3",
+        "source-addresses": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "all",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "ether2",
+        "hello-period": "40s",
+        "priority": "3",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "all",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "ether2",
+        "hello-period": "40s",
+        "priority": "3",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      },
+      {
+        ".id": "*2",
+        "instance": "audit-next-pim",
+        "interfaces": "all",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "originate-default": "never",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "originate-default": "if-installed",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-next-rip",
+        "originate-default": "always",
+        "disabled": "true"
+      }
+    ]
+  }
+]

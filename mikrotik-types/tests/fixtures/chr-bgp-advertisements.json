@@ -1,0 +1,60 @@
+[
+  {
+    "command": "/routing/bgp/advertisements/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "nexthop": "192.0.2.1",
+        "origin": "igp",
+        "peer": "audit-live-peer",
+        "prefix": "198.51.100.0/24"
+      }
+    ],
+    "side": "client"
+  },
+  {
+    "command": "/routing/bgp/advertisements/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "nexthop": "192.0.2.2",
+        "origin": "igp",
+        "peer": "audit-live-peer",
+        "prefix": "198.51.101.0/24"
+      }
+    ],
+    "side": "server"
+  },
+  {
+    "command": "/routing/bgp/advertisements/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "afi": "ip",
+        "as-path": "sequence 65001",
+        "dst": "198.51.100.0/24",
+        "nexthop": "192.0.2.1",
+        "origin": "0",
+        "peer": "audit-live-peer-1"
+      }
+    ],
+    "side": "client"
+  },
+  {
+    "command": "/routing/bgp/advertisements/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "afi": "ip",
+        "as-path": "sequence 65002",
+        "dst": "198.51.101.0/24",
+        "nexthop": "192.0.2.2",
+        "origin": "0",
+        "peer": "audit-live-peer-1"
+      }
+    ],
+    "side": "server"
+  }
+]

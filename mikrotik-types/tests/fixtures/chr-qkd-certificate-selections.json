@@ -1,0 +1,53 @@
+[
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/print",
+    "rows": [
+      {
+        "address": "",
+        "cache-size": "2",
+        "cache-state": "0",
+        "certificate": "*FFFFFFFF",
+        "enabled": "false",
+        "key-size": "128",
+        "kme-id": "",
+        "peer-sae-id": "",
+        "total-keys-received": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.22.1",
+    "command": "/ip/ipsec/key/qkd/print",
+    "rows": [
+      {
+        "address": "",
+        "cache-size": "2",
+        "cache-state": "0",
+        "certificate": "none",
+        "enabled": "false",
+        "key-size": "128",
+        "kme-id": "",
+        "peer-sae-id": "",
+        "total-keys-received": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/print",
+    "rows": [
+      {
+        "enabled": "true",
+        "address": "10.0.2.2:63292",
+        "kme-id": "audit-owned-kme",
+        "key-size": "256",
+        "certificate": "audit-owned-qkd-sae.pem_0",
+        "peer-sae-id": "audit-owned-peer-sae",
+        "cache-size": "2",
+        "cache-state": "0",
+        "total-keys-received": "1"
+      }
+    ]
+  }
+]

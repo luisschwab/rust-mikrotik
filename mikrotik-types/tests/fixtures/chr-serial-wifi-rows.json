@@ -1,0 +1,197 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/interface/ppp-server/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "authentication": "pap,chap,mschap1,mschap2",
+        "data-channel": "0",
+        "disabled": "true",
+        "max-mru": "1500",
+        "max-mtu": "1500",
+        "mrru": "disabled",
+        "name": "audit-ppp-server",
+        "null-modem": "false",
+        "port": "*FFFFFFFF",
+        "profile": "default",
+        "ring-count": "1",
+        "running": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/ppp-client/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "add-default-route": "true",
+        "allow": "pap,chap,mschap1,mschap2",
+        "data-channel": "0",
+        "default-route-distance": "1",
+        "dial-command": "ATDT",
+        "dial-on-demand": "true",
+        "disabled": "true",
+        "info-channel": "0",
+        "keepalive-timeout": "30",
+        "max-mru": "1500",
+        "max-mtu": "1500",
+        "mrru": "disabled",
+        "name": "audit-ppp-client",
+        "null-modem": "false",
+        "port": "*FFFFFFFF",
+        "profile": "default",
+        "running": "false",
+        "use-peer-dns": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/wifi/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "arp-timeout": "auto",
+        "bound": "false",
+        "configuration.ssid": "audit-wifi",
+        "disabled": "true",
+        "inactive": "true",
+        "mac-address": "02:00:00:54:10:01",
+        "master": "true",
+        "name": "audit-wifi",
+        "radio-mac": "02:00:00:54:10:01",
+        "running": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/ppp-server/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "authentication": "pap,chap,mschap1,mschap2",
+        "data-channel": "0",
+        "disabled": "true",
+        "max-mru": "1500",
+        "max-mtu": "1500",
+        "mrru": "disabled",
+        "name": "audit-ppp-server",
+        "null-modem": "false",
+        "port": "*FFFFFFFF",
+        "profile": "default",
+        "ring-count": "1",
+        "running": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/ppp-client/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "add-default-route": "true",
+        "allow": "pap,chap,mschap1,mschap2",
+        "data-channel": "0",
+        "default-route-distance": "1",
+        "dial-command": "ATDT",
+        "dial-on-demand": "true",
+        "disabled": "true",
+        "info-channel": "0",
+        "keepalive-timeout": "30",
+        "max-mru": "1500",
+        "max-mtu": "1500",
+        "mrru": "disabled",
+        "name": "audit-ppp-client",
+        "null-modem": "false",
+        "port": "*FFFFFFFF",
+        "profile": "default",
+        "running": "false",
+        "use-peer-dns": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/wifi/print",
+    "phase": "reset",
+    "rows": [
+      {
+        ".id": "*3",
+        "arp-timeout": "auto",
+        "bound": "false",
+        "disabled": "true",
+        "inactive": "true",
+        "l2mtu": "1560",
+        "mac-address": "02:00:00:54:10:01",
+        "master": "true",
+        "name": "audit-wifi-reset-0",
+        "radio-mac": "02:00:00:54:10:01",
+        "running": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/wifi/print",
+    "phase": "reset",
+    "rows": [
+      {
+        ".id": "*4",
+        "arp-timeout": "auto",
+        "bound": "false",
+        "disabled": "true",
+        "inactive": "true",
+        "l2mtu": "1560",
+        "mac-address": "02:00:00:54:10:02",
+        "master": "true",
+        "name": "audit-wifi-reset-1",
+        "radio-mac": "02:00:00:54:10:02",
+        "running": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/wifi/print",
+    "phase": "reset",
+    "rows": [
+      {
+        ".id": "*3",
+        "arp-timeout": "auto",
+        "bound": "false",
+        "disabled": "true",
+        "inactive": "true",
+        "l2mtu": "1560",
+        "mac-address": "02:00:00:54:10:01",
+        "master": "true",
+        "name": "audit-wifi-reset-0",
+        "radio-mac": "02:00:00:54:10:01",
+        "running": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/wifi/print",
+    "phase": "reset",
+    "rows": [
+      {
+        ".id": "*4",
+        "arp-timeout": "auto",
+        "bound": "false",
+        "disabled": "true",
+        "inactive": "true",
+        "l2mtu": "1560",
+        "mac-address": "02:00:00:54:10:02",
+        "master": "true",
+        "name": "audit-wifi-reset-1",
+        "radio-mac": "02:00:00:54:10:02",
+        "running": "false"
+      }
+    ]
+  }
+]

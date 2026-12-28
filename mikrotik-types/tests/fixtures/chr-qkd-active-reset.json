@@ -1,0 +1,36 @@
+[
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/print",
+    "rows": [
+      {
+        "enabled": "true",
+        "address": "10.0.2.2:63423",
+        "kme-id": "audit-owned-kme",
+        "key-size": "256",
+        "certificate": "audit-owned-qkd-sae.pem_0",
+        "peer-sae-id": "audit-owned-peer-sae",
+        "cache-size": "2",
+        "cache-state": "0",
+        "total-keys-received": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "address": "",
+        "kme-id": "",
+        "key-size": "128",
+        "certificate": "*FFFFFFFF",
+        "peer-sae-id": "",
+        "cache-size": "2",
+        "cache-state": "0",
+        "total-keys-received": "1"
+      }
+    ]
+  }
+]

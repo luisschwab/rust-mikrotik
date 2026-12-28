@@ -1,0 +1,91 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/caps-man/interface/print",
+    "fixture": "menu:/caps-man/interface",
+    "model": "mikrotik_types::api::service::caps_man_interface::CapsManInterface",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*4",
+      "arp-timeout": "auto",
+      "bound": "false",
+      "configuration.ssid": "audit-batch-caps-man-interface-0",
+      "disabled": "true",
+      "inactive": "true",
+      "mac-address": "02:54:00:00:90:01",
+      "master": "true",
+      "master-interface": "none",
+      "name": "audit-batch-caps-man-interface-0",
+      "radio-mac": "02:54:00:00:90:01",
+      "running": "false"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/caps-man/interface/print",
+    "fixture": "menu:/caps-man/interface",
+    "model": "mikrotik_types::api::service::caps_man_interface::CapsManInterface",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*5",
+      "arp-timeout": "auto",
+      "bound": "false",
+      "configuration.ssid": "audit-batch-caps-man-interface-1",
+      "disabled": "true",
+      "inactive": "true",
+      "mac-address": "02:54:00:00:90:02",
+      "master": "true",
+      "master-interface": "none",
+      "name": "audit-batch-caps-man-interface-1",
+      "radio-mac": "02:54:00:00:90:02",
+      "running": "false"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/caps-man/interface/print",
+    "fixture": "menu:/caps-man/interface",
+    "model": "mikrotik_types::api::service::caps_man_interface::CapsManInterface",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*4",
+      "arp-timeout": "auto",
+      "bound": "false",
+      "channel.frequency": "5180",
+      "configuration.ssid": "audit-batch-caps-man-interface-0",
+      "disabled": "true",
+      "inactive": "true",
+      "mac-address": "02:54:00:00:90:01",
+      "master": "true",
+      "master-interface": "none",
+      "name": "audit-batch-caps-man-interface-0",
+      "radio-mac": "02:54:00:00:90:01",
+      "running": "false"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/caps-man/interface/print",
+    "fixture": "menu:/caps-man/interface",
+    "model": "mikrotik_types::api::service::caps_man_interface::CapsManInterface",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*4",
+      "arp-timeout": "auto",
+      "bound": "false",
+      "configuration.ssid": "audit-batch-caps-man-interface-0",
+      "disabled": "false",
+      "inactive": "true",
+      "mac-address": "02:54:00:00:90:01",
+      "master": "true",
+      "master-interface": "none",
+      "name": "audit-batch-caps-man-interface-0",
+      "radio-mac": "02:54:00:00:90:01",
+      "running": "false"
+    }
+  }
+]

@@ -1,0 +1,569 @@
+{
+  "menus": [
+    {
+      "before": [
+        {
+          ".id": "*1",
+          ".nextid": "*2",
+          "chain": "audit-debug",
+          "comment": "audit-first",
+          "disabled": "true",
+          "inactive": "true",
+          "rule": "accept"
+        },
+        {
+          ".id": "*2",
+          "chain": "audit-debug",
+          "comment": "audit-second",
+          "disabled": "true",
+          "inactive": "true",
+          "rule": "reject"
+        }
+      ],
+      "command": "/routing/filter/rule/print",
+      "moved": [
+        {
+          ".id": "*2",
+          ".nextid": "*1",
+          "chain": "audit-debug",
+          "comment": "audit-second",
+          "disabled": "true",
+          "inactive": "true",
+          "rule": "reject"
+        },
+        {
+          ".id": "*1",
+          ".nextid": "*2",
+          "chain": "audit-debug",
+          "comment": "audit-first",
+          "disabled": "true",
+          "inactive": "true",
+          "rule": "accept"
+        }
+      ],
+      "restored": [
+        {
+          ".id": "*1",
+          ".nextid": "*2",
+          "chain": "audit-debug",
+          "comment": "audit-first",
+          "disabled": "true",
+          "inactive": "true",
+          "rule": "accept"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*FFFFFFFF",
+          "chain": "audit-debug",
+          "comment": "audit-second",
+          "disabled": "true",
+          "inactive": "true",
+          "rule": "reject"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "64512:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          "comment": "audit-second",
+          "communities": "64512:2",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ],
+      "command": "/routing/filter/community-list/print",
+      "moved": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "64512:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*1",
+          "comment": "audit-second",
+          "communities": "64512:2",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ],
+      "restored": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "64512:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*FFFFFFFF",
+          "comment": "audit-second",
+          "communities": "64512:2",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "64512:1:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          "comment": "audit-second",
+          "communities": "64512:2:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ],
+      "command": "/routing/filter/community-large-list/print",
+      "moved": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "64512:1:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*1",
+          "comment": "audit-second",
+          "communities": "64512:2:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ],
+      "restored": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "64512:1:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*FFFFFFFF",
+          "comment": "audit-second",
+          "communities": "64512:2:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "rt:64512:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          "comment": "audit-second",
+          "communities": "rt:64512:2",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ],
+      "command": "/routing/filter/community-ext-list/print",
+      "moved": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "rt:64512:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*1",
+          "comment": "audit-second",
+          "communities": "rt:64512:2",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ],
+      "restored": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "communities": "rt:64512:1",
+          "disabled": "true",
+          "list": "audit-debug"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*FFFFFFFF",
+          "comment": "audit-second",
+          "communities": "rt:64512:2",
+          "disabled": "true",
+          "list": "audit-debug"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "disabled": "true",
+          "list": "audit-debug",
+          "range": "64512-64520"
+        },
+        {
+          ".id": "*2",
+          "comment": "audit-second",
+          "disabled": "true",
+          "list": "audit-debug",
+          "range": "64521-64530"
+        }
+      ],
+      "command": "/routing/filter/num-list/print",
+      "moved": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "disabled": "true",
+          "list": "audit-debug",
+          "range": "64512-64520"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*1",
+          "comment": "audit-second",
+          "disabled": "true",
+          "list": "audit-debug",
+          "range": "64521-64530"
+        }
+      ],
+      "restored": [
+        {
+          ".id": "*1",
+          "comment": "audit-first",
+          "disabled": "true",
+          "list": "audit-debug",
+          "range": "64512-64520"
+        },
+        {
+          ".id": "*2",
+          ".nextid": "*FFFFFFFF",
+          "comment": "audit-second",
+          "disabled": "true",
+          "list": "audit-debug",
+          "range": "64521-64530"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          ".id": "*0",
+          ".nextid": "*1",
+          "auto-isolate": "false",
+          "bpdu-guard": "false",
+          "bridge": "audit-debug",
+          "broadcast-flood": "true",
+          "comment": "audit-first",
+          "disabled": "true",
+          "dynamic": "false",
+          "edge": "auto",
+          "fast-leave": "false",
+          "frame-types": "admit-all",
+          "horizon": "none",
+          "inactive": "true",
+          "ingress-filtering": "true",
+          "interface": "audit-if1",
+          "learn": "auto",
+          "managed": "false",
+          "multicast-router": "temporary-query",
+          "mvrp-applicant-state": "normal-participant",
+          "mvrp-registrar-state": "normal",
+          "point-to-point": "auto",
+          "priority": "0x80",
+          "pvid": "1",
+          "restricted-role": "false",
+          "restricted-tcn": "false",
+          "status": "disabled",
+          "tag-stacking": "false",
+          "trusted": "false",
+          "trusted-dhcpv6": "false",
+          "trusted-ra": "false",
+          "unknown-multicast-flood": "true",
+          "unknown-unicast-flood": "true"
+        },
+        {
+          ".id": "*1",
+          ".nextid": "*FFFFFFFF",
+          "auto-isolate": "false",
+          "bpdu-guard": "false",
+          "bridge": "audit-debug",
+          "broadcast-flood": "true",
+          "comment": "audit-second",
+          "disabled": "true",
+          "dynamic": "false",
+          "edge": "auto",
+          "fast-leave": "false",
+          "frame-types": "admit-all",
+          "horizon": "none",
+          "inactive": "true",
+          "ingress-filtering": "true",
+          "interface": "audit-if2",
+          "learn": "auto",
+          "managed": "false",
+          "multicast-router": "temporary-query",
+          "mvrp-applicant-state": "normal-participant",
+          "mvrp-registrar-state": "normal",
+          "point-to-point": "auto",
+          "priority": "0x80",
+          "pvid": "1",
+          "restricted-role": "false",
+          "restricted-tcn": "false",
+          "status": "disabled",
+          "tag-stacking": "false",
+          "trusted": "false",
+          "trusted-dhcpv6": "false",
+          "trusted-ra": "false",
+          "unknown-multicast-flood": "true",
+          "unknown-unicast-flood": "true"
+        }
+      ],
+      "command": "/interface/bridge/port/print",
+      "moved": [
+        {
+          ".id": "*1",
+          ".nextid": "*0",
+          "auto-isolate": "false",
+          "bpdu-guard": "false",
+          "bridge": "audit-debug",
+          "broadcast-flood": "true",
+          "comment": "audit-second",
+          "disabled": "true",
+          "dynamic": "false",
+          "edge": "auto",
+          "fast-leave": "false",
+          "frame-types": "admit-all",
+          "horizon": "none",
+          "inactive": "true",
+          "ingress-filtering": "true",
+          "interface": "audit-if2",
+          "learn": "auto",
+          "managed": "false",
+          "multicast-router": "temporary-query",
+          "mvrp-applicant-state": "normal-participant",
+          "mvrp-registrar-state": "normal",
+          "point-to-point": "auto",
+          "priority": "0x80",
+          "pvid": "1",
+          "restricted-role": "false",
+          "restricted-tcn": "false",
+          "status": "disabled",
+          "tag-stacking": "false",
+          "trusted": "false",
+          "trusted-dhcpv6": "false",
+          "trusted-ra": "false",
+          "unknown-multicast-flood": "true",
+          "unknown-unicast-flood": "true"
+        },
+        {
+          ".id": "*0",
+          ".nextid": "*FFFFFFFF",
+          "auto-isolate": "false",
+          "bpdu-guard": "false",
+          "bridge": "audit-debug",
+          "broadcast-flood": "true",
+          "comment": "audit-first",
+          "disabled": "true",
+          "dynamic": "false",
+          "edge": "auto",
+          "fast-leave": "false",
+          "frame-types": "admit-all",
+          "horizon": "none",
+          "inactive": "true",
+          "ingress-filtering": "true",
+          "interface": "audit-if1",
+          "learn": "auto",
+          "managed": "false",
+          "multicast-router": "temporary-query",
+          "mvrp-applicant-state": "normal-participant",
+          "mvrp-registrar-state": "normal",
+          "point-to-point": "auto",
+          "priority": "0x80",
+          "pvid": "1",
+          "restricted-role": "false",
+          "restricted-tcn": "false",
+          "status": "disabled",
+          "tag-stacking": "false",
+          "trusted": "false",
+          "trusted-dhcpv6": "false",
+          "trusted-ra": "false",
+          "unknown-multicast-flood": "true",
+          "unknown-unicast-flood": "true"
+        }
+      ],
+      "restored": [
+        {
+          ".id": "*1",
+          ".nextid": "*0",
+          "auto-isolate": "false",
+          "bpdu-guard": "false",
+          "bridge": "audit-debug",
+          "broadcast-flood": "true",
+          "comment": "audit-second",
+          "disabled": "true",
+          "dynamic": "false",
+          "edge": "auto",
+          "fast-leave": "false",
+          "frame-types": "admit-all",
+          "horizon": "none",
+          "inactive": "true",
+          "ingress-filtering": "true",
+          "interface": "audit-if2",
+          "learn": "auto",
+          "managed": "false",
+          "multicast-router": "temporary-query",
+          "mvrp-applicant-state": "normal-participant",
+          "mvrp-registrar-state": "normal",
+          "point-to-point": "auto",
+          "priority": "0x80",
+          "pvid": "1",
+          "restricted-role": "false",
+          "restricted-tcn": "false",
+          "status": "disabled",
+          "tag-stacking": "false",
+          "trusted": "false",
+          "trusted-dhcpv6": "false",
+          "trusted-ra": "false",
+          "unknown-multicast-flood": "true",
+          "unknown-unicast-flood": "true"
+        },
+        {
+          ".id": "*0",
+          ".nextid": "*FFFFFFFF",
+          "auto-isolate": "false",
+          "bpdu-guard": "false",
+          "bridge": "audit-debug",
+          "broadcast-flood": "true",
+          "comment": "audit-first",
+          "disabled": "true",
+          "dynamic": "false",
+          "edge": "auto",
+          "fast-leave": "false",
+          "frame-types": "admit-all",
+          "horizon": "none",
+          "inactive": "true",
+          "ingress-filtering": "true",
+          "interface": "audit-if1",
+          "learn": "auto",
+          "managed": "false",
+          "multicast-router": "temporary-query",
+          "mvrp-applicant-state": "normal-participant",
+          "mvrp-registrar-state": "normal",
+          "point-to-point": "auto",
+          "priority": "0x80",
+          "pvid": "1",
+          "restricted-role": "false",
+          "restricted-tcn": "false",
+          "status": "disabled",
+          "tag-stacking": "false",
+          "trusted": "false",
+          "trusted-dhcpv6": "false",
+          "trusted-ra": "false",
+          "unknown-multicast-flood": "true",
+          "unknown-unicast-flood": "true"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          ".about": "instance is no active",
+          ".id": "*1",
+          "comment": "audit-first",
+          "disabled": "true",
+          "inactive": "true",
+          "instance": "audit-debug",
+          "interfaces": "audit-if1",
+          "levels": "l1"
+        },
+        {
+          ".about": "instance is no active",
+          ".id": "*2",
+          "comment": "audit-second",
+          "disabled": "true",
+          "inactive": "true",
+          "instance": "audit-debug",
+          "interfaces": "audit-if2",
+          "levels": "l1"
+        }
+      ],
+      "command": "/routing/isis/interface-template/print",
+      "moved": [
+        {
+          ".about": "instance is no active",
+          ".id": "*1",
+          "comment": "audit-first",
+          "disabled": "true",
+          "inactive": "true",
+          "instance": "audit-debug",
+          "interfaces": "audit-if1",
+          "levels": "l1"
+        },
+        {
+          ".about": "instance is no active",
+          ".id": "*2",
+          ".nextid": "*1",
+          "comment": "audit-second",
+          "disabled": "true",
+          "inactive": "true",
+          "instance": "audit-debug",
+          "interfaces": "audit-if2",
+          "levels": "l1"
+        }
+      ],
+      "restored": [
+        {
+          ".about": "instance is no active",
+          ".id": "*1",
+          "comment": "audit-first",
+          "disabled": "true",
+          "inactive": "true",
+          "instance": "audit-debug",
+          "interfaces": "audit-if1",
+          "levels": "l1"
+        },
+        {
+          ".about": "instance is no active",
+          ".id": "*2",
+          ".nextid": "*FFFFFFFF",
+          "comment": "audit-second",
+          "disabled": "true",
+          "inactive": "true",
+          "instance": "audit-debug",
+          "interfaces": "audit-if2",
+          "levels": "l1"
+        }
+      ]
+    }
+  ],
+  "router_os_version": "7.24.5"
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "router_os_version": "7.22.3",
+    "command": "/ip/ipsec/key/qkd/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::ip::additional::IpIpsecKeyQkd",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      "address": "",
+      "cache-size": "2",
+      "cache-state": "0",
+      "certificate": "none",
+      "enabled": "false",
+      "key-size": "128",
+      "kme-id": "",
+      "peer-sae-id": "",
+      "total-keys-received": "0"
+    },
+    "expected_fields": [
+      "address",
+      "kme-id",
+      "peer-sae-id"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/interface/bridge/port-controller/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::interface::legacy::BridgePortController",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      "bridge": "none",
+      "cascade-ports": "",
+      "switch": "none"
+    },
+    "expected_fields": [
+      "cascade-ports"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/interface/bridge/port-extender/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::interface::legacy::BridgePortExtender",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      "control-ports": "",
+      "excluded-ports": "",
+      "switch": "none"
+    },
+    "expected_fields": [
+      "control-ports",
+      "excluded-ports"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/interface/wireless/cap/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::interface::legacy::WirelessCap",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      "bridge": "none",
+      "caps-man-addresses": "",
+      "caps-man-certificate-common-names": "",
+      "caps-man-names": "",
+      "certificate": "none",
+      "discovery-interfaces": "",
+      "enabled": "false",
+      "interfaces": "",
+      "lock-to-caps-man": "false",
+      "static-virtual": "false"
+    },
+    "expected_fields": [
+      "caps-man-addresses",
+      "caps-man-certificate-common-names",
+      "caps-man-names",
+      "discovery-interfaces",
+      "interfaces"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/interface/wireless/sniffer/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::interface::legacy::WirelessSniffer",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      "channel-time": "200ms",
+      "file-limit": "10",
+      "file-name": "",
+      "memory-limit": "10",
+      "multiple-channels": "false",
+      "only-headers": "false",
+      "receive-errors": "false",
+      "streaming-enabled": "false",
+      "streaming-max-rate": "0",
+      "streaming-server": "0.0.0.0"
+    },
+    "expected_fields": [
+      "file-name"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/ip/dhcp-server/alert/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::ip::configured::DhcpServerAlert",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "alert-timeout": "1h",
+      "comment": "audit-alert",
+      "disabled": "true",
+      "interface": "audit-vlan",
+      "invalid": "true",
+      "unknown-server": "",
+      "valid-server": ""
+    },
+    "expected_fields": [
+      "unknown-server"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/ip/route/nexthop/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::ip::legacy::IpRouteNexthop",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*81A557C",
+      "address": "10.64.1.2",
+      "check-gateway": "none",
+      "forwarding-nexthop": "",
+      "gw-state": "reachable",
+      "interface": "",
+      "scope": "10"
+    },
+    "expected_fields": [
+      "forwarding-nexthop",
+      "interface"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/ip/hotspot/profile/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::ip::HotspotProfile",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*0",
+      "default": "true",
+      "dns-name": "",
+      "hotspot-address": "0.0.0.0",
+      "html-directory": "hotspot",
+      "html-directory-override": "",
+      "http-cookie-lifetime": "3d",
+      "http-proxy": "0.0.0.0:0",
+      "login-by": "cookie,http-chap",
+      "name": "default",
+      "rate-limit": "",
+      "smtp-server": "0.0.0.0",
+      "split-user-domain": "false",
+      "use-radius": "false"
+    },
+    "expected_fields": [
+      "rate-limit"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/caps-man/manager/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::service::CapsManManager",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      "ca-certificate": "none",
+      "certificate": "none",
+      "enabled": "false",
+      "package-path": "",
+      "require-peer-certificate": "false",
+      "upgrade-policy": "none"
+    },
+    "expected_fields": [
+      "package-path"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/routing/filter/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::routing::legacy_rules::RoutingFilterV6",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "accept",
+      "chain": "audit-filter",
+      "comment": "audit-filter",
+      "disabled": "true",
+      "invert-match": "false",
+      "prefix": "198.18.0.0/16",
+      "set-bgp-prepend-path": ""
+    },
+    "expected_fields": [
+      "set-bgp-prepend-path"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/routing/bgp/aggregate/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::routing::legacy_networks::RoutingBgpAggregateV6",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*0",
+      "active": "false",
+      "advertise-filter": "",
+      "attribute-filter": "",
+      "comment": "audit-bgp-aggregate",
+      "disabled": "true",
+      "include-igp": "false",
+      "inherit-attributes": "true",
+      "instance": "default",
+      "prefix": "198.18.93.0/24",
+      "summary-only": "true",
+      "suppress-filter": ""
+    },
+    "expected_fields": [
+      "advertise-filter",
+      "attribute-filter",
+      "suppress-filter"
+    ]
+  },
+  {
+    "router_os_version": "6.49.17",
+    "command": "/routing/bgp/instance/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::routing::BgpInstance",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*0",
+      "as": "65530",
+      "client-to-client-reflection": "true",
+      "default": "true",
+      "disabled": "false",
+      "ignore-as-path-len": "false",
+      "name": "default",
+      "out-filter": "",
+      "redistribute-connected": "false",
+      "redistribute-ospf": "false",
+      "redistribute-other-bgp": "false",
+      "redistribute-rip": "false",
+      "redistribute-static": "false",
+      "router-id": "0.0.0.0",
+      "routing-table": ""
+    },
+    "expected_fields": [
+      "out-filter",
+      "routing-table"
+    ]
+  }
+]

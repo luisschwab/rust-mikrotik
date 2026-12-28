@@ -1,0 +1,50 @@
+[
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bonding/monitor-slaves",
+    "mode": "active-backup",
+    "rows": [
+      {
+        ".section": "0",
+        "port": "ether2"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bonding/monitor-slaves",
+    "mode": "802.3ad",
+    "rows": [
+      {
+        ".section": "0",
+        "flags": "A-G---F-",
+        "key": "0",
+        "port": "ether2"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bonding/monitor-slaves",
+    "mode": "active-backup",
+    "rows": [
+      {
+        ".section": "0",
+        "port": "ether2"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bonding/monitor-slaves",
+    "mode": "802.3ad",
+    "rows": [
+      {
+        ".section": "0",
+        "flags": "A-G---F-",
+        "key": "0",
+        "port": "ether2"
+      }
+    ]
+  }
+]

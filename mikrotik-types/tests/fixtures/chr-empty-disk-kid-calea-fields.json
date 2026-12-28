@@ -1,0 +1,151 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/disk/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "type": "tmpfs",
+        "slot": "audit-empty-disk",
+        "slot-default": "",
+        "parent": "",
+        "fs": "tmpfs",
+        "model": "tmpfs",
+        "size": "16003072",
+        "free": "16003072",
+        "total-inodes": "28408",
+        "free-inodes": "28407",
+        "use": "0",
+        "mount-point": "audit-empty-disk",
+        "mount-filesystem": "true",
+        "mount-read-only": "false",
+        "compress": "false",
+        "interface": "ram",
+        "smb-sharing": "false",
+        "media-sharing": "false",
+        "media-interface": "none",
+        "tmpfs-max-size": "16000000",
+        "swap": "false",
+        "acquired": "false",
+        "empty": "false",
+        "block-device": "false",
+        "mounted": "true",
+        "formatting": "false",
+        "swap-enabled": "false",
+        "raid-member-failed": "false",
+        "raid-member": "false",
+        "encrypted": "false",
+        "guid-partition-table": "false",
+        "partition": "false",
+        "nvme-tcp-export": "false",
+        "iscsi-export": "false",
+        "nfs-sharing": "false",
+        "self-encrypted-and-locked": "false",
+        "self-encryption-enabled": "false",
+        "self-encryption-supported": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/kid-control/device/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-empty-kid",
+        "mac-address": "02:00:00:00:00:60",
+        "user": "audit-empty-kid-parent",
+        "ip-address": "",
+        "activity": "",
+        "rate-down": "0",
+        "rate-up": "0",
+        "bytes-down": "0",
+        "bytes-up": "0",
+        "dynamic": "false",
+        "blocked": "false",
+        "limited": "false",
+        "inactive": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/calea/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "action": "sniff",
+        "sniff-target": "192.0.2.200",
+        "sniff-target-port": "20000",
+        "mac-protocol": "ip",
+        "src-address": "198.51.100.200/32",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/calea/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "action": "sniff",
+        "sniff-target": "192.0.2.200",
+        "sniff-target-port": "20000",
+        "mac-protocol": "ip",
+        "src-address": "198.51.100.200/32",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "true",
+        "dynamic": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/firewall/calea/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "action": "sniff",
+        "sniff-target": "192.0.2.200",
+        "sniff-target-port": "20000",
+        "src-address": "198.51.100.200",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/firewall/calea/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "action": "sniff",
+        "sniff-target": "192.0.2.200",
+        "sniff-target-port": "20000",
+        "src-address": "198.51.100.200",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "true",
+        "dynamic": "false",
+        "disabled": "false"
+      }
+    ]
+  }
+]

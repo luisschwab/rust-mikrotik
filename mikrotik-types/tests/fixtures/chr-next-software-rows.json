@@ -1,0 +1,364 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/routing/bgp/vpls/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "inactive": "true",
+        "name": "audit-vpls",
+        "rd": "64512:2",
+        "site-id": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/bgp/evpn/print",
+    "rows": [
+      {
+        ".about": "instance not active",
+        ".id": "*1",
+        "disabled": "true",
+        "instance": "audit-bgp-parent",
+        "name": "audit-evpn",
+        "rd": "64512:3",
+        "vni": "4100"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/disk/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "acquired": "false",
+        "block-device": "false",
+        "compress": "false",
+        "disabled": "true",
+        "empty": "false",
+        "encrypted": "false",
+        "formatting": "false",
+        "fs": "-",
+        "guid-partition-table": "false",
+        "iscsi-export": "false",
+        "media-interface": "none",
+        "media-sharing": "false",
+        "mount-filesystem": "true",
+        "mount-read-only": "false",
+        "mounted": "false",
+        "nfs-sharing": "false",
+        "nvme-tcp-export": "false",
+        "partition": "false",
+        "raid-member": "false",
+        "raid-member-failed": "false",
+        "self-encrypted-and-locked": "false",
+        "self-encryption-enabled": "false",
+        "self-encryption-supported": "false",
+        "slot": "audit-tmpfs",
+        "smb-sharing": "false",
+        "swap": "false",
+        "swap-enabled": "false",
+        "tmpfs-max-size": "16000000",
+        "type": "tmpfs"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/kid-control/device/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "blocked": "false",
+        "disabled": "true",
+        "dynamic": "false",
+        "inactive": "true",
+        "limited": "false",
+        "mac-address": "02:00:00:54:20:01",
+        "name": "audit-kid-device",
+        "user": "audit-kid-parent"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/dot1x/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accounting": "true",
+        "auth-timeout": "1m",
+        "auth-types": "dot1x",
+        "disabled": "true",
+        "interface": "ether2",
+        "interim-update": "0s",
+        "retrans-timeout": "30s"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/bgp/vpls/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "inactive": "true",
+        "name": "audit-vpls",
+        "rd": "64512:2",
+        "site-id": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/bgp/evpn/print",
+    "rows": [
+      {
+        ".about": "instance not active",
+        ".id": "*1",
+        "disabled": "true",
+        "instance": "audit-bgp-parent",
+        "name": "audit-evpn",
+        "rd": "64512:3",
+        "vni": "4100"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/disk/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "acquired": "false",
+        "block-device": "false",
+        "compress": "false",
+        "disabled": "true",
+        "empty": "false",
+        "encrypted": "false",
+        "formatting": "false",
+        "fs": "-",
+        "guid-partition-table": "false",
+        "iscsi-export": "false",
+        "media-interface": "none",
+        "media-sharing": "false",
+        "mount-filesystem": "true",
+        "mount-read-only": "false",
+        "mounted": "false",
+        "nfs-sharing": "false",
+        "nvme-tcp-export": "false",
+        "partition": "false",
+        "raid-member": "false",
+        "raid-member-failed": "false",
+        "slot": "audit-tmpfs",
+        "smb-sharing": "false",
+        "swap": "false",
+        "swap-enabled": "false",
+        "tcg-opal-self-encryption-enabled": "false",
+        "tcg-opal-self-encryption-supported": "false",
+        "tmpfs-max-size": "16000000",
+        "type": "tmpfs"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/kid-control/device/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "blocked": "false",
+        "disabled": "true",
+        "dynamic": "false",
+        "inactive": "true",
+        "limited": "false",
+        "mac-address": "02:00:00:54:20:01",
+        "name": "audit-kid-device",
+        "user": "audit-kid-parent"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/dot1x/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accounting": "true",
+        "auth-timeout": "1m",
+        "auth-types": "dot1x",
+        "disabled": "true",
+        "interface": "ether2",
+        "interim-update": "0s",
+        "retrans-timeout": "30s"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/kid-control/device/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "blocked": "false",
+        "disabled": "true",
+        "dynamic": "false",
+        "inactive": "true",
+        "limited": "false",
+        "mac-address": "02:00:00:54:20:01",
+        "name": "audit-kid-device",
+        "user": "audit-kid-parent"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/dot1x/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accounting": "true",
+        "auth-timeout": "1m",
+        "auth-types": "dot1x",
+        "disabled": "true",
+        "interface": "ether2",
+        "interim-update": "0s",
+        "retrans-timeout": "30s"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/certificate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "authority": "false",
+        "common-name": "audit.invalid",
+        "crl": "false",
+        "days-valid": "365",
+        "key-size": "2048",
+        "key-type": "rsa",
+        "key-usage": "digital-signature,key-encipherment,data-encipherment,key-cert-sign,crl-sign,tls-server,tls-client",
+        "name": "audit-certificate",
+        "trust-store": "all"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/certificate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "common-name": "audit.invalid",
+        "crl": "false",
+        "days-valid": "365",
+        "key-size": "2048",
+        "key-type": "rsa",
+        "key-usage": "digital-signature,key-encipherment,data-encipherment,key-cert-sign,crl-sign,tls-server,tls-client",
+        "name": "audit-certificate"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/certificate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "common-name": "audit.invalid",
+        "crl": "false",
+        "days-valid": "365",
+        "key-size": "2048",
+        "key-type": "rsa",
+        "key-usage": "digital-signature,key-encipherment,data-encipherment,key-cert-sign,crl-sign,tls-server,tls-client",
+        "name": "audit-certificate"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/bgp/vpn/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-bgp-parent",
+        "label-allocation-policy": "per-vrf",
+        "name": "audit-vpn",
+        "route-distinguisher": "64512:1",
+        "vrf": "main"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/bgp/vpn/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-bgp-parent",
+        "label-allocation-policy": "per-vrf",
+        "name": "audit-vpn",
+        "route-distinguisher": "64512:1",
+        "vrf": "main"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/port/remote-access/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "channel": "0",
+        "disabled": "true",
+        "inactive": "true",
+        "ip-port": "35000",
+        "port": "*FFFFFFFF",
+        "protocol": "rfc2217",
+        "remote-addresses": "192.0.2.1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/port/remote-access/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "allowed-addresses": "192.0.2.1",
+        "channel": "0",
+        "disabled": "true",
+        "inactive": "true",
+        "port": "serial0",
+        "protocol": "rfc2217",
+        "tcp-port": "35000"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/port/remote-access/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "allowed-addresses": "192.0.2.1",
+        "channel": "0",
+        "disabled": "true",
+        "inactive": "true",
+        "port": "serial0",
+        "protocol": "rfc2217",
+        "tcp-port": "35000"
+      }
+    ]
+  }
+]

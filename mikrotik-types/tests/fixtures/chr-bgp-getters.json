@@ -1,0 +1,46 @@
+[
+  {
+    "completion": {},
+    "property": "prefix",
+    "rows": [],
+    "selector": "number"
+  },
+  {
+    "completion": {},
+    "property": "nexthop",
+    "rows": [],
+    "selector": "number"
+  },
+  {
+    "completion": {},
+    "property": "origin",
+    "rows": [],
+    "selector": "number"
+  },
+  {
+    "completion": {},
+    "property": "peer",
+    "rows": [],
+    "selector": "number"
+  },
+  {
+    "error": "RouterOS trap while running /routing/bgp/advertisements/get: unknown parameter",
+    "property": "prefix",
+    "selector": "numbers"
+  },
+  {
+    "error": "RouterOS trap while running /routing/bgp/advertisements/get: unknown parameter",
+    "property": "nexthop",
+    "selector": "numbers"
+  },
+  {
+    "error": "RouterOS trap while running /routing/bgp/advertisements/get: unknown parameter",
+    "property": "origin",
+    "selector": "numbers"
+  },
+  {
+    "error": "RouterOS trap while running /routing/bgp/advertisements/get: unknown parameter",
+    "property": "peer",
+    "selector": "numbers"
+  }
+]

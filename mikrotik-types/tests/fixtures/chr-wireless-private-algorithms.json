@@ -1,0 +1,57 @@
+[
+  {
+    "command": "/interface/wireless/access-list/set",
+    "algorithm": "40bit-wep",
+    "accepted": true,
+    "public_rows": [
+      {
+        ".id": "*1",
+        "private-algo": "40bit-wep"
+      }
+    ]
+  },
+  {
+    "command": "/interface/wireless/access-list/set",
+    "algorithm": "104bit-wep",
+    "accepted": true,
+    "public_rows": [
+      {
+        ".id": "*1",
+        "private-algo": "104bit-wep"
+      }
+    ]
+  },
+  {
+    "command": "/interface/wireless/access-list/set",
+    "algorithm": "aes-ccm",
+    "accepted": true,
+    "public_rows": [
+      {
+        ".id": "*1",
+        "private-algo": "aes-ccm"
+      }
+    ]
+  },
+  {
+    "command": "/interface/wireless/access-list/set",
+    "algorithm": "tkip",
+    "accepted": true,
+    "public_rows": [
+      {
+        ".id": "*1",
+        "private-algo": "tkip"
+      }
+    ]
+  },
+  {
+    "command": "/interface/wireless/access-list/set",
+    "algorithm": "none",
+    "accepted": true,
+    "public_rows": [
+      {
+        ".id": "*1",
+        "private-algo": "none"
+      }
+    ]
+  }
+]

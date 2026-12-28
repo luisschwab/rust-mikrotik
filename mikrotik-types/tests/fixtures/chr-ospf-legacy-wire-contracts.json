@@ -1,0 +1,341 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "interfaces": "audit-next-ospf-bridge",
+        "instance-id": "0",
+        "type": "broadcast",
+        "retransmit-interval": "5s",
+        "transmit-delay": "1s",
+        "hello-interval": "10s",
+        "dead-interval": "40s",
+        "priority": "128",
+        "cost": "1",
+        "passive": "",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "interfaces": "audit-next-ospf-bridge",
+        "instance-id": "0",
+        "type": "broadcast",
+        "retransmit-interval": "5s",
+        "transmit-delay": "1s",
+        "hello-interval": "10s",
+        "dead-interval": "40s",
+        "priority": "128",
+        "cost": "1",
+        "passive": "",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "ospf area not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/area/range/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "prefix": "192.0.2.0/24",
+        "advertise": "true",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/area/range/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "prefix": "192.0.2.0/24",
+        "advertise": "true",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "ospf area not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/static-neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "address": "192.0.2.200%ether2",
+        "instance-id": "0",
+        "poll-interval": "2m",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/static-neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "address": "192.0.2.200%ether2",
+        "instance-id": "0",
+        "poll-interval": "2m",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "ospf area not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "audit-next-ospf-bridge",
+        "instance-id": "0",
+        "type": "broadcast",
+        "cost": "1",
+        "priority": "128",
+        "passive": "",
+        "retransmit-interval": "5s",
+        "transmit-delay": "1s",
+        "hello-interval": "10s",
+        "dead-interval": "40s",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "audit-next-ospf-bridge",
+        "instance-id": "0",
+        "type": "broadcast",
+        "cost": "1",
+        "priority": "128",
+        "passive": "",
+        "retransmit-interval": "5s",
+        "transmit-delay": "1s",
+        "hello-interval": "10s",
+        "dead-interval": "40s",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/area/range/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "range": "192.0.2.0/24",
+        "cost": "calculated",
+        "advertise": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/area/range/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "area": "audit-next-ospf-area",
+        "range": "192.0.2.0/24",
+        "cost": "calculated",
+        "advertise": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/network/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "network": "192.0.2.0/24",
+        "area": "audit-next-ospf-area",
+        "invalid": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/network/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "network": "192.0.2.0/24",
+        "area": "audit-next-ospf-area",
+        "invalid": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/nbma-neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-ospf-instance",
+        "address": "192.0.2.200",
+        "poll-interval": "2m",
+        "priority": "0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/nbma-neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-next-ospf-instance",
+        "address": "192.0.2.200",
+        "poll-interval": "2m",
+        "priority": "0",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "audit-next-ospf-bridge",
+        "cost": "10",
+        "priority": "1",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "network-type": "default",
+        "instance-id": "0",
+        "retransmit-interval": "5s",
+        "transmit-delay": "1s",
+        "hello-interval": "10s",
+        "dead-interval": "40s",
+        "use-bfd": "false",
+        "inactive": "true",
+        "disabled": "true",
+        "passive": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "audit-next-ospf-bridge",
+        "cost": "10",
+        "priority": "1",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "network-type": "default",
+        "instance-id": "0",
+        "retransmit-interval": "5s",
+        "transmit-delay": "1s",
+        "hello-interval": "10s",
+        "dead-interval": "40s",
+        "use-bfd": "false",
+        "inactive": "true",
+        "disabled": "false",
+        "passive": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/rip/network/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "network": "192.0.2.0/24",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/rip/network/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "network": "192.0.2.0/24",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/rip/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "audit-next-ospf-bridge",
+        "receive": "v1-2",
+        "send": "v2",
+        "authentication": "none",
+        "authentication-key": "",
+        "key-chain": "",
+        "in-prefix-list": "",
+        "out-prefix-list": "",
+        "invalid": "true",
+        "disabled": "true",
+        "passive": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/rip/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "audit-next-ospf-bridge",
+        "receive": "v1-2",
+        "send": "v2",
+        "authentication": "none",
+        "authentication-key": "",
+        "key-chain": "",
+        "in-prefix-list": "",
+        "out-prefix-list": "",
+        "invalid": "true",
+        "disabled": "false",
+        "passive": "true"
+      }
+    ]
+  }
+]

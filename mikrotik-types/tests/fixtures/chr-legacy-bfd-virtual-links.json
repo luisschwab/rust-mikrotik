@@ -1,0 +1,327 @@
+[
+  {
+    "command": "/routing/bfd/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "5",
+        "invalid": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "3",
+        "invalid": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "command": "/routing/bfd/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "5",
+        "invalid": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "3",
+        "invalid": "false",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/bfd/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "5",
+        "invalid": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "4",
+        "invalid": "false",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/bfd/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "5",
+        "invalid": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "4",
+        "invalid": "false",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/bfd/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "5",
+        "invalid": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "4",
+        "invalid": "false",
+        "disabled": "false",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/bfd/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "5",
+        "invalid": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "4",
+        "invalid": "false",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/bfd/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "interval": "0.2",
+        "min-rx": "0.2",
+        "multiplier": "5",
+        "invalid": "false",
+        "default": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "false",
+        "invalid": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "false",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "true",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "simple",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "true",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "md5",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "true",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "true",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "true",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "true",
+        "invalid": "true",
+        "disabled": "false",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "command": "/routing/ospf/virtual-link/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "neighbor-id": "192.0.2.20",
+        "transit-area": "auditCaptureTransit",
+        "authentication": "none",
+        "authentication-key": "",
+        "authentication-key-id": "1",
+        "instance-id": "0",
+        "use-bfd": "true",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  }
+]

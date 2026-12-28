@@ -1,0 +1,344 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/access-list/print",
+    "fixture": "menu:/interface/wifi/access-list",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAccessListRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "reject",
+      "comment": "audit-batch-interface-wifi-access-list-0",
+      "disabled": "true",
+      "mac-address": "02:54:00:00:90:01"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/access-list/print",
+    "fixture": "menu:/interface/wifi/access-list",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAccessListRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "action": "reject",
+      "comment": "audit-batch-interface-wifi-access-list-1",
+      "disabled": "true",
+      "mac-address": "02:54:00:00:90:02"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/access-list/print",
+    "fixture": "menu:/interface/wifi/access-list",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAccessListRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "reject",
+      "allow-signal-out-of-range": "10s",
+      "comment": "audit-batch-interface-wifi-access-list-0",
+      "disabled": "true",
+      "mac-address": "02:54:00:00:90:01"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/provisioning/print",
+    "fixture": "menu:/interface/wifi/provisioning",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiProvisioningRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "create-disabled",
+      "comment": "audit-batch-interface-wifi-provisioning-0",
+      "disabled": "true",
+      "master-configuration": "audit-batch-wifi-clearing-parent"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/provisioning/print",
+    "fixture": "menu:/interface/wifi/provisioning",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiProvisioningRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "action": "create-disabled",
+      "comment": "audit-batch-interface-wifi-provisioning-1",
+      "disabled": "true",
+      "master-configuration": "audit-batch-wifi-clearing-parent"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/provisioning/print",
+    "fixture": "menu:/interface/wifi/provisioning",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiProvisioningRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "create-disabled",
+      "comment": "audit-batch-interface-wifi-provisioning-0",
+      "disabled": "true",
+      "identity-regexp": "^auditOwned$",
+      "master-configuration": "audit-batch-wifi-clearing-parent"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-0",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-0",
+      "isolation": "true",
+      "passphrase": "<redacted>",
+      "vlan-id": "4090"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*2",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-1",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-1",
+      "isolation": "true",
+      "passphrase": "<redacted>",
+      "vlan-id": "4090"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-0",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-0",
+      "isolation": "true",
+      "passphrase": "<redacted>"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-0",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-0",
+      "isolation": "true",
+      "passphrase": "<redacted>",
+      "vlan-id": "4091"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/access-list/print",
+    "fixture": "menu:/interface/wifi/access-list",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAccessListRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "reject",
+      "comment": "audit-batch-interface-wifi-access-list-0",
+      "disabled": "true",
+      "mac-address": "02:54:00:00:90:01"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/access-list/print",
+    "fixture": "menu:/interface/wifi/access-list",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAccessListRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "action": "reject",
+      "comment": "audit-batch-interface-wifi-access-list-1",
+      "disabled": "true",
+      "mac-address": "02:54:00:00:90:02"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/access-list/print",
+    "fixture": "menu:/interface/wifi/access-list",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAccessListRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "reject",
+      "allow-signal-out-of-range": "10s",
+      "comment": "audit-batch-interface-wifi-access-list-0",
+      "disabled": "true",
+      "mac-address": "02:54:00:00:90:01"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/provisioning/print",
+    "fixture": "menu:/interface/wifi/provisioning",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiProvisioningRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "create-disabled",
+      "comment": "audit-batch-interface-wifi-provisioning-0",
+      "disabled": "true",
+      "master-configuration": "audit-batch-wifi-clearing-parent"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/provisioning/print",
+    "fixture": "menu:/interface/wifi/provisioning",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiProvisioningRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "action": "create-disabled",
+      "comment": "audit-batch-interface-wifi-provisioning-1",
+      "disabled": "true",
+      "master-configuration": "audit-batch-wifi-clearing-parent"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/provisioning/print",
+    "fixture": "menu:/interface/wifi/provisioning",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiProvisioningRule",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "action": "create-disabled",
+      "comment": "audit-batch-interface-wifi-provisioning-0",
+      "disabled": "true",
+      "identity-regexp": "^auditOwned$",
+      "master-configuration": "audit-batch-wifi-clearing-parent"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-0",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-0",
+      "isolation": "true",
+      "passphrase": "<redacted>",
+      "vlan-id": "4090"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*2",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-1",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-1",
+      "isolation": "true",
+      "passphrase": "<redacted>",
+      "vlan-id": "4090"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-0",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-0",
+      "isolation": "true",
+      "passphrase": "<redacted>"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/security/multi-passphrase/print",
+    "fixture": "menu:/interface/wifi/security/multi-passphrase",
+    "model": "mikrotik_types::api::interface::wifi_multi_passphrase::WifiMultiPassphrase",
+    "projection": null,
+    "synthetic_fields": [
+      "passphrase"
+    ],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-interface-wifi-security-multi-passphrase-0",
+      "disabled": "true",
+      "expired": "false",
+      "group": "audit-batch-wifi-passphrase-0",
+      "isolation": "true",
+      "passphrase": "<redacted>",
+      "vlan-id": "4091"
+    }
+  }
+]

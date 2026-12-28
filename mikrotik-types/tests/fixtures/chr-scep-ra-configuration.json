@@ -1,0 +1,80 @@
+[
+  {
+    "version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*10000000",
+        "name": "audit-ra0",
+        "server-url": "http://192.0.2.200/scep",
+        "template": "audit-scep-template",
+        "challenge-password": "",
+        "ca-identity": "DummyCAIdentity",
+        "fingerprint-algorithm": "sha256",
+        "req-fingerprint": "",
+        "ca-fingerprint": "",
+        "status": "idle",
+        "ra-path": "audit-ra0",
+        "ra-transaction-lifetime": "1h",
+        "on-smart-card": "false",
+        "smart-card-key": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*10000001",
+        "name": "audit-ra1",
+        "server-url": "http://192.0.2.201/scep",
+        "template": "audit-scep-template",
+        "challenge-password": "",
+        "ca-identity": "DummyCAIdentity",
+        "fingerprint-algorithm": "sha256",
+        "req-fingerprint": "",
+        "ca-fingerprint": "",
+        "status": "idle",
+        "ra-path": "audit-ra1",
+        "ra-transaction-lifetime": "1h",
+        "on-smart-card": "false",
+        "smart-card-key": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*10000000",
+        "name": "audit-ra0",
+        "server-url": "http://192.0.2.200/scep",
+        "template": "audit-scep-template",
+        "challenge-password": "",
+        "ca-identity": "DummyCAIdentity",
+        "fingerprint-algorithm": "sha256",
+        "req-fingerprint": "",
+        "ca-fingerprint": "",
+        "status": "idle",
+        "ra-path": "audit-ra0",
+        "ra-transaction-lifetime": "1h",
+        "on-smart-card": "false",
+        "smart-card-key": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*10000001",
+        "name": "audit-ra1",
+        "server-url": "http://192.0.2.201/scep",
+        "template": "audit-scep-template",
+        "challenge-password": "",
+        "ca-identity": "DummyCAIdentity",
+        "fingerprint-algorithm": "sha256",
+        "req-fingerprint": "",
+        "ca-fingerprint": "",
+        "status": "idle",
+        "ra-path": "audit-ra1",
+        "ra-transaction-lifetime": "1h",
+        "on-smart-card": "false",
+        "smart-card-key": "false",
+        "disabled": "true"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1004 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "connection-mark": "auditCaptureMark",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureGroup",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureRenamed",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureGroup",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureGroup",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureGroup",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureGroup",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureFile",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureTftp"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureChanged",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureTftp"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureFile",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureTftp"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureFile",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureFile",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "false",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureFile",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "1s100ms",
+        "radsec-timeout": "3s300ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "status": "",
+        "disabled": "true",
+        "comment": "auditCaptureRadius"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "500ms",
+        "radsec-timeout": "3s300ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "status": "",
+        "disabled": "true",
+        "comment": "auditCaptureRadius"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "1s100ms",
+        "radsec-timeout": "3s300ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "status": "",
+        "disabled": "true",
+        "comment": "auditCaptureRadius"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "1s100ms",
+        "radsec-timeout": "3s300ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "status": "",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "1s100ms",
+        "radsec-timeout": "3s300ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "status": "",
+        "disabled": "false",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "1s100ms",
+        "radsec-timeout": "3s300ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "status": "",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "connection-mark": "auditCaptureMark",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "connection-mark": "auditCaptureMark",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "connection-mark": "auditCaptureMark",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "connection-mark": "auditCaptureMark",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureMode",
+        "responder": "false",
+        "connection-mark": "auditCaptureMark",
+        "use-responder-dns": "exclusively"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureGroup",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureRenamed",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureRenamed",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureRenamed",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureRenamed",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "auditCaptureRenamed",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/policy/group/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "default",
+        "default": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureFile",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureTftp"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureChanged",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureTftp"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureChanged",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureTftp"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureChanged",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureChanged",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "false",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/tftp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "ip-addresses": "",
+        "req-filename": "auditCaptureChanged",
+        "real-filename": "auditCaptureFile",
+        "allow": "false",
+        "read-only": "true",
+        "allow-rollover": "false",
+        "allow-overwrite": "false",
+        "reading-window-size": "none",
+        "hits": "0",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "300ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "disabled": "true",
+        "comment": "auditCaptureRadius"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "500ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "disabled": "true",
+        "comment": "auditCaptureRadius"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "500ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "disabled": "true",
+        "comment": "auditCaptureRadius"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "500ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "500ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "disabled": "false",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/radius/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "service": "login",
+        "called-id": "",
+        "domain": "",
+        "address": "192.0.2.20",
+        "authentication-port": "1812",
+        "accounting-port": "1813",
+        "timeout": "500ms",
+        "accounting-backup": "false",
+        "realm": "",
+        "protocol": "udp",
+        "certificate": "none",
+        "require-message-auth": "yes-for-request-resp",
+        "disabled": "true",
+        "comment": "auditCaptureComment"
+      }
+    ]
+  }
+]

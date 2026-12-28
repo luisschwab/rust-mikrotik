@@ -1,0 +1,69 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "step": "before",
+    "rows": [
+      {
+        ".id": "*1",
+        "mac-address": "02:54:00:00:01:11",
+        "disabled": "true",
+        "comment": "audit-wireless-domain"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "step": "set:1h-2h,mon",
+    "rows": [
+      {
+        ".id": "*1",
+        "mac-address": "02:54:00:00:01:11",
+        "time": "1h-2h,mon",
+        "disabled": "true",
+        "comment": "audit-wireless-domain"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "step": "unset",
+    "rows": [
+      {
+        ".id": "*1",
+        "mac-address": "02:54:00:00:01:11",
+        "disabled": "true",
+        "comment": "audit-wireless-domain"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "step": "set:01:00:00-02:00:00,mon",
+    "rows": [
+      {
+        ".id": "*1",
+        "mac-address": "02:54:00:00:01:11",
+        "time": "1h-2h,mon",
+        "disabled": "true",
+        "comment": "audit-wireless-domain"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "step": "unset",
+    "rows": [
+      {
+        ".id": "*1",
+        "mac-address": "02:54:00:00:01:11",
+        "disabled": "true",
+        "comment": "audit-wireless-domain"
+      }
+    ]
+  }
+]

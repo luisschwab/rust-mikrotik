@@ -1,0 +1,483 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "success",
+    "rows": [
+      {
+        "avg-rtt": "2ms306us",
+        "host": "127.0.0.1",
+        "max-rtt": "2ms306us",
+        "min-rtt": "2ms306us",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "size": "56",
+        "time": "2ms306us",
+        "ttl": "64"
+      },
+      {
+        "avg-rtt": "1ms379us",
+        "host": "127.0.0.1",
+        "max-rtt": "2ms306us",
+        "min-rtt": "452us",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "size": "56",
+        "time": "452us",
+        "ttl": "64"
+      },
+      {
+        "avg-rtt": "1ms274us",
+        "host": "127.0.0.1",
+        "max-rtt": "2ms306us",
+        "min-rtt": "452us",
+        "packet-loss": "0",
+        "received": "3",
+        "sent": "3",
+        "seq": "2",
+        "size": "56",
+        "time": "1ms66us",
+        "ttl": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/ping",
+    "case": "success",
+    "rows": [
+      {
+        "avg-rtt": "380us",
+        "host": "127.0.0.1",
+        "max-rtt": "380us",
+        "min-rtt": "380us",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "size": "56",
+        "time": "380us",
+        "ttl": "64"
+      },
+      {
+        "avg-rtt": "926us",
+        "host": "127.0.0.1",
+        "max-rtt": "1ms472us",
+        "min-rtt": "380us",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "size": "56",
+        "time": "1ms472us",
+        "ttl": "64"
+      },
+      {
+        "avg-rtt": "1ms60us",
+        "host": "127.0.0.1",
+        "max-rtt": "1ms472us",
+        "min-rtt": "380us",
+        "packet-loss": "0",
+        "received": "3",
+        "sent": "3",
+        "seq": "2",
+        "size": "56",
+        "time": "1ms328us",
+        "ttl": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traceroute",
+    "case": "success",
+    "rows": [
+      {
+        ".section": "0",
+        "address": "127.0.0.1",
+        "avg": "0.7",
+        "best": "0.7",
+        "last": "0.7",
+        "loss": "0",
+        "sent": "1",
+        "std-dev": "0",
+        "worst": "0.7"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/fetch",
+    "case": "success",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "connecting"
+      },
+      {
+        ".section": "1",
+        "code": "200",
+        "downloaded": "1",
+        "duration": "1s",
+        "status": "finished",
+        "total": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "unreachable",
+    "rows": [
+      {
+        "host": "198.18.254.2",
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traceroute",
+    "case": "unreachable",
+    "rows": [
+      {
+        ".section": "0",
+        "last": "0",
+        "loss": "0",
+        "sent": "1"
+      },
+      {
+        ".section": "1",
+        "error": "Too many hops",
+        "last": "timeout",
+        "loss": "100",
+        "sent": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ping",
+    "case": "success",
+    "rows": [
+      {
+        "avg-rtt": "2ms",
+        "host": "127.0.0.1",
+        "max-rtt": "2ms",
+        "min-rtt": "2ms",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "size": "56",
+        "time": "2ms",
+        "ttl": "64"
+      },
+      {
+        "avg-rtt": "2ms",
+        "host": "127.0.0.1",
+        "max-rtt": "2ms",
+        "min-rtt": "2ms",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "size": "56",
+        "time": "2ms",
+        "ttl": "64"
+      },
+      {
+        "avg-rtt": "1ms",
+        "host": "127.0.0.1",
+        "max-rtt": "2ms",
+        "min-rtt": "0ms",
+        "packet-loss": "0",
+        "received": "3",
+        "sent": "3",
+        "seq": "2",
+        "size": "56",
+        "time": "0ms",
+        "ttl": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traceroute",
+    "case": "success",
+    "rows": [
+      {
+        ".section": "0",
+        "address": "127.0.0.1",
+        "avg": "0.6",
+        "best": "0.6",
+        "last": "0.6",
+        "loss": "0",
+        "sent": "1",
+        "std-dev": "0",
+        "worst": "0.6"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/fetch",
+    "case": "success",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "connecting"
+      },
+      {
+        ".section": "1",
+        "downloaded": "6",
+        "duration": "1s",
+        "status": "finished",
+        "total": "6"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ping",
+    "case": "unreachable",
+    "rows": [
+      {
+        "host": "198.18.254.2",
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traceroute",
+    "case": "unreachable",
+    "rows": [
+      {
+        ".section": "0",
+        "last": "0",
+        "loss": "0",
+        "sent": "1"
+      },
+      {
+        ".section": "1",
+        "last": "timeout",
+        "loss": "100",
+        "sent": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/fetch",
+    "case": "user",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "requesting"
+      },
+      {
+        ".section": "1",
+        "code": "200",
+        "data": "<redacted 1320 bytes>",
+        "downloaded": "1",
+        "duration": "1s",
+        "status": "finished",
+        "total": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/fetch",
+    "case": "user-with-headers",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "requesting"
+      },
+      {
+        ".section": "1",
+        "code": "200",
+        "data": "<redacted 1320 bytes>",
+        "downloaded": "1",
+        "duration": "1s",
+        "http-headers": "<redacted 183 bytes>",
+        "status": "finished",
+        "total": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/fetch",
+    "case": "user",
+    "rows": [
+      {
+        ".section": "0",
+        "data": "<redacted 7066 bytes>",
+        "downloaded": "6",
+        "status": "finished"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/fetch",
+    "case": "upload",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "requesting"
+      },
+      {
+        ".section": "1",
+        "duration": "0s",
+        "status": "finished",
+        "total": "1",
+        "uploaded": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/fetch",
+    "case": "upload",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "requesting"
+      },
+      {
+        ".section": "1",
+        "duration": "1s",
+        "status": "finished",
+        "total": "0",
+        "uploaded": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/flood-ping",
+    "case": "success",
+    "rows": [
+      {
+        ".section": "0",
+        "avg-rtt": "0",
+        "max-rtt": "0",
+        "min-rtt": "0",
+        "received": "0",
+        "sent": "1"
+      },
+      {
+        ".section": "1",
+        "avg-rtt": "1",
+        "max-rtt": "3",
+        "min-rtt": "0",
+        "received": "3",
+        "sent": "3"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/flood-ping",
+    "case": "success",
+    "rows": [
+      {
+        ".section": "0",
+        "avg-rtt": "0ms",
+        "max-rtt": "0ms",
+        "min-rtt": "0ms",
+        "received": "0",
+        "sent": "1"
+      },
+      {
+        ".section": "1",
+        "avg-rtt": "1ms603us",
+        "max-rtt": "4ms628us",
+        "min-rtt": "61us",
+        "received": "3",
+        "sent": "3"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/ping-speed",
+    "case": "success",
+    "rows": [
+      {
+        ".section": "0",
+        "average": "0",
+        "current": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/tool/fetch",
+    "case": "none",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "connecting"
+      },
+      {
+        ".section": "1",
+        "downloaded": "1",
+        "duration": "1s",
+        "status": "finished",
+        "total": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/tool/fetch",
+    "case": "user",
+    "rows": [
+      {
+        ".section": "0",
+        "status": "requesting"
+      },
+      {
+        ".section": "1",
+        "data": "<redacted 1280 bytes>",
+        "downloaded": "1",
+        "duration": "1s",
+        "status": "finished",
+        "total": "1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/tool/fetch",
+    "case": "user-with-headers",
+    "rows": [
+      {
+        ".section": "0",
+        "data": "<redacted 1280 bytes>",
+        "downloaded": "1",
+        "duration": "0s",
+        "http-headers": "<redacted 202 bytes>",
+        "status": "finished",
+        "total": "1"
+      }
+    ]
+  }
+]

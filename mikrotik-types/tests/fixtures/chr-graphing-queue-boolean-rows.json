@@ -1,0 +1,30 @@
+[
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/graphing/queue/print",
+    "row": {
+      ".id": "*1",
+      "allow-address": "0.0.0.0/0",
+      "allow-target": "true",
+      "disabled": "false",
+      "simple-queue": "probe-graphing-parent-0",
+      "store-on-disk": "true"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/graphing/queue/print",
+    "fixture": "menu:/tool/graphing/queue",
+    "model": "mikrotik_types::api::tool::additional::ToolGraphingQueue",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "allow-address": "192.0.2.0/24",
+      "allow-target": "true",
+      "disabled": "true",
+      "simple-queue": "audit-batch-graphing-parent-0",
+      "store-on-disk": "false"
+    }
+  }
+]

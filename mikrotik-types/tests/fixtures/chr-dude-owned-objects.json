@@ -1,0 +1,146 @@
+[
+  {
+    "version": "6.49.22",
+    "command": "/dude/device-type/print",
+    "rows": [
+      {
+        ".id": "*4EDC",
+        ".nextid": "*4EDE",
+        "name": "audit-dude-device-type-0"
+      },
+      {
+        ".id": "*4EDE",
+        ".nextid": "*FFFFFFFF",
+        "name": "audit-dude-device-type-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/device-type/print",
+    "rows": [
+      {
+        ".id": "*4EDC",
+        ".nextid": "*4EDE",
+        "name": "audit-dude-device-type-changed"
+      },
+      {
+        ".id": "*4EDE",
+        ".nextid": "*FFFFFFFF",
+        "name": "audit-dude-device-type-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/device/print",
+    "rows": [
+      {
+        ".id": "*4EE4",
+        "name": "audit-dude-device-0"
+      },
+      {
+        ".id": "*4EE6",
+        "name": "audit-dude-device-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/device/print",
+    "rows": [
+      {
+        ".id": "*4EE4",
+        "name": "audit-dude-device-changed"
+      },
+      {
+        ".id": "*4EE6",
+        "name": "audit-dude-device-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/notification/print",
+    "rows": [
+      {
+        ".id": "*4EEC",
+        "name": "audit-dude-notification-0"
+      },
+      {
+        ".id": "*4EEE",
+        "name": "audit-dude-notification-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/notification/print",
+    "rows": [
+      {
+        ".id": "*4EEC",
+        "name": "audit-dude-notification-changed"
+      },
+      {
+        ".id": "*4EEE",
+        "name": "audit-dude-notification-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/probe/print",
+    "rows": [
+      {
+        ".id": "*4EF4",
+        "name": "audit-dude-probe-0"
+      },
+      {
+        ".id": "*4EF6",
+        "name": "audit-dude-probe-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/probe/print",
+    "rows": [
+      {
+        ".id": "*4EF4",
+        "name": "audit-dude-probe-changed"
+      },
+      {
+        ".id": "*4EF6",
+        "name": "audit-dude-probe-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/service/print",
+    "rows": [
+      {
+        ".id": "*4EFC",
+        "name": "audit-dude-service-0"
+      },
+      {
+        ".id": "*4EFF",
+        "name": "audit-dude-service-1"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/service/print",
+    "rows": [
+      {
+        ".id": "*4EFC",
+        "name": "audit-dude-service-changed"
+      },
+      {
+        ".id": "*4EFF",
+        "name": "audit-dude-service-1"
+      }
+    ]
+  }
+]

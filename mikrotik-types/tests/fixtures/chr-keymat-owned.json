@@ -1,0 +1,107 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/keymat-provider/print",
+    "fixture": "menu:/system/keymat-provider",
+    "model": "mikrotik_types::api::system::additional::SystemKeymatProvider",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*3E9",
+      "disabled": "true",
+      "hkdf-hash": "sha256",
+      "key-size": "128",
+      "name": "audit-batch-system-keymat-provider-0",
+      "qkd-address": "",
+      "qkd-cache-size": "2",
+      "qkd-certificate": "none",
+      "qkd-kme-id": "",
+      "qkd-peer-sae-id": "",
+      "type": "hkdf"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/keymat-provider/print",
+    "fixture": "menu:/system/keymat-provider",
+    "model": "mikrotik_types::api::system::additional::SystemKeymatProvider",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*3EA",
+      "disabled": "true",
+      "hkdf-hash": "sha256",
+      "key-size": "128",
+      "name": "audit-batch-system-keymat-provider-1",
+      "qkd-address": "",
+      "qkd-cache-size": "2",
+      "qkd-certificate": "none",
+      "qkd-kme-id": "",
+      "qkd-peer-sae-id": "",
+      "type": "hkdf"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/keymat-provider/print",
+    "fixture": "menu:/system/keymat-provider",
+    "model": "mikrotik_types::api::system::additional::SystemKeymatProvider",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*3E9",
+      "disabled": "true",
+      "hkdf-hash": "sha512",
+      "key-size": "256",
+      "name": "audit-batch-system-keymat-provider-0",
+      "qkd-address": "",
+      "qkd-cache-size": "2",
+      "qkd-certificate": "none",
+      "qkd-kme-id": "",
+      "qkd-peer-sae-id": "",
+      "type": "hkdf"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/keymat-provider/print",
+    "fixture": "menu:/system/keymat-provider",
+    "model": "mikrotik_types::api::system::additional::SystemKeymatProvider",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*3E9",
+      "disabled": "false",
+      "hkdf-hash": "sha512",
+      "key-size": "256",
+      "name": "audit-batch-system-keymat-provider-0",
+      "qkd-address": "",
+      "qkd-cache-size": "2",
+      "qkd-certificate": "none",
+      "qkd-kme-id": "",
+      "qkd-peer-sae-id": "",
+      "type": "hkdf"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/keymat-provider/print",
+    "fixture": "menu:/system/keymat-provider",
+    "model": "mikrotik_types::api::system::additional::SystemKeymatProvider",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*3E9",
+      "disabled": "true",
+      "hkdf-hash": "sha512",
+      "key-size": "128",
+      "name": "audit-batch-system-keymat-provider-0",
+      "qkd-address": "",
+      "qkd-cache-size": "2",
+      "qkd-certificate": "none",
+      "qkd-kme-id": "",
+      "qkd-peer-sae-id": "",
+      "type": "hkdf"
+    }
+  }
+]

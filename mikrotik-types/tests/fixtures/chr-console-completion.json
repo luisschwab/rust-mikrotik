@@ -1,0 +1,753 @@
+[
+  {
+    "version": "7.24.5",
+    "request": "syntax",
+    "path": "console,inspect",
+    "rows": [
+      {
+        "type": "syntax",
+        "symbol": "",
+        "symbol-type": "collection",
+        "nested": "0",
+        "nonorm": "true",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "as-value",
+        "symbol-type": "explanation",
+        "nested": "1",
+        "nonorm": "false",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "input",
+        "symbol-type": "explanation",
+        "nested": "1",
+        "nonorm": "false",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "path",
+        "symbol-type": "explanation",
+        "nested": "1",
+        "nonorm": "false",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "proplist",
+        "symbol-type": "explanation",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "Names of properties"
+      },
+      {
+        "type": "syntax",
+        "symbol": "request",
+        "symbol-type": "explanation",
+        "nested": "1",
+        "nonorm": "false",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "without-paging",
+        "symbol-type": "explanation",
+        "nested": "1",
+        "nonorm": "false",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "request": "syntax",
+    "path": "certificate,scep-server,get,value-name",
+    "rows": [
+      {
+        "type": "syntax",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "nested": "0",
+        "nonorm": "false",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "",
+        "symbol-type": "definition",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "about | ca-cert | days-valid | disabled | next-ca-cert | ..."
+      },
+      {
+        "type": "syntax",
+        "symbol": "disabled",
+        "symbol-type": "explanation",
+        "nested": "2",
+        "nonorm": "false",
+        "text": "Defines whether item is ignored or used"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "request": "syntax",
+    "path": "interface,wifi,network,radio,get,value-name",
+    "rows": [
+      {
+        "type": "syntax",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "nested": "0",
+        "nonorm": "false",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "",
+        "symbol-type": "definition",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "about | channel.afc | channel.band | channel.deprioritize-unii-3-4 | channel.frequency | ..."
+      },
+      {
+        "type": "syntax",
+        "symbol": "comment",
+        "symbol-type": "explanation",
+        "nested": "2",
+        "nonorm": "false",
+        "text": "Short description of the item"
+      },
+      {
+        "type": "syntax",
+        "symbol": "disabled",
+        "symbol-type": "explanation",
+        "nested": "2",
+        "nonorm": "false",
+        "text": "Defines whether item is ignored or used"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "request": "syntax",
+    "path": "mpls,forwarding-table,get,value-name",
+    "rows": [
+      {
+        "type": "syntax",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "nested": "0",
+        "nonorm": "false",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "symbol": "",
+        "symbol-type": "definition",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "about | label | ldp | nexthops | prefix | ..."
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "request": "completion",
+    "path": "console,inspect",
+    "rows": [
+      {
+        "type": "completion",
+        "completion": " ",
+        "style": "none",
+        "offset": "0",
+        "preference": "80",
+        "show": "false",
+        "text": "whitespace"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "request": "completion",
+    "path": "certificate,scep-server,get,value-name",
+    "rows": [
+      {
+        "type": "completion",
+        "completion": "[",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of command substitution"
+      },
+      {
+        "type": "completion",
+        "completion": "(",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of expression"
+      },
+      {
+        "type": "completion",
+        "completion": "$",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "substitution"
+      },
+      {
+        "type": "completion",
+        "completion": "\"",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of quoted string"
+      },
+      {
+        "type": "completion",
+        "completion": "about",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "ca-cert",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "days-valid",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "disabled",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": "Defines whether item is ignored or used"
+      },
+      {
+        "type": "completion",
+        "completion": "next-ca-cert",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "path",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "request-lifetime",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "*",
+        "style": "none",
+        "offset": "0",
+        "preference": "-1",
+        "show": "false",
+        "text": "id prefix"
+      },
+      {
+        "type": "completion",
+        "completion": "<value>",
+        "style": "none",
+        "offset": "0",
+        "preference": "-1",
+        "show": "false",
+        "text": "literal value that consists only of digits, letters and characters -.,:<>/|+_*&^%#@!~"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "request": "completion",
+    "path": "interface,wifi,network,radio,get,value-name",
+    "rows": [
+      {
+        "type": "completion",
+        "completion": "[",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of command substitution"
+      },
+      {
+        "type": "completion",
+        "completion": "(",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of expression"
+      },
+      {
+        "type": "completion",
+        "completion": "$",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "substitution"
+      },
+      {
+        "type": "completion",
+        "completion": "\"",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of quoted string"
+      },
+      {
+        "type": "completion",
+        "completion": "about",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.afc",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.band",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.deprioritize-unii-3-4",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.frequency",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.preamble-puncturing",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.reselect-interval",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.reselect-time",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.secondary-frequency",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.skip-dfs-channels",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "channel.width",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "comment",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": "Short description of the item"
+      },
+      {
+        "type": "completion",
+        "completion": "configuration.antenna-gain",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "configuration.chains",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "configuration.country",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "configuration.distance",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "configuration.installation",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "configuration.tx-chains",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "configuration.tx-power",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "disabled",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": "Defines whether item is ignored or used"
+      },
+      {
+        "type": "completion",
+        "completion": "extra-labels",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "labels",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "managed",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "security.authentication-types",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "*",
+        "style": "none",
+        "offset": "0",
+        "preference": "-1",
+        "show": "false",
+        "text": "id prefix"
+      },
+      {
+        "type": "completion",
+        "completion": "<value>",
+        "style": "none",
+        "offset": "0",
+        "preference": "-1",
+        "show": "false",
+        "text": "literal value that consists only of digits, letters and characters -.,:<>/|+_*&^%#@!~"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "request": "completion",
+    "path": "mpls,forwarding-table,get,value-name",
+    "rows": [
+      {
+        "type": "completion",
+        "completion": "[",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of command substitution"
+      },
+      {
+        "type": "completion",
+        "completion": "(",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of expression"
+      },
+      {
+        "type": "completion",
+        "completion": "$",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "substitution"
+      },
+      {
+        "type": "completion",
+        "completion": "\"",
+        "style": "syntax-meta",
+        "offset": "0",
+        "preference": "75",
+        "show": "false",
+        "text": "start of quoted string"
+      },
+      {
+        "type": "completion",
+        "completion": "about",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "label",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "ldp",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "nexthops",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "prefix",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "te-sender",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "te-session",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "traffic-eng",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "type",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "vpls",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "vpls",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "vpn",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "vrf",
+        "style": "none",
+        "offset": "0",
+        "preference": "96",
+        "show": "true",
+        "text": ""
+      },
+      {
+        "type": "completion",
+        "completion": "*",
+        "style": "none",
+        "offset": "0",
+        "preference": "-1",
+        "show": "false",
+        "text": "id prefix"
+      },
+      {
+        "type": "completion",
+        "completion": "<value>",
+        "style": "none",
+        "offset": "0",
+        "preference": "-1",
+        "show": "false",
+        "text": "literal value that consists only of digits, letters and characters -.,:<>/|+_*&^%#@!~"
+      }
+    ]
+  }
+]

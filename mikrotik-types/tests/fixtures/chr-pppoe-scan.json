@@ -1,0 +1,44 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/pppoe-client/scan",
+    "fixture": "peer:Pppoe",
+    "model": "mikrotik_types::api::interface::pppoe::PppoeScanResult",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "0",
+      "ac-name": "MikroTik",
+      "mac-address": "02:52:00:01:00:02",
+      "service": "audit-pppoe"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/pppoe-client/scan",
+    "fixture": "peer:Pppoe",
+    "model": "mikrotik_types::api::interface::pppoe::PppoeScanResult",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "1",
+      "ac-name": "MikroTik",
+      "mac-address": "02:52:00:01:00:02",
+      "service": "audit-pppoe"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/pppoe-client/scan",
+    "fixture": "peer:Pppoe",
+    "model": "mikrotik_types::api::interface::pppoe::PppoeScanResult",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "ac-name": "MikroTik",
+      "mac-address": "02:52:00:01:00:02",
+      "service": "audit-pppoe"
+    }
+  }
+]

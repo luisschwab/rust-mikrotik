@@ -1,0 +1,35 @@
+{
+  "/ip/dns/forwarders/print": [
+    {
+      ".id": "*1",
+      "comment": "audit-forward",
+      "disabled": "true",
+      "dns-servers": "192.0.2.53",
+      "name": "audit-forward"
+    }
+  ],
+  "/ip/kid-control/print": [
+    {
+      ".id": "*1",
+      "disabled": "true",
+      "fri": "7h-22h",
+      "mon": "7h-21h",
+      "name": "audit-kid",
+      "paused": "false",
+      "sat": "6h-22h",
+      "sun": "6h-21h",
+      "thu": "7h-21h",
+      "tue": "7h-21h",
+      "wed": "7h-21h"
+    }
+  ],
+  "/routing/filter/num-list/print": [
+    {
+      ".id": "*1",
+      "comment": "audit-num",
+      "disabled": "true",
+      "list": "audit-num",
+      "range": "64512-64520"
+    }
+  ]
+}

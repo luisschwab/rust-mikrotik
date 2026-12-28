@@ -1,0 +1,66 @@
+[
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/get-status",
+    "rows": [
+      {
+        "source-kme-id": "audit-owned-kme",
+        "target-kme-id": "audit-owned-peer-kme",
+        "master-sae-id": "audit-owned-sae",
+        "slave-sae-id": "audit-owned-peer-sae",
+        "key-size": "2048",
+        "stored-key-count": "128",
+        "max-key-count": "128",
+        "max-key-per-request": "16",
+        "max-key-size": "4096",
+        "min-key-size": "64",
+        "max-sae-id-count": "4"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/get-key",
+    "rows": [
+      {
+        "keys": "00000000-0000-4000-8000-000000000001: <redacted>,00000000-0000-4000-8000-000000000002: <redacted>"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/get-key-cached",
+    "rows": [
+      {
+        "key-id": "00000000-0000-4000-8000-000000000003",
+        "key": "<redacted>"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/get-key-with-ids",
+    "rows": [
+      {
+        "keys": "00000000-0000-4000-8000-000000000001: <redacted>,00000000-0000-4000-8000-000000000002: <redacted>"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.21.4",
+    "command": "/ip/ipsec/key/qkd/print",
+    "rows": [
+      {
+        "enabled": "true",
+        "address": "10.0.2.2:63292",
+        "kme-id": "audit-owned-kme",
+        "key-size": "256",
+        "certificate": "audit-owned-qkd-sae.pem_0",
+        "peer-sae-id": "audit-owned-peer-sae",
+        "cache-size": "2",
+        "cache-state": "0",
+        "total-keys-received": "1"
+      }
+    ]
+  }
+]

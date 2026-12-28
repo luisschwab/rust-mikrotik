@@ -1,0 +1,534 @@
+[
+  {
+    "router_os_version": "6.49.22",
+    "phase": "bound",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "add-default-route": "false",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m51s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "bound",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dynamic": "true",
+        "expires-after": "1m51s",
+        "name": "audit-dhcp6-received",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "bound",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x025200000000",
+        "dynamic": "true",
+        "expires-after": "1m50s",
+        "iaid": "2",
+        "last-seen": "10s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "renew",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "add-default-route": "false",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m58s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "renew",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dynamic": "true",
+        "expires-after": "1m58s",
+        "name": "audit-dhcp6-received",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "renew",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x025200000000",
+        "dynamic": "true",
+        "expires-after": "1m58s",
+        "iaid": "2",
+        "last-seen": "2s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "release",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "add-default-route": "false",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m58s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "release",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "dynamic": "true",
+        "expires-after": "1m58s",
+        "name": "audit-dhcp6-received",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "release",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x025200000000",
+        "dynamic": "true",
+        "expires-after": "1m58s",
+        "iaid": "2",
+        "last-seen": "2s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "make-static",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "add-default-route": "false",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m54s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "make-static",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "dynamic": "true",
+        "expires-after": "1m54s",
+        "name": "audit-dhcp6-received",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "phase": "make-static",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x025200000000",
+        "dynamic": "false",
+        "expires-after": "1m54s",
+        "iaid": "2",
+        "last-seen": "6s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "bound",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept-prefix-without-address": "true",
+        "add-default-route": "false",
+        "allow-reconfigure": "false",
+        "check-gateway": "none",
+        "default-route-tables": "default",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m50s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false",
+        "validate-server-duid": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "bound",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "actual-prefix": "2001:db8:600::/64",
+        "dynamic": "true",
+        "inactive": "false",
+        "name": "audit-dhcp6-received",
+        "preferred-lifetime": "1m38s",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64",
+        "valid-lifetime": "1m50s"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "bound",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "dynamic": "true",
+        "expires-after": "1m50s",
+        "ia-type": "pd",
+        "iaid": "3",
+        "last-seen": "10s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "renew",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept-prefix-without-address": "true",
+        "add-default-route": "false",
+        "allow-reconfigure": "false",
+        "check-gateway": "none",
+        "default-route-tables": "default",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m58s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false",
+        "validate-server-duid": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "renew",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "actual-prefix": "2001:db8:600::/64",
+        "dynamic": "true",
+        "inactive": "false",
+        "name": "audit-dhcp6-received",
+        "preferred-lifetime": "1m46s",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64",
+        "valid-lifetime": "1m58s"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "renew",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "dynamic": "true",
+        "expires-after": "1m58s",
+        "ia-type": "pd",
+        "iaid": "3",
+        "last-seen": "2s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "release",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept-prefix-without-address": "true",
+        "add-default-route": "false",
+        "allow-reconfigure": "false",
+        "check-gateway": "none",
+        "default-route-tables": "default",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m58s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false",
+        "validate-server-duid": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "release",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "actual-prefix": "2001:db8:600::/64",
+        "dynamic": "true",
+        "inactive": "false",
+        "name": "audit-dhcp6-received",
+        "preferred-lifetime": "1m46s",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64",
+        "valid-lifetime": "1m58s"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "release",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "dynamic": "true",
+        "expires-after": "1m58s",
+        "ia-type": "pd",
+        "iaid": "3",
+        "last-seen": "2s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "make-static",
+    "command": "/ipv6/dhcp-client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept-prefix-without-address": "true",
+        "add-default-route": "false",
+        "allow-reconfigure": "false",
+        "check-gateway": "none",
+        "default-route-tables": "default",
+        "dhcp-server-v6": "fe80::52:ff:fe01:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "interface": "ether2",
+        "invalid": "false",
+        "pool-name": "audit-dhcp6-received",
+        "pool-prefix-length": "64",
+        "prefix": "2001:db8:600::/64, 1m54s",
+        "prefix-hint": "::/0",
+        "request": "prefix",
+        "status": "bound",
+        "use-peer-dns": "false",
+        "validate-server-duid": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "make-static",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "actual-prefix": "2001:db8:600::/64",
+        "dynamic": "true",
+        "inactive": "false",
+        "name": "audit-dhcp6-received",
+        "preferred-lifetime": "1m42s",
+        "prefix": "2001:db8:600::/64",
+        "prefix-length": "64",
+        "valid-lifetime": "1m54s"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "phase": "make-static",
+    "command": "/ipv6/dhcp-server/binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-server": "audit-live-dhcp6",
+        "address": "2001:db8:600::/64",
+        "client-address": "fe80::52:ff:fe00:2",
+        "disabled": "false",
+        "duid": "0x00030001025200000000",
+        "dynamic": "false",
+        "expires-after": "1m54s",
+        "ia-type": "pd",
+        "iaid": "3",
+        "last-seen": "6s",
+        "life-time": "2m",
+        "prefix-pool": "audit-dhcp6-source",
+        "radius": "false",
+        "server": "audit-live-dhcp6",
+        "status": "bound"
+      }
+    ]
+  }
+]

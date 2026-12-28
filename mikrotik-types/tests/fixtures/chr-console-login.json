@@ -1,0 +1,1244 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "default": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "default": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "default": "true",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "default": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*4",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "default": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/special-login/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "user": "audit-special-login-a",
+        "port": "*FFFFFFFF",
+        "channel": "0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "user": "audit-special-login-b",
+        "port": "*FFFFFFFF",
+        "channel": "1",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "vcno": "2",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "channel": "0",
+        "vcno": "3",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*5",
+        "channel": "0",
+        "vcno": "4",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "channel": "0",
+        "vcno": "5",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "channel": "0",
+        "vcno": "6",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "channel": "0",
+        "vcno": "7",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "channel": "0",
+        "vcno": "8",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*A",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "vcno": "2",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "channel": "0",
+        "vcno": "3",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*5",
+        "channel": "0",
+        "vcno": "4",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "channel": "0",
+        "vcno": "5",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "channel": "0",
+        "vcno": "6",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "channel": "0",
+        "vcno": "7",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "channel": "0",
+        "vcno": "8",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*A",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "vcno": "2",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "channel": "0",
+        "vcno": "3",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*5",
+        "channel": "0",
+        "vcno": "4",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "channel": "0",
+        "vcno": "5",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "channel": "0",
+        "vcno": "6",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "channel": "0",
+        "vcno": "7",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "channel": "0",
+        "vcno": "8",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*A",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "vcno": "2",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "channel": "0",
+        "vcno": "3",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*5",
+        "channel": "0",
+        "vcno": "4",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "channel": "0",
+        "vcno": "5",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "channel": "0",
+        "vcno": "6",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "channel": "0",
+        "vcno": "7",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "channel": "0",
+        "vcno": "8",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*A",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*B",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "vcno": "2",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "channel": "0",
+        "vcno": "3",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*5",
+        "channel": "0",
+        "vcno": "4",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "channel": "0",
+        "vcno": "5",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "channel": "0",
+        "vcno": "6",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "channel": "0",
+        "vcno": "7",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "channel": "0",
+        "vcno": "8",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*A",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*B",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/console/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "port": "serial0",
+        "channel": "0",
+        "term": "vt102",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "channel": "0",
+        "vcno": "1",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "channel": "0",
+        "vcno": "2",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "channel": "0",
+        "vcno": "3",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*5",
+        "channel": "0",
+        "vcno": "4",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*6",
+        "channel": "0",
+        "vcno": "5",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*7",
+        "channel": "0",
+        "vcno": "6",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*8",
+        "channel": "0",
+        "vcno": "7",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*9",
+        "channel": "0",
+        "vcno": "8",
+        "term": "linux",
+        "free": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*A",
+        "channel": "0",
+        "term": "audit-batch-console-0",
+        "disabled": "true"
+      },
+      {
+        ".id": "*B",
+        "channel": "1",
+        "term": "audit-batch-console-1",
+        "disabled": "true"
+      }
+    ]
+  }
+]

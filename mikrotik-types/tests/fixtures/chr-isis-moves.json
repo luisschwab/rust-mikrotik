@@ -1,0 +1,82 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "state": "before",
+    "rows": [
+      {
+        ".about": "instance is no active",
+        ".id": "*1",
+        "comment": "audit-first",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-isis",
+        "interfaces": "audit-first",
+        "levels": "l1"
+      },
+      {
+        ".about": "instance is no active",
+        ".id": "*2",
+        "comment": "audit-second",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-isis",
+        "interfaces": "audit-second",
+        "levels": "l1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "state": "after",
+    "rows": [
+      {
+        ".about": "instance is no active",
+        ".id": "*1",
+        "comment": "audit-first",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-isis",
+        "interfaces": "audit-first",
+        "levels": "l1"
+      },
+      {
+        ".about": "instance is no active",
+        ".id": "*2",
+        ".nextid": "*1",
+        "comment": "audit-second",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-isis",
+        "interfaces": "audit-second",
+        "levels": "l1"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "state": "restored",
+    "rows": [
+      {
+        ".about": "instance is no active",
+        ".id": "*1",
+        "comment": "audit-first",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-isis",
+        "interfaces": "audit-first",
+        "levels": "l1"
+      },
+      {
+        ".about": "instance is no active",
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "comment": "audit-second",
+        "disabled": "true",
+        "inactive": "true",
+        "instance": "audit-isis",
+        "interfaces": "audit-second",
+        "levels": "l1"
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/interface/wireguard/peers/get",
+    "rows": [],
+    "completion": {
+      "ret": "00:00:25"
+    },
+    "traps": []
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "channel": "0",
+        "disabled": "true",
+        "inactive": "true",
+        "ip-port": "35000",
+        "port": "*FFFFFFFF",
+        "protocol": "rfc2217",
+        "remote-addresses": "192.0.2.1@1234"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "channel": "0",
+        "disabled": "true",
+        "inactive": "true",
+        "ip-port": "35000",
+        "port": "*FFFFFFFF",
+        "protocol": "rfc2217",
+        "remote-addresses": "192.0.2.1-192.0.2.3@1234"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "channel": "0",
+        "disabled": "true",
+        "inactive": "true",
+        "ip-port": "35000",
+        "port": "*FFFFFFFF",
+        "protocol": "rfc2217",
+        "remote-addresses": "2001:db8::1@1234"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "channel": "0",
+        "disabled": "true",
+        "inactive": "true",
+        "ip-port": "35000",
+        "port": "*FFFFFFFF",
+        "protocol": "rfc2217",
+        "remote-addresses": "2001:db8::/64@1234"
+      }
+    ]
+  }
+]

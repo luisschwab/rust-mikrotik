@@ -1,0 +1,80 @@
+[
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/steering/print",
+    "fixture": "menu:/interface/wifi/steering",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiSteeringProfile",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "disabled": "true",
+      "name": "audit-batch-interface-wifi-steering-0"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/aaa/print",
+    "fixture": "menu:/interface/wifi/aaa",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAaaProfile",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "disabled": "true",
+      "name": "audit-batch-interface-wifi-aaa-0"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/wifi/interworking/print",
+    "fixture": "menu:/interface/wifi/interworking",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiInterworkingProfile",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "disabled": "true",
+      "name": "audit-batch-interface-wifi-interworking-0"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/steering/print",
+    "fixture": "menu:/interface/wifi/steering",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiSteeringProfile",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "disabled": "true",
+      "name": "audit-batch-interface-wifi-steering-0"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/aaa/print",
+    "fixture": "menu:/interface/wifi/aaa",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiAaaProfile",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "disabled": "true",
+      "name": "audit-batch-interface-wifi-aaa-0"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/wifi/interworking/print",
+    "fixture": "menu:/interface/wifi/interworking",
+    "model": "mikrotik_types::api::interface::wifi_profiles::WifiInterworkingProfile",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "disabled": "true",
+      "name": "audit-batch-interface-wifi-interworking-0"
+    }
+  }
+]

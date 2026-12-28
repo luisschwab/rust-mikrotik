@@ -1,0 +1,29 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/tool/traffic-generator/packet-template/get",
+    "rows": [],
+    "completion": {
+      "ret": "mac;ip;udp"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/tool/traffic-generator/packet-template/get",
+    "rows": [],
+    "completion": {
+      "ret": "mac;ip;udp"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-generator/packet-template/get",
+    "rows": [],
+    "completion": {
+      "ret": "mac;ip;udp"
+    },
+    "traps": []
+  }
+]

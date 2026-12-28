@@ -1,0 +1,55 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/key/rsa/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-native-rsa-owned",
+        "rsa": "true",
+        "private-key": "true",
+        "key-size": "2048"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/key/psk/print",
+    "secret_values_redacted": true,
+    "rows": [
+      {
+        ".id": "*1",
+        "peer": "audit-key-peer",
+        "id": "audit-owned-psk-identifier-1",
+        "key": "<redacted>"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/ipsec/key/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-native-rsa-renamed",
+        "key-size": "2048",
+        "private-key": "true",
+        "rsa": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "audit-native-rsa-1",
+        "key-size": "2048",
+        "private-key": "true",
+        "rsa": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "audit-native-rsa-import",
+        "key-size": "2048",
+        "private-key": "false",
+        "rsa": "true"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "field": "allow-signal-out-of-range",
+    "requested": "always",
+    "rows": [
+      {
+        ".id": "*1",
+        "allow-signal-out-of-range": "always"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "field": "allow-signal-out-of-range",
+    "requested": "10s",
+    "rows": [
+      {
+        ".id": "*1",
+        "allow-signal-out-of-range": "10s"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "field": "vlan-mode",
+    "requested": "default",
+    "rows": [
+      {
+        ".id": "*1",
+        "vlan-mode": "default"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "field": "vlan-mode",
+    "requested": "no-tag",
+    "rows": [
+      {
+        ".id": "*1",
+        "vlan-mode": "no-tag"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "field": "vlan-mode",
+    "requested": "use-tag",
+    "rows": [
+      {
+        ".id": "*1",
+        "vlan-mode": "use-tag"
+      }
+    ]
+  }
+]

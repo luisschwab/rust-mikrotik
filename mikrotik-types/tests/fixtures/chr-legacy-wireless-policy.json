@@ -1,0 +1,107 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/access-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "mac-address": "02:54:00:00:01:01",
+        "interface": "any",
+        "signal-range": "-120..120",
+        "allow-signal-out-of-range": "10s",
+        "authentication": "true",
+        "forwarding": "true",
+        "ap-tx-limit": "0",
+        "client-tx-limit": "0",
+        "private-algo": "none",
+        "private-key": "",
+        "private-pre-shared-key": "",
+        "management-protection-key": "",
+        "vlan-mode": "default",
+        "vlan-id": "1",
+        "disabled": "true",
+        "comment": "audit-wireless-access"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/connect-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "*FFFFFFFF",
+        "connect": "true",
+        "mac-address": "02:54:00:00:02:01",
+        "ssid": "",
+        "signal-range": "-120..120",
+        "allow-signal-out-of-range": "10s",
+        "area-prefix": "",
+        "security-profile": "none",
+        "wireless-protocol": "any",
+        "interworking": "any",
+        "iw-network-type": "wildcard",
+        "iw-venue": "any",
+        "iw-hessid": "00:00:00:00:00:00",
+        "iw-internet": "any",
+        "iw-asra": "any",
+        "iw-esr": "any",
+        "iw-uesa": "any",
+        "iw-hotspot20": "any",
+        "iw-hotspot20-dgaf": "any",
+        "iw-roaming-ois": "",
+        "iw-authentication-types": "",
+        "iw-ipv4-availability": "any",
+        "iw-ipv6-availability": "any",
+        "iw-realms": "",
+        "3gpp": "",
+        "iw-connection-capabilities": "",
+        "disabled": "true",
+        "comment": "audit-wireless-connect"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "audit-wireless-list",
+        "name": "audit-wireless-channel",
+        "frequency": "2412",
+        "width": "20",
+        "band": "2ghz-b/g/n",
+        "extension-channel": "disabled",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "",
+        "name": "audit-wireless-ops-0",
+        "frequency": "2412",
+        "width": "20",
+        "band": "2ghz-b/g/n",
+        "extension-channel": "disabled",
+        "disabled": "false",
+        "comment": "audit-wireless-new-comment"
+      },
+      {
+        ".id": "*2",
+        "list": "",
+        "name": "audit-wireless-ops-1",
+        "frequency": "2412",
+        "width": "20",
+        "band": "2ghz-b/g/n",
+        "extension-channel": "disabled",
+        "disabled": "false"
+      }
+    ]
+  }
+]

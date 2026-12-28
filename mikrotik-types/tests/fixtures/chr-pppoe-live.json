@@ -1,0 +1,139 @@
+{
+  "v6": {
+    "/interface/pppoe-client/monitor": [
+      {
+        "ac-mac": "02:52:00:01:00:02",
+        "ac-name": "MikroTik",
+        "active-links": "1",
+        "local-address": "198.51.100.2",
+        "mru": "1480",
+        "mtu": "1480",
+        "remote-address": "198.51.100.1",
+        "service-name": "audit-pppoe",
+        "status": "connected",
+        "uptime": "0s"
+      }
+    ],
+    "/interface/pppoe-client/print": [
+      {
+        ".id": "*3",
+        "add-default-route": "false",
+        "allow": "pap",
+        "dial-on-demand": "false",
+        "disabled": "false",
+        "interface": "ether2",
+        "invalid": "false",
+        "keepalive-timeout": "10",
+        "max-mru": "auto",
+        "max-mtu": "auto",
+        "mrru": "disabled",
+        "name": "audit-pppoe-client",
+        "password": "<redacted>",
+        "profile": "default",
+        "running": "true",
+        "service-name": "audit-pppoe",
+        "use-peer-dns": "false",
+        "user": "audit-pppoe"
+      }
+    ],
+    "/interface/pppoe-server/print": [
+      {
+        ".id": "*F00000",
+        "disabled": "false",
+        "dynamic": "true",
+        "mru": "1480",
+        "mtu": "1480",
+        "name": "<pppoe-audit-pppoe>",
+        "remote-address": "02:52:00:00:00:02",
+        "running": "true",
+        "service": "audit-pppoe",
+        "uptime": "0s",
+        "user": "audit-pppoe"
+      }
+    ],
+    "/ppp/active/print": [
+      {
+        ".id": "*80000000",
+        "address": "198.51.100.2",
+        "caller-id": "02:52:00:00:00:02",
+        "limit-bytes-in": "0",
+        "limit-bytes-out": "0",
+        "name": "audit-pppoe",
+        "radius": "false",
+        "service": "pppoe",
+        "session-id": "0x81000000",
+        "uptime": "0s"
+      }
+    ]
+  },
+  "v7": {
+    "/interface/pppoe-client/monitor": [
+      {
+        "ac-mac": "02:52:00:01:00:02",
+        "ac-name": "CHR",
+        "active-links": "1",
+        "local-address": "198.51.100.2",
+        "local-ipv6-address": "fe80::146f:4675:0:4",
+        "mru": "1492",
+        "mtu": "1492",
+        "remote-address": "198.51.100.1",
+        "remote-ipv6-address": "fe80::1cb3:ec4d:f0:0",
+        "service-name": "audit-pppoe",
+        "status": "connected",
+        "uptime": "3s"
+      }
+    ],
+    "/interface/pppoe-client/print": [
+      {
+        ".id": "*4",
+        "add-default-route": "false",
+        "allow": "pap",
+        "dial-on-demand": "false",
+        "disabled": "false",
+        "interface": "ether2",
+        "invalid": "false",
+        "keepalive-timeout": "10",
+        "max-mru": "auto",
+        "max-mtu": "auto",
+        "mrru": "disabled",
+        "name": "audit-pppoe-client",
+        "password": "<redacted>",
+        "profile": "default",
+        "running": "true",
+        "service-name": "audit-pppoe",
+        "use-peer-dns": "false",
+        "user": "audit-pppoe"
+      }
+    ],
+    "/interface/pppoe-server/print": [
+      {
+        ".id": "*F00000",
+        "disabled": "false",
+        "dynamic": "true",
+        "interface": "ether2",
+        "mru": "1492",
+        "mtu": "1492",
+        "name": "<pppoe-audit-pppoe>",
+        "remote-address": "02:52:00:00:00:02",
+        "running": "true",
+        "service": "audit-pppoe",
+        "uptime": "3s",
+        "user": "audit-pppoe"
+      }
+    ],
+    "/ppp/active/print": [
+      {
+        ".id": "*80000000",
+        "address": "198.51.100.2",
+        "caller-id": "02:52:00:00:00:02",
+        "limit-bytes-in": "0",
+        "limit-bytes-out": "0",
+        "name": "audit-pppoe",
+        "radius": "false",
+        "service": "pppoe",
+        "session-id": "0x81000000",
+        "uptime": "3s"
+      }
+    ]
+  }
+}

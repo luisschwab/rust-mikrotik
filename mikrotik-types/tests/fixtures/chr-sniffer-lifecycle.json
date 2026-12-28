@@ -1,0 +1,182 @@
+[
+  {
+    "command": "/file/print",
+    "phase": "save",
+    "router": "peer-client",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*FD01002A",
+        "creation-time": "oct/06/2026 17:49:48",
+        "name": "audit-owned-sniffer.pcap",
+        "size": "176",
+        "type": ".pcap file"
+      }
+    ]
+  },
+  {
+    "command": "/tool/sniffer/reset",
+    "error": "RouterOS command /tool/sniffer/reset is unsupported: no such command",
+    "phase": "reset",
+    "router": "peer-client",
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/tool/sniffer/print",
+    "phase": "reset",
+    "router": "peer-client",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "file-limit": "1000",
+        "filter-direction": "any",
+        "filter-interface": "ether2",
+        "filter-ip-protocol": "tcp",
+        "filter-operator-between-entries": "or",
+        "filter-port": "btserv",
+        "filter-stream": "false",
+        "memory-limit": "2048",
+        "memory-scroll": "true",
+        "only-headers": "true",
+        "running": "false",
+        "streaming-enabled": "false",
+        "streaming-server": "0.0.0.0:37008"
+      }
+    ]
+  },
+  {
+    "command": "/file/print",
+    "phase": "save",
+    "router": "peer-server",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*FD01002A",
+        "creation-time": "oct/06/2026 17:49:48",
+        "name": "audit-owned-sniffer.pcap",
+        "size": "176",
+        "type": ".pcap file"
+      }
+    ]
+  },
+  {
+    "command": "/tool/sniffer/reset",
+    "error": "RouterOS command /tool/sniffer/reset is unsupported: no such command",
+    "phase": "reset",
+    "router": "peer-server",
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/tool/sniffer/print",
+    "phase": "reset",
+    "router": "peer-server",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "file-limit": "1000",
+        "filter-direction": "any",
+        "filter-interface": "ether2",
+        "filter-ip-protocol": "tcp",
+        "filter-operator-between-entries": "or",
+        "filter-port": "btserv",
+        "filter-stream": "false",
+        "memory-limit": "2048",
+        "memory-scroll": "true",
+        "only-headers": "true",
+        "running": "false",
+        "streaming-enabled": "false",
+        "streaming-server": "0.0.0.0:37008"
+      }
+    ]
+  },
+  {
+    "command": "/file/print",
+    "phase": "save",
+    "router": "peer-client",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "**3LEEUib5dLh0EdEwVt0BoZruGJkj0lyzRu6F7HE",
+        "last-modified": "2026-10-06 17:50:26",
+        "name": "audit-owned-sniffer.pcap",
+        "size": "7136",
+        "type": ".pcap file"
+      }
+    ]
+  },
+  {
+    "command": "/tool/sniffer/reset",
+    "error": null,
+    "phase": "reset",
+    "router": "peer-client",
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/tool/sniffer/print",
+    "phase": "reset",
+    "router": "peer-client",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "file-limit": "1000",
+        "filter-direction": "any",
+        "filter-operator-between-entries": "or",
+        "filter-stream": "false",
+        "max-packet-size": "2048",
+        "memory-limit": "100",
+        "memory-scroll": "true",
+        "only-headers": "false",
+        "quick-rows": "20",
+        "quick-show-frame": "false",
+        "running": "false",
+        "streaming-enabled": "false",
+        "streaming-server": "0.0.0.0:37008"
+      }
+    ]
+  },
+  {
+    "command": "/file/print",
+    "phase": "save",
+    "router": "peer-server",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "**3LEEUib5dLh0EdEwVt0BoZruGJkj0lyzRu6F7HE",
+        "last-modified": "2026-10-06 17:50:27",
+        "name": "audit-owned-sniffer.pcap",
+        "size": "7136",
+        "type": ".pcap file"
+      }
+    ]
+  },
+  {
+    "command": "/tool/sniffer/reset",
+    "error": null,
+    "phase": "reset",
+    "router": "peer-server",
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/tool/sniffer/print",
+    "phase": "reset",
+    "router": "peer-server",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "file-limit": "1000",
+        "filter-direction": "any",
+        "filter-operator-between-entries": "or",
+        "filter-stream": "false",
+        "max-packet-size": "2048",
+        "memory-limit": "100",
+        "memory-scroll": "true",
+        "only-headers": "false",
+        "quick-rows": "20",
+        "quick-show-frame": "false",
+        "running": "false",
+        "streaming-enabled": "false",
+        "streaming-server": "0.0.0.0:37008"
+      }
+    ]
+  }
+]

@@ -1,0 +1,666 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hello-interval": "5s",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "hello-interval": "5s",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hello-interval": "5s",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "false",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "false",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/mangle/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "comment": "audit-mpls-mangle",
+        "disabled": "true",
+        "exp": "0",
+        "packets": "0",
+        "set-exp": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/mangle/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "comment": "audit-mpls-mangle",
+        "disabled": "false",
+        "exp": "0",
+        "packets": "0",
+        "set-exp": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/mangle/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "comment": "audit-mpls-mangle",
+        "disabled": "true",
+        "exp": "0",
+        "packets": "0",
+        "set-exp": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/traffic-eng/path/print",
+    "rows": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hello-interval": "5s",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "hello-interval": "5s",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hello-interval": "5s",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "false",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "false",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/mangle/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "comment": "audit-mpls-mangle",
+        "disabled": "true",
+        "exp": "0",
+        "packets": "0",
+        "set-exp": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/mangle/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "comment": "audit-mpls-mangle",
+        "disabled": "false",
+        "exp": "0",
+        "packets": "0",
+        "set-exp": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/mangle/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "forward",
+        "comment": "audit-mpls-mangle",
+        "disabled": "true",
+        "exp": "0",
+        "packets": "0",
+        "set-exp": "1"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/traffic-eng/path/print",
+    "rows": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "default": "true",
+        "disabled": "false",
+        "interface": "all",
+        "mpls-mtu": "1508"
+      },
+      {
+        ".id": "*2",
+        "default": "false",
+        "disabled": "true",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "default": "true",
+        "disabled": "false",
+        "interface": "all",
+        "mpls-mtu": "1508"
+      },
+      {
+        ".id": "*2",
+        "default": "false",
+        "disabled": "false",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "default": "true",
+        "disabled": "false",
+        "interface": "all",
+        "mpls-mtu": "1508"
+      },
+      {
+        ".id": "*2",
+        "default": "false",
+        "disabled": "true",
+        "interface": "ether2",
+        "mpls-mtu": "1500"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "accept-dynamic-neighbors": "true",
+        "disabled": "true",
+        "hello-interval": "5s",
+        "hold-time": "15s",
+        "interface": "ether2",
+        "invalid": "true",
+        "transport-address": "0.0.0.0"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "accept-dynamic-neighbors": "true",
+        "disabled": "false",
+        "hello-interval": "5s",
+        "hold-time": "15s",
+        "interface": "ether2",
+        "invalid": "true",
+        "transport-address": "0.0.0.0"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/interface/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "accept-dynamic-neighbors": "true",
+        "disabled": "true",
+        "hello-interval": "5s",
+        "hold-time": "15s",
+        "interface": "ether2",
+        "invalid": "true",
+        "transport-address": "0.0.0.0"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "false",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/accept-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "accept": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "false",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/advertise-filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "advertise": "false",
+        "disabled": "true",
+        "neighbor": "192.0.2.200",
+        "prefix": "192.0.2.0/24"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/traffic-eng/tunnel-path/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hops": "192.0.2.200:strict",
+        "name": "audit-mpls-legacy-path",
+        "use-cspf": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/traffic-eng/tunnel-path/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "hops": "192.0.2.200:strict",
+        "name": "audit-mpls-legacy-path",
+        "use-cspf": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/traffic-eng/tunnel-path/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hops": "192.0.2.200:strict",
+        "name": "audit-mpls-legacy-path",
+        "use-cspf": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/traffic-eng/path/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hops": "192.0.2.200/strict",
+        "name": "audit-mpls-path",
+        "use-cspf": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/traffic-eng/path/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "hops": "192.0.2.200/strict",
+        "name": "audit-mpls-path",
+        "use-cspf": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/traffic-eng/path/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "true",
+        "hops": "192.0.2.200/strict",
+        "name": "audit-mpls-path",
+        "use-cspf": "true"
+      }
+    ]
+  }
+]

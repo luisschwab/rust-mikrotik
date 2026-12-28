@@ -1,0 +1,162 @@
+[
+  {
+    "command": "/certificate/builtin/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "subject-alt-name": ""
+    }
+  },
+  {
+    "command": "/ip/hotspot/profile/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "html-directory-override": ""
+    }
+  },
+  {
+    "command": "/ip/hotspot/user/profile/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "address-list": ""
+    }
+  },
+  {
+    "command": "/ip/media/settings/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "thumbnails": ""
+    }
+  },
+  {
+    "command": "/port/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "device": ""
+    }
+  },
+  {
+    "command": "/system/package/local-update/mirror/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "password": "",
+      "software-id": "",
+      "user": ""
+    }
+  },
+  {
+    "command": "/tool/sms/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "allowed-number": "",
+      "last-ussd": "",
+      "secret": "",
+      "sim-pin": ""
+    }
+  },
+  {
+    "command": "/tool/sniffer/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "file-name": "",
+      "filter-cpu": "",
+      "filter-dst-ip-address": "",
+      "filter-dst-ipv6-address": "",
+      "filter-dst-mac-address": "",
+      "filter-dst-port": "",
+      "filter-ipv6-address": "",
+      "filter-mac-address": "",
+      "filter-size": "",
+      "filter-src-ip-address": "",
+      "filter-src-ipv6-address": "",
+      "filter-src-mac-address": "",
+      "filter-src-port": "",
+      "filter-vlan": ""
+    }
+  },
+  {
+    "command": "/interface/bridge/vlan/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "mvrp-forbidden": ""
+    }
+  },
+  {
+    "command": "/interface/vrrp/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "group-authority": "",
+      "on-backup": "",
+      "on-fail": "",
+      "on-master": "",
+      "password": ""
+    }
+  },
+  {
+    "command": "/certificate/scep-server/requests/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "subject-alt-name": ""
+    }
+  },
+  {
+    "command": "/interface/pppoe-server/server/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "pppoe-over-vlan-range": ""
+    }
+  },
+  {
+    "command": "/ip/hotspot/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "proxy-status": ""
+    }
+  },
+  {
+    "command": "/interface/l2tp-ether/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "ipsec-secret": ""
+    }
+  },
+  {
+    "command": "/routing/igmp-proxy/interface/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "alternative-subnets": ""
+    }
+  },
+  {
+    "command": "/ipv6/dhcp-server/binding/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "address-lists": "",
+      "dhcp-option": ""
+    }
+  },
+  {
+    "command": "/ipv6/dhcp-server/print",
+    "redacted_fields": [],
+    "router_os_version": "7.24.5",
+    "row": {
+      "address-lists": "",
+      "dhcp-option": ""
+    }
+  }
+]

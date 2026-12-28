@@ -1,0 +1,26 @@
+{
+  "router_os_version": "6.49.22",
+  "command": "/system/check-installation",
+  "rows": [
+    {
+      ".section": "0",
+      "status": "checked 0%"
+    },
+    {
+      ".section": "1",
+      "status": "checked 55%"
+    },
+    {
+      ".section": "2",
+      "status": "checked 66%"
+    },
+    {
+      ".section": "3",
+      "status": "checked 100%"
+    },
+    {
+      ".section": "4",
+      "status": "installation is ok"
+    }
+  ]
+}

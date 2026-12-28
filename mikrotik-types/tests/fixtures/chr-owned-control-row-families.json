@@ -1,0 +1,1058 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-relay/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-relay/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureRelay",
+        "interface": "ether2",
+        "dhcp-server-vrf": "main",
+        "dhcp-server": "192.0.2.25",
+        "delay-threshold": "none",
+        "local-address": "192.0.2.26",
+        "add-relay-info": "false",
+        "local-address-as-src-ip": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-relay/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureRelay"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-relay/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-relay/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureRelay",
+        "interface": "ether2",
+        "dhcp-server-vrf": "main",
+        "dhcp-server": "192.0.2.25",
+        "delay-threshold": "none",
+        "local-address": "192.0.2.26",
+        "add-relay-info": "false",
+        "local-address-as-src-ip": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/pool/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureV6Pool",
+        "prefix": "2001:db8:800::/64",
+        "prefix-length": "72",
+        "actual-prefix": "2001:db8:800::/64",
+        "dynamic": "false",
+        "inactive": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/pool/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureV6Pool"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/pool/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/pool/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureV6Pool",
+        "prefix": "2001:db8:800::/64",
+        "prefix-length": "72",
+        "actual-prefix": "2001:db8:800::/64",
+        "dynamic": "false",
+        "inactive": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/ipsec/profile/add",
+    "rows": [],
+    "completion": {
+      "ret": "*B"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/ipsec/profile/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "name": "default",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "ppk": "no",
+        "dpd-interval": "8s",
+        "dpd-maximum-failures": "4",
+        "default": "true"
+      },
+      {
+        ".id": "*B",
+        "name": "auditCaptureIpsec",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "ppk": "no",
+        "dpd-interval": "8s",
+        "dpd-maximum-failures": "4"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/ipsec/profile/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureIpsec"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/ipsec/profile/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/ipsec/profile/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "name": "default",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "ppk": "no",
+        "dpd-interval": "8s",
+        "dpd-maximum-failures": "4",
+        "default": "true"
+      },
+      {
+        ".id": "*B",
+        "name": "auditCaptureIpsec",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "ppk": "no",
+        "dpd-interval": "8s",
+        "dpd-maximum-failures": "4"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/kid-control/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/kid-control/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureKid",
+        "sun": "6h-21h",
+        "mon": "7h-21h",
+        "tue": "7h-21h",
+        "wed": "7h-21h",
+        "thu": "7h-21h",
+        "fri": "7h-22h",
+        "sat": "6h-22h",
+        "rate-limit": "",
+        "tur-sun": "",
+        "tur-mon": "",
+        "tur-tue": "",
+        "tur-wed": "",
+        "tur-thu": "",
+        "tur-fri": "",
+        "tur-sat": "",
+        "paused": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/kid-control/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureKid"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/kid-control/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/kid-control/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureKid",
+        "sun": "6h-21h",
+        "mon": "7h-21h",
+        "tue": "7h-21h",
+        "wed": "7h-21h",
+        "thu": "7h-21h",
+        "fri": "7h-22h",
+        "sat": "6h-22h",
+        "rate-limit": "",
+        "tur-sun": "",
+        "tur-mon": "",
+        "tur-tue": "",
+        "tur-wed": "",
+        "tur-thu": "",
+        "tur-fri": "",
+        "tur-sat": "",
+        "paused": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/vrf/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/vrf/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureVrf",
+        "interfaces": "none",
+        "disabled": "false"
+      },
+      {
+        ".id": "*0",
+        "name": "main",
+        "interfaces": "all",
+        "builtin": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/vrf/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureVrf"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/vrf/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/vrf/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureVrf",
+        "interfaces": "none",
+        "disabled": "false"
+      },
+      {
+        ".id": "*0",
+        "name": "main",
+        "interfaces": "all",
+        "builtin": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/traffic-monitor/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/traffic-monitor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureMonitor",
+        "interface": "ether2",
+        "traffic": "received",
+        "trigger": "above",
+        "threshold": "1000000",
+        "on-event": ":local audit 1;",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/traffic-monitor/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureMonitor"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/traffic-monitor/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/traffic-monitor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureMonitor",
+        "interface": "ether2",
+        "traffic": "received",
+        "trigger": "above",
+        "threshold": "1000000",
+        "on-event": ":local audit 1;",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/add",
+    "rows": [],
+    "completion": {
+      "ret": "*2"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "ra-interval": "3m20s-10m",
+        "ra-delay": "3s",
+        "mtu": "unspecified",
+        "reachable-time": "unspecified",
+        "retransmit-interval": "unspecified",
+        "ra-lifetime": "30m",
+        "ra-preference": "medium",
+        "hop-limit": "unspecified",
+        "advertise-mac-address": "true",
+        "advertise-dns": "no",
+        "managed-address-configuration": "false",
+        "other-configuration": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "ra-interval": "3m20s-10m",
+        "ra-delay": "3s",
+        "mtu": "unspecified",
+        "reachable-time": "unspecified",
+        "retransmit-interval": "unspecified",
+        "ra-lifetime": "10m",
+        "ra-preference": "medium",
+        "hop-limit": "unspecified",
+        "advertise-mac-address": "true",
+        "advertise-dns": "no",
+        "managed-address-configuration": "false",
+        "other-configuration": "false",
+        "invalid": "true",
+        "default": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "ra-interval": "3m20s-10m",
+        "ra-delay": "3s",
+        "mtu": "unspecified",
+        "reachable-time": "unspecified",
+        "retransmit-interval": "unspecified",
+        "ra-lifetime": "30m",
+        "ra-preference": "medium",
+        "hop-limit": "unspecified",
+        "advertise-mac-address": "true",
+        "advertise-dns": "no",
+        "managed-address-configuration": "false",
+        "other-configuration": "false",
+        "default": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "ra-interval": "3m20s-10m",
+        "ra-delay": "3s",
+        "mtu": "unspecified",
+        "reachable-time": "unspecified",
+        "retransmit-interval": "unspecified",
+        "ra-lifetime": "10m",
+        "ra-preference": "medium",
+        "hop-limit": "unspecified",
+        "advertise-mac-address": "true",
+        "advertise-dns": "no",
+        "managed-address-configuration": "false",
+        "other-configuration": "false",
+        "invalid": "true",
+        "default": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/lease/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/lease/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.201.10",
+        "mac-address": "02:52:00:00:10:01",
+        "address-lists": "",
+        "dhcp-option": "",
+        "agent-circuit-id": "",
+        "agent-remote-id": "",
+        "status": "waiting",
+        "last-seen": "never",
+        "active-agent-circuit-id": "",
+        "active-agent-remote-id": "",
+        "radius": "false",
+        "dynamic": "false",
+        "blocked": "false",
+        "disabled": "true",
+        "comment": "auditCaptureLease"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/lease/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/lease/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.201.10",
+        "mac-address": "02:52:00:00:10:01",
+        "address-lists": "",
+        "dhcp-option": "",
+        "agent-circuit-id": "",
+        "agent-remote-id": "",
+        "status": "waiting",
+        "last-seen": "never",
+        "active-agent-circuit-id": "",
+        "active-agent-remote-id": "",
+        "radius": "false",
+        "dynamic": "false",
+        "blocked": "false",
+        "disabled": "true",
+        "comment": "auditCaptureLease"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-relay/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-relay/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureRelay",
+        "interface": "ether2",
+        "dhcp-server": "192.0.2.25",
+        "delay-threshold": "none",
+        "local-address": "192.0.2.26",
+        "add-relay-info": "false",
+        "invalid": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-relay/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureRelay"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-relay/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-relay/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureRelay",
+        "interface": "ether2",
+        "dhcp-server": "192.0.2.25",
+        "delay-threshold": "none",
+        "local-address": "192.0.2.26",
+        "add-relay-info": "false",
+        "invalid": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/pool/add",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/pool/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/ipsec/profile/add",
+    "rows": [],
+    "completion": {
+      "ret": "*B"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/ipsec/profile/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "name": "default",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "dpd-interval": "2m",
+        "dpd-maximum-failures": "5",
+        "default": "true"
+      },
+      {
+        ".id": "*B",
+        "name": "auditCaptureIpsec",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "dpd-interval": "2m",
+        "dpd-maximum-failures": "5"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/ipsec/profile/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureIpsec"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/ipsec/profile/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/ipsec/profile/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "name": "default",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "dpd-interval": "2m",
+        "dpd-maximum-failures": "5",
+        "default": "true"
+      },
+      {
+        ".id": "*B",
+        "name": "auditCaptureIpsec",
+        "hash-algorithm": "sha1",
+        "enc-algorithm": "aes-128,3des",
+        "dh-group": "modp2048,modp1024",
+        "lifetime": "1d",
+        "proposal-check": "obey",
+        "nat-traversal": "true",
+        "dpd-interval": "2m",
+        "dpd-maximum-failures": "5"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/kid-control/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/kid-control/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureKid",
+        "sun": "6h-21h",
+        "mon": "7h-21h",
+        "tue": "7h-21h",
+        "wed": "7h-21h",
+        "thu": "7h-21h",
+        "fri": "7h-22h",
+        "sat": "6h-22h",
+        "rate-limit": "",
+        "tur-sun": "",
+        "tur-mon": "",
+        "tur-tue": "",
+        "tur-wed": "",
+        "tur-thu": "",
+        "tur-fri": "",
+        "tur-sat": "",
+        "paused": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/kid-control/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureKid"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/kid-control/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/kid-control/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureKid",
+        "sun": "6h-21h",
+        "mon": "7h-21h",
+        "tue": "7h-21h",
+        "wed": "7h-21h",
+        "thu": "7h-21h",
+        "fri": "7h-22h",
+        "sat": "6h-22h",
+        "rate-limit": "",
+        "tur-sun": "",
+        "tur-mon": "",
+        "tur-tue": "",
+        "tur-wed": "",
+        "tur-thu": "",
+        "tur-fri": "",
+        "tur-sat": "",
+        "paused": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/vrf/add",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (vrf)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/vrf/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "category": "0",
+        "message": "no such command or directory (vrf)"
+      },
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-monitor/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-monitor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureMonitor",
+        "interface": "ether2",
+        "traffic": "received",
+        "trigger": "above",
+        "threshold": "1000000",
+        "on-event": ":local audit 1;",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-monitor/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureMonitor"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-monitor/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-monitor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureMonitor",
+        "interface": "ether2",
+        "traffic": "received",
+        "trigger": "above",
+        "threshold": "1000000",
+        "on-event": ":local audit 1;",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/nd/add",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/nd/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/lease/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/lease/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.201.10",
+        "mac-address": "02:52:00:00:10:01",
+        "address-lists": "",
+        "dhcp-option": "",
+        "status": "waiting",
+        "last-seen": "never",
+        "radius": "false",
+        "dynamic": "false",
+        "blocked": "false",
+        "disabled": "true",
+        "comment": "auditCaptureLease"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/lease/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/lease/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.201.10",
+        "mac-address": "02:52:00:00:10:01",
+        "address-lists": "",
+        "dhcp-option": "",
+        "status": "waiting",
+        "last-seen": "never",
+        "radius": "false",
+        "dynamic": "false",
+        "blocked": "false",
+        "disabled": "true",
+        "comment": "auditCaptureLease"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

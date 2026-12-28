@@ -1,0 +1,46 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "none",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-interface-vpls-bgp-vpls-0",
+      "pw-mtu": "1500",
+      "pw-type": "vpls",
+      "route-distinguisher": "64514:230",
+      "site-id": "1",
+      "use-control-word": "true"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/cisco-bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/cisco-bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyCiscoBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "none",
+      "disabled": "true",
+      "inactive": "true",
+      "l2router-id": "192.0.2.150",
+      "name": "audit-batch-interface-vpls-cisco-bgp-vpls-0",
+      "pw-mtu": "1500",
+      "route-distinguisher": "64514:250",
+      "use-control-word": "true",
+      "vpls-id": "64514:270"
+    }
+  }
+]

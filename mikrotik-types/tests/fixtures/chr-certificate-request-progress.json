@@ -1,0 +1,68 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".section": "0",
+        "progress": "|"
+      },
+      {
+        ".section": "1",
+        "progress": "/"
+      },
+      {
+        ".section": "2",
+        "progress": "-"
+      },
+      {
+        ".section": "3",
+        "progress": "\\"
+      },
+      {
+        ".section": "4",
+        "progress": "|"
+      },
+      {
+        ".section": "5",
+        "progress": "/"
+      },
+      {
+        ".section": "6",
+        "progress": "-"
+      },
+      {
+        ".section": "7",
+        "progress": "\\"
+      },
+      {
+        ".section": "8",
+        "progress": "done"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".section": "0",
+        "progress": "|"
+      },
+      {
+        ".section": "1",
+        "progress": "/"
+      },
+      {
+        ".section": "2",
+        "progress": "-"
+      },
+      {
+        ".section": "3",
+        "progress": "\\"
+      },
+      {
+        ".section": "4",
+        "progress": "done"
+      }
+    ]
+  }
+]

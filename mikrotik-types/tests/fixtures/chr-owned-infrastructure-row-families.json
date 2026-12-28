@@ -1,0 +1,808 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/msti/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "identifier": "0",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "1-4094",
+        "dynamic": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "identifier": "1",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "100",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/msti/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "identifier": "0",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "1-4094",
+        "dynamic": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "identifier": "1",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "100",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/dot1x/client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "eap-methods": "eap-mschapv2",
+        "identity": "audit-client",
+        "password": "",
+        "anon-identity": "",
+        "certificate": "none",
+        "status": "disabled",
+        "disabled": "true",
+        "comment": "auditCaptureDot1x"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/dot1x/client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "eap-methods": "eap-mschapv2",
+        "identity": "audit-client",
+        "password": "",
+        "anon-identity": "",
+        "certificate": "none",
+        "status": "disabled",
+        "disabled": "true",
+        "comment": "auditCaptureDot1x"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/macsec/print",
+    "rows": [
+      {
+        ".id": "*7",
+        "name": "auditCaptureMacsec",
+        "mtu": "1468",
+        "interface": "ether3",
+        "status": "disabled",
+        "cak": "B2ACB6B237D1CA8853DE5F8CEF5F6BF2",
+        "ckn": "8FAC90B470ED05360762EA05E80AB7950A2A8B8210E343EE845422C943151F9E",
+        "profile": "auditCaptureMacsecParent",
+        "tx-untagged": "0",
+        "rx-untagged": "0",
+        "tx-too-long": "0",
+        "rx-no-tag": "0",
+        "rx-bad-tag": "0",
+        "rx-unknown-sci": "0",
+        "rx-no-sci": "0",
+        "rx-overrun": "0",
+        "tx-sc-protected-byte": "0",
+        "tx-sc-protected-packet": "0",
+        "tx-sc-encrypted-byte": "0",
+        "tx-sc-encrypted-packet": "0",
+        "rx-sc-validated-byte": "0",
+        "rx-sc-decrypted-byte": "0",
+        "rx-sc-unchecked": "0",
+        "rx-sc-delayed": "0",
+        "rx-sc-ok": "0",
+        "rx-sc-invalid": "0",
+        "rx-sc-late": "0",
+        "rx-sc-not-valid": "0",
+        "rx-sc-not-using-sa": "0",
+        "rx-sc-unused-sa": "0",
+        "rx-sa-ok": "0,0,0,0",
+        "rx-sa-invalid": "0,0,0,0",
+        "rx-sa-not-valid": "0,0,0,0",
+        "rx-sa-not-using-sa": "0,0,0,0",
+        "rx-sa-unused-sa": "0,0,0,0",
+        "tx-sa-protected": "0,0,0,0",
+        "tx-sa-encrypted": "0,0,0,0",
+        "inactive": "false",
+        "running": "false",
+        "hw-offloaded": "false",
+        "disabled": "true",
+        "comment": "auditCaptureMacsec"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/macsec/print",
+    "rows": [
+      {
+        ".id": "*7",
+        "name": "auditCaptureMacsec",
+        "mtu": "1468",
+        "interface": "ether3",
+        "status": "disabled",
+        "cak": "B2ACB6B237D1CA8853DE5F8CEF5F6BF2",
+        "ckn": "8FAC90B470ED05360762EA05E80AB7950A2A8B8210E343EE845422C943151F9E",
+        "profile": "auditCaptureMacsecParent",
+        "tx-untagged": "0",
+        "rx-untagged": "0",
+        "tx-too-long": "0",
+        "rx-no-tag": "0",
+        "rx-bad-tag": "0",
+        "rx-unknown-sci": "0",
+        "rx-no-sci": "0",
+        "rx-overrun": "0",
+        "tx-sc-protected-byte": "0",
+        "tx-sc-protected-packet": "0",
+        "tx-sc-encrypted-byte": "0",
+        "tx-sc-encrypted-packet": "0",
+        "rx-sc-validated-byte": "0",
+        "rx-sc-decrypted-byte": "0",
+        "rx-sc-unchecked": "0",
+        "rx-sc-delayed": "0",
+        "rx-sc-ok": "0",
+        "rx-sc-invalid": "0",
+        "rx-sc-late": "0",
+        "rx-sc-not-valid": "0",
+        "rx-sc-not-using-sa": "0",
+        "rx-sc-unused-sa": "0",
+        "rx-sa-ok": "0,0,0,0",
+        "rx-sa-invalid": "0,0,0,0",
+        "rx-sa-not-valid": "0,0,0,0",
+        "rx-sa-not-using-sa": "0,0,0,0",
+        "rx-sa-unused-sa": "0,0,0,0",
+        "tx-sa-protected": "0,0,0,0",
+        "tx-sa-encrypted": "0,0,0,0",
+        "inactive": "false",
+        "running": "false",
+        "hw-offloaded": "false",
+        "disabled": "true",
+        "comment": "auditCaptureMacsec"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dns/forwarders/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureForwarder",
+        "dns-servers": "192.0.2.53",
+        "doh-servers": "",
+        "disabled": "true",
+        "comment": "auditCaptureForwarder"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dns/forwarders/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureForwarder",
+        "dns-servers": "192.0.2.53",
+        "doh-servers": "",
+        "disabled": "true",
+        "comment": "auditCaptureForwarder"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/packing/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "auditCapturePackingParent",
+        "packing": "none",
+        "unpacking": "none",
+        "aggregated-size": "1500",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/packing/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "auditCapturePackingParent",
+        "packing": "none",
+        "unpacking": "none",
+        "aggregated-size": "1500",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socksify/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureSocksify",
+        "connection-timeout": "60",
+        "port": "952",
+        "socks5-server": "192.0.2.99",
+        "socks5-port": "1080",
+        "socks5-user": "",
+        "socks5-password": "",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socksify/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureSocksify",
+        "connection-timeout": "60",
+        "port": "952",
+        "socks5-server": "192.0.2.99",
+        "socks5-port": "1080",
+        "socks5-user": "",
+        "socks5-password": "",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/ntp/client/servers/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "192.0.2.123",
+        "min-poll": "6",
+        "max-poll": "10",
+        "iburst": "true",
+        "auth-key": "none",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/ntp/client/servers/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "192.0.2.123",
+        "min-poll": "6",
+        "max-poll": "10",
+        "iburst": "true",
+        "auth-key": "none",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/graphing/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/graphing/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/bridge/msti/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "identifier": "0",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "1-4094",
+        "dynamic": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "identifier": "1",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "100",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/bridge/msti/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "identifier": "0",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "1-4094",
+        "dynamic": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "identifier": "1",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "100",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/dot1x/client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "eap-methods": "eap-mschapv2",
+        "identity": "audit-client",
+        "password": "",
+        "anon-identity": "",
+        "certificate": "none",
+        "status": "disabled",
+        "disabled": "true",
+        "comment": "auditCaptureDot1x"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/dot1x/client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "eap-methods": "eap-mschapv2",
+        "identity": "audit-client",
+        "password": "",
+        "anon-identity": "",
+        "certificate": "none",
+        "status": "disabled",
+        "disabled": "true",
+        "comment": "auditCaptureDot1x"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/macsec/print",
+    "rows": [
+      {
+        ".id": "*7",
+        "name": "auditCaptureMacsec",
+        "mtu": "1468",
+        "interface": "ether3",
+        "status": "disabled",
+        "cak": "EA8B722B532470FA0BBA00051EAA196E",
+        "ckn": "3D9060EF2A8A3A6AD2A3B09E317456577E7979DB964E809B5EE5642FFF1948E4",
+        "profile": "auditCaptureMacsecParent",
+        "inactive": "false",
+        "running": "false",
+        "disabled": "true",
+        "comment": "auditCaptureMacsec"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/interface/macsec/print",
+    "rows": [
+      {
+        ".id": "*7",
+        "name": "auditCaptureMacsec",
+        "mtu": "1468",
+        "interface": "ether3",
+        "status": "disabled",
+        "cak": "EA8B722B532470FA0BBA00051EAA196E",
+        "ckn": "3D9060EF2A8A3A6AD2A3B09E317456577E7979DB964E809B5EE5642FFF1948E4",
+        "profile": "auditCaptureMacsecParent",
+        "inactive": "false",
+        "running": "false",
+        "disabled": "true",
+        "comment": "auditCaptureMacsec"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/dns/forwarders/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureForwarder",
+        "dns-servers": "192.0.2.53",
+        "doh-servers": "",
+        "disabled": "true",
+        "comment": "auditCaptureForwarder"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/dns/forwarders/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureForwarder",
+        "dns-servers": "192.0.2.53",
+        "doh-servers": "",
+        "disabled": "true",
+        "comment": "auditCaptureForwarder"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/packing/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "auditCapturePackingParent",
+        "packing": "none",
+        "unpacking": "none",
+        "aggregated-size": "1500",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/packing/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "auditCapturePackingParent",
+        "packing": "none",
+        "unpacking": "none",
+        "aggregated-size": "1500",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/socksify/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureSocksify",
+        "connection-timeout": "60",
+        "port": "952",
+        "socks5-server": "192.0.2.99",
+        "socks5-port": "1080",
+        "socks5-user": "",
+        "socks5-password": "",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/socksify/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureSocksify",
+        "connection-timeout": "60",
+        "port": "952",
+        "socks5-server": "192.0.2.99",
+        "socks5-port": "1080",
+        "socks5-user": "",
+        "socks5-password": "",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/ntp/client/servers/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "192.0.2.123",
+        "min-poll": "6",
+        "max-poll": "10",
+        "iburst": "true",
+        "auth-key": "none",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/system/ntp/client/servers/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "192.0.2.123",
+        "min-poll": "6",
+        "max-poll": "10",
+        "iburst": "true",
+        "auth-key": "none",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/tool/graphing/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/tool/graphing/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/bridge/msti/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "identifier": "1",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "100",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/bridge/msti/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "identifier": "1",
+        "bridge": "auditCaptureMstParent",
+        "priority": "0x8000",
+        "vlan-mapping": "100",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/dot1x/client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "eap-methods": "eap-mschapv2",
+        "identity": "audit-client",
+        "password": "",
+        "anon-identity": "",
+        "certificate": "none",
+        "status": "disabled",
+        "disabled": "true",
+        "comment": "auditCaptureDot1x"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/dot1x/client/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "eap-methods": "eap-mschapv2",
+        "identity": "audit-client",
+        "password": "",
+        "anon-identity": "",
+        "certificate": "none",
+        "status": "disabled",
+        "disabled": "true",
+        "comment": "auditCaptureDot1x"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/packing/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "auditCapturePackingParent",
+        "packing": "none",
+        "unpacking": "none",
+        "aggregated-size": "1500",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/packing/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "auditCapturePackingParent",
+        "packing": "none",
+        "unpacking": "none",
+        "aggregated-size": "1500",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/graphing/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/graphing/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

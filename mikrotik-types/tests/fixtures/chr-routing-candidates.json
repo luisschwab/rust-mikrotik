@@ -1,0 +1,67 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/static-neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "192.0.2.200",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/bsr/candidate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/bsr/rp-candidate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "192.0.2.201",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/instance/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "audit-ospf-instance",
+        "version": "2",
+        "vrf": "main",
+        "router-id": "main",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/area/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-ospf-area",
+        "instance": "audit-ospf-instance",
+        "area-id": "0.0.0.42",
+        "type": "default",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ]
+  }
+]

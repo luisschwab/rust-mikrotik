@@ -1,0 +1,461 @@
+[
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*6",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*6",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*1",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*8"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*A"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*8",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*8",
+        ".nextid": "*A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*A",
+        ".nextid": "*B",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*B",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*1",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/get",
+    "rows": [],
+    "completion": {
+      "ret": "admin"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*8",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*8",
+        ".nextid": "*A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*A",
+        ".nextid": "*D",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*D",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*1",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*8",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*8",
+        ".nextid": "*A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*A",
+        ".nextid": "*F",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*F",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*1",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*8",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*8",
+        ".nextid": "*A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*A",
+        ".nextid": "*11",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*11",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*1",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*8",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*8",
+        ".nextid": "*A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*A",
+        ".nextid": "*13",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*13",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*1",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*16",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*16",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*1",
+        "started": "2026-10-07 04:40:14",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*A"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*C"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*6",
+        ".nextid": "*A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 08:38:09",
+        "type": "api-login"
+      },
+      {
+        ".id": "*A",
+        ".nextid": "*C",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 08:38:09",
+        "type": "command"
+      },
+      {
+        ".id": "*C",
+        ".nextid": "*D",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 08:38:09",
+        "type": "command"
+      },
+      {
+        ".id": "*D",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*6",
+        "started": "oct/07/2026 08:38:09",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/get",
+    "rows": [],
+    "completion": {
+      "ret": "admin"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*6",
+        ".nextid": "*C",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 08:38:09",
+        "type": "api-login"
+      },
+      {
+        ".id": "*C",
+        ".nextid": "*11",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 08:38:09",
+        "type": "command"
+      },
+      {
+        ".id": "*11",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*6",
+        "started": "oct/07/2026 08:38:09",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/get",
+    "rows": [],
+    "completion": {
+      "ret": "admin"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*6",
+        ".nextid": "*15",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 08:38:09",
+        "type": "api-login"
+      },
+      {
+        ".id": "*15",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*6",
+        "started": "oct/07/2026 08:38:09",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  }
+]

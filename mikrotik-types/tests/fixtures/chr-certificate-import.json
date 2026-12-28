@@ -1,0 +1,50 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "certificates-imported": "0",
+        "decryption-failures": "0",
+        "files-imported": "0",
+        "keys-with-no-certificate": "0",
+        "private-keys-imported": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "certificates-imported": "0",
+        "decryption-failures": "0",
+        "files-imported": "0",
+        "keys-with-no-certificate": "0",
+        "private-keys-imported": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "certificates-imported": "1",
+        "decryption-failures": "0",
+        "files-imported": "0",
+        "keys-with-no-certificate": "0",
+        "private-keys-imported": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "certificates-imported": "1",
+        "decryption-failures": "0",
+        "files-imported": "1",
+        "keys-with-no-certificate": "0",
+        "private-keys-imported": "0"
+      }
+    ]
+  }
+]

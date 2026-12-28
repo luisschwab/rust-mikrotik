@@ -1,0 +1,184 @@
+[
+  {
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "command": "/ip/ipsec/peer/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCapturePeer",
+        "address": "192.0.2.2/32",
+        "profile": "default",
+        "exchange-mode": "main",
+        "send-initial-contact": "true",
+        "ppk-secret": "",
+        "dynamic": "false",
+        "responder": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureIsisParent",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "command": "/queue/simple/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureQueue",
+        "target": "198.18.200.0/24",
+        "parent": "none",
+        "packet-marks": "",
+        "priority": "8/8",
+        "queue": "default-small/default-small",
+        "limit-at": "0/0",
+        "max-limit": "1000000/2000000",
+        "burst-limit": "0/0",
+        "burst-threshold": "0/0",
+        "burst-time": "0s/0s",
+        "bucket-size": "0.1/0.1",
+        "bytes": "0/0",
+        "total-bytes": "0",
+        "packets": "0/0",
+        "total-packets": "0",
+        "dropped": "0/0",
+        "total-dropped": "0",
+        "rate": "0/0",
+        "total-rate": "0",
+        "packet-rate": "0/0",
+        "total-packet-rate": "0",
+        "queued-packets": "0/0",
+        "total-queued-packets": "0",
+        "queued-bytes": "0/0",
+        "total-queued-bytes": "0",
+        "invalid": "true",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureIsisParent",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureIsis",
+        "afi": "ip",
+        "system-id": "0000.0000.0002",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsis"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureIsisParent",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureIsis",
+        "afi": "ip",
+        "system-id": "0000.0000.0002",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsis"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

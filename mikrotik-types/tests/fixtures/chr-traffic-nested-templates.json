@@ -1,0 +1,60 @@
+[
+  {
+    "command": "/tool/traffic-generator/packet-template/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "assumed-ip-dscp": "0,0",
+        "assumed-ip-frag-off": "0,0",
+        "assumed-ip-id": "0,0",
+        "assumed-ip-protocol": "gre,gre",
+        "assumed-ip-ttl": "64,64",
+        "assumed-mac-dst": "52:55:0A:40:01:02",
+        "assumed-mac-protocol": "ip",
+        "assumed-mac-src": "02:52:00:00:00:02",
+        "assumed-udp-checksum": "0",
+        "compute-checksum-from-offset": "no-checksum",
+        "data": "uninitialized",
+        "data-byte": "0",
+        "header-stack": "mac,ip,ip,udp",
+        "ip-dst": "192.0.2.2,198.51.100.2",
+        "ip-src": "192.0.2.1,198.51.100.1",
+        "name": "audit-nested",
+        "port": "audit-selector",
+        "special-footer": "true",
+        "udp-dst-port": "5001-5010",
+        "udp-src-port": "5000-5003"
+      }
+    ]
+  },
+  {
+    "command": "/tool/traffic-generator/packet-template/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "assumed-ip-dscp": "0,0",
+        "assumed-ip-frag-off": "0,0",
+        "assumed-ip-id": "0,0",
+        "assumed-ip-protocol": "gre,gre",
+        "assumed-ip-ttl": "64,64",
+        "assumed-mac-dst": "02:52:00:01:00:02",
+        "assumed-mac-protocol": "ip",
+        "assumed-mac-src": "02:52:00:00:00:02",
+        "assumed-udp-checksum": "0",
+        "compute-checksum-from-offset": "no-checksum",
+        "data": "uninitialized",
+        "data-byte": "0",
+        "header-stack": "mac,ip,ip,udp",
+        "ip-dst": "192.0.2.2,198.51.100.2",
+        "ip-src": "192.0.2.1,198.51.100.1",
+        "name": "audit-nested",
+        "port": "audit-selector",
+        "special-footer": "true",
+        "udp-dst-port": "5001-5010",
+        "udp-src-port": "5000-5003"
+      }
+    ]
+  }
+]

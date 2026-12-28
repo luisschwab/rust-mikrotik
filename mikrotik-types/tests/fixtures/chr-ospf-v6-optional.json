@@ -1,0 +1,143 @@
+[
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-ospf-instance",
+        "router-id": "0.0.0.0",
+        "distribute-default": "never",
+        "redistribute-connected": "no",
+        "redistribute-static": "no",
+        "redistribute-rip": "no",
+        "redistribute-bgp": "no",
+        "redistribute-other-ospf": "no",
+        "metric-default": "1",
+        "metric-connected": "20",
+        "metric-static": "20",
+        "metric-rip": "20",
+        "metric-bgp": "auto",
+        "metric-other-ospf": "auto",
+        "in-filter": "ospf-in",
+        "out-filter": "ospf-out",
+        "domain-tag": "42",
+        "state": "down",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-ospf-instance",
+        "router-id": "0.0.0.0",
+        "distribute-default": "never",
+        "redistribute-connected": "no",
+        "redistribute-static": "no",
+        "redistribute-rip": "no",
+        "redistribute-bgp": "no",
+        "redistribute-other-ospf": "no",
+        "metric-default": "1",
+        "metric-connected": "20",
+        "metric-static": "20",
+        "metric-rip": "20",
+        "metric-bgp": "auto",
+        "metric-other-ospf": "auto",
+        "in-filter": "ospf-in",
+        "out-filter": "ospf-out",
+        "domain-tag": "42",
+        "state": "down",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/area/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "audit-ospf-area",
+        "instance": "audit-ospf-instance",
+        "type": "stub",
+        "area-id": "0.0.0.42",
+        "default-cost": "42",
+        "inject-summary-lsas": "true",
+        "invalid": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/area/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "audit-ospf-area",
+        "instance": "audit-ospf-instance",
+        "type": "stub",
+        "area-id": "0.0.0.42",
+        "default-cost": "42",
+        "inject-summary-lsas": "true",
+        "invalid": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/area/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "audit-ospf-area",
+        "instance": "audit-ospf-instance",
+        "type": "stub",
+        "area-id": "0.0.0.42",
+        "default-cost": "42",
+        "inject-summary-lsas": "true",
+        "invalid": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/area/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "audit-ospf-area",
+        "instance": "audit-ospf-instance",
+        "type": "stub",
+        "area-id": "0.0.0.42",
+        "default-cost": "42",
+        "inject-summary-lsas": "true",
+        "invalid": "true",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/area/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "name": "audit-ospf-area",
+        "instance": "audit-ospf-instance",
+        "type": "stub",
+        "area-id": "0.0.0.42",
+        "default-cost": "42",
+        "inject-summary-lsas": "true",
+        "invalid": "true",
+        "disabled": "true"
+      }
+    ]
+  }
+]

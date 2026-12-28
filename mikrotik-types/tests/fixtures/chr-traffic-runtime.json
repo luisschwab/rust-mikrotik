@@ -1,0 +1,1620 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/packet-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "assumed-ip-dscp": "0",
+        "assumed-ip-frag-off": "0",
+        "assumed-ip-id": "0",
+        "assumed-ip-protocol": "udp",
+        "assumed-ip-ttl": "64",
+        "assumed-mac-protocol": "ip",
+        "assumed-mac-src": "02:52:00:00:00:02",
+        "assumed-udp-checksum": "0",
+        "compute-checksum-from-offset": "no-checksum",
+        "data": "uninitialized",
+        "data-byte": "0",
+        "header-stack": "mac,ip,udp",
+        "ip-dst": "192.0.2.2",
+        "ip-src": "192.0.2.1",
+        "mac-dst": "02:52:00:01:00:02/FF:FF:FF:FF:FF:FF",
+        "name": "audit-runtime",
+        "port": "audit-runtime",
+        "special-footer": "true",
+        "udp-dst-port": "5001",
+        "udp-src-port": "5000"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/quick",
+    "rows": [
+      {
+        ".section": "0",
+        "id": "1",
+        "lost-packet": "0",
+        "lost-rate": "0",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-packet": "0",
+        "tx-rate": "0"
+      },
+      {
+        ".section": "1",
+        "id": "1",
+        "lost-packet": "0",
+        "lost-rate": "0",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-packet": "0",
+        "tx-rate": "0"
+      },
+      {
+        ".section": "2",
+        "id": "1",
+        "lost-packet": "0",
+        "lost-rate": "0",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-packet": "0",
+        "tx-rate": "0"
+      },
+      {
+        ".section": "3",
+        "id": "1",
+        "jitter": "1.57ms",
+        "lat-avg": "736.us",
+        "lat-max": "1.95ms",
+        "lat-min": "380.us",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "1",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".section": "3",
+        "id": "1",
+        "jitter": "1.57ms",
+        "lat-avg": "736.us",
+        "lat-max": "1.95ms",
+        "lat-min": "380.us",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "TOT",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/print",
+    "rows": [
+      {
+        "latency-distribution-max": "100us",
+        "latency-distribution-measure-interval": "0-1.02us",
+        "latency-distribution-samples": "64",
+        "measure-out-of-order": "true",
+        "running": "false",
+        "stats-samples-to-keep": "100",
+        "test-id": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/port/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "dynamic": "false",
+        "first-header": "mac",
+        "interface": "ether2",
+        "invalid": "false",
+        "name": "audit-runtime"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/stats/port/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "jitter": "1.57ms",
+        "lat-avg": "1.13ms",
+        "lat-max": "1.95ms",
+        "lat-min": "382.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "rx-unk-byte": "0",
+        "rx-unk-packet": "0",
+        "rx-unk-rate": "0",
+        "seq": "1",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*5",
+        "jitter": "12.3ms",
+        "lat-avg": "3.58ms",
+        "lat-max": "12.6ms",
+        "lat-min": "352.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "rx-unk-byte": "0",
+        "rx-unk-packet": "0",
+        "rx-unk-rate": "0",
+        "seq": "2",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*6",
+        "jitter": "1.50ms",
+        "lat-avg": "1.31ms",
+        "lat-max": "1.91ms",
+        "lat-min": "409.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "rx-unk-byte": "42",
+        "rx-unk-packet": "1",
+        "rx-unk-rate": "336",
+        "seq": "3",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*3",
+        "jitter": "12.3ms",
+        "lat-avg": "2.01ms",
+        "lat-max": "12.6ms",
+        "lat-min": "352.us",
+        "lost-byte": "-840",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "4680",
+        "rx-ooo": "0",
+        "rx-packet": "30",
+        "rx-rate": "12480",
+        "rx-unk-byte": "42",
+        "rx-unk-packet": "1",
+        "rx-unk-rate": "112",
+        "seq": "TOT",
+        "tx-byte": "3840",
+        "tx-packet": "30",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/stats/stream/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "id": "1",
+        "jitter": "1.57ms",
+        "lat-avg": "1.13ms",
+        "lat-max": "1.95ms",
+        "lat-min": "382.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "1",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*2",
+        "id": "1",
+        "jitter": "12.3ms",
+        "lat-avg": "3.58ms",
+        "lat-max": "12.6ms",
+        "lat-min": "352.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "2",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*3",
+        "id": "1",
+        "jitter": "1.50ms",
+        "lat-avg": "1.31ms",
+        "lat-max": "1.91ms",
+        "lat-min": "409.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "3",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*FFFF0001",
+        "id": "1",
+        "jitter": "12.3ms",
+        "lat-avg": "2.01ms",
+        "lat-max": "12.6ms",
+        "lat-min": "352.us",
+        "lost-byte": "-840",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "4680",
+        "rx-ooo": "0",
+        "rx-packet": "30",
+        "rx-rate": "12480",
+        "seq": "TOT",
+        "tx-byte": "3840",
+        "tx-packet": "30",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/stats/raw/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "id": "1",
+        "jitter": "1.57ms",
+        "lat-avg": "1.13ms",
+        "lat-max": "1.95ms",
+        "lat-min": "382.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "1",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*5",
+        "id": "1",
+        "jitter": "12.3ms",
+        "lat-avg": "3.58ms",
+        "lat-max": "12.6ms",
+        "lat-min": "352.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "2",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*6",
+        "id": "1",
+        "jitter": "1.50ms",
+        "lat-avg": "1.31ms",
+        "lat-max": "1.91ms",
+        "lat-min": "409.us",
+        "lost-byte": "-280",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "1560",
+        "rx-ooo": "0",
+        "rx-packet": "10",
+        "rx-rate": "12480",
+        "seq": "3",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*3",
+        "id": "1",
+        "jitter": "12.3ms",
+        "lat-avg": "2.01ms",
+        "lat-max": "12.6ms",
+        "lat-min": "352.us",
+        "lost-byte": "-840",
+        "lost-packet": "0",
+        "lost-rate": "2240",
+        "lost-ratio": "   0.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "4680",
+        "rx-ooo": "0",
+        "rx-packet": "30",
+        "rx-rate": "12480",
+        "seq": "TOT",
+        "tx-byte": "3840",
+        "tx-packet": "30",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/stats/latency-distribution/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "count": "0",
+        "latency": "0-16.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1",
+        "count": "0",
+        "latency": "16.0ns-32.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2",
+        "count": "0",
+        "latency": "32.0ns-48.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3",
+        "count": "0",
+        "latency": "48.0ns-64.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*4",
+        "count": "0",
+        "latency": "64.0ns-80.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*5",
+        "count": "0",
+        "latency": "80.0ns-96.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*6",
+        "count": "0",
+        "latency": "96.0ns-112.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*7",
+        "count": "0",
+        "latency": "112.ns-128.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*8",
+        "count": "0",
+        "latency": "128.ns-144.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*9",
+        "count": "0",
+        "latency": "144.ns-160.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*A",
+        "count": "0",
+        "latency": "160.ns-176.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*B",
+        "count": "0",
+        "latency": "176.ns-192.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*C",
+        "count": "0",
+        "latency": "192.ns-208.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*D",
+        "count": "0",
+        "latency": "208.ns-224.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*E",
+        "count": "0",
+        "latency": "224.ns-240.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*F",
+        "count": "0",
+        "latency": "240.ns-256.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*10",
+        "count": "0",
+        "latency": "256.ns-272.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*11",
+        "count": "0",
+        "latency": "272.ns-288.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*12",
+        "count": "0",
+        "latency": "288.ns-304.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*13",
+        "count": "0",
+        "latency": "304.ns-320.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*14",
+        "count": "0",
+        "latency": "320.ns-336.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*15",
+        "count": "0",
+        "latency": "336.ns-352.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*16",
+        "count": "0",
+        "latency": "352.ns-368.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*17",
+        "count": "0",
+        "latency": "368.ns-384.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*18",
+        "count": "0",
+        "latency": "384.ns-400.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*19",
+        "count": "0",
+        "latency": "400.ns-416.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1A",
+        "count": "0",
+        "latency": "416.ns-432.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1B",
+        "count": "0",
+        "latency": "432.ns-448.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1C",
+        "count": "0",
+        "latency": "448.ns-464.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1D",
+        "count": "0",
+        "latency": "464.ns-480.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1E",
+        "count": "0",
+        "latency": "480.ns-496.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1F",
+        "count": "0",
+        "latency": "496.ns-512.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*20",
+        "count": "0",
+        "latency": "512.ns-528.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*21",
+        "count": "0",
+        "latency": "528.ns-544.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*22",
+        "count": "0",
+        "latency": "544.ns-560.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*23",
+        "count": "0",
+        "latency": "560.ns-576.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*24",
+        "count": "0",
+        "latency": "576.ns-592.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*25",
+        "count": "0",
+        "latency": "592.ns-608.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*26",
+        "count": "0",
+        "latency": "608.ns-624.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*27",
+        "count": "0",
+        "latency": "624.ns-640.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*28",
+        "count": "0",
+        "latency": "640.ns-656.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*29",
+        "count": "0",
+        "latency": "656.ns-672.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2A",
+        "count": "0",
+        "latency": "672.ns-688.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2B",
+        "count": "0",
+        "latency": "688.ns-704.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2C",
+        "count": "0",
+        "latency": "704.ns-720.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2D",
+        "count": "0",
+        "latency": "720.ns-736.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2E",
+        "count": "0",
+        "latency": "736.ns-752.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2F",
+        "count": "0",
+        "latency": "752.ns-768.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*30",
+        "count": "0",
+        "latency": "768.ns-784.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*31",
+        "count": "0",
+        "latency": "784.ns-800.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*32",
+        "count": "0",
+        "latency": "800.ns-816.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*33",
+        "count": "0",
+        "latency": "816.ns-832.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*34",
+        "count": "0",
+        "latency": "832.ns-848.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*35",
+        "count": "0",
+        "latency": "848.ns-864.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*36",
+        "count": "0",
+        "latency": "864.ns-880.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*37",
+        "count": "0",
+        "latency": "880.ns-896.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*38",
+        "count": "0",
+        "latency": "896.ns-912.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*39",
+        "count": "0",
+        "latency": "912.ns-928.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3A",
+        "count": "0",
+        "latency": "928.ns-944.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3B",
+        "count": "0",
+        "latency": "944.ns-960.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3C",
+        "count": "0",
+        "latency": "960.ns-976.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3D",
+        "count": "0",
+        "latency": "976.ns-992.ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3E",
+        "count": "0",
+        "latency": "992.ns-1.01us",
+        "share": "0"
+      },
+      {
+        ".id": "*3F",
+        "count": "0",
+        "latency": "1.01us-1.02us",
+        "share": "0"
+      },
+      {
+        ".id": "*40",
+        "count": "0",
+        "latency": "0-1.02us",
+        "share": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/packet-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "assumed-ip-dscp": "0",
+        "assumed-ip-frag-off": "0",
+        "assumed-ip-id": "0",
+        "assumed-ip-protocol": "udp",
+        "assumed-ip-ttl": "64",
+        "assumed-mac-protocol": "ip",
+        "assumed-mac-src": "02:52:00:00:00:02",
+        "assumed-udp-checksum": "0",
+        "compute-checksum-from-offset": "no-checksum",
+        "data": "uninitialized",
+        "data-byte": "0",
+        "header-stack": "mac,ip,udp",
+        "ip-dst": "192.0.2.2",
+        "ip-src": "192.0.2.1",
+        "mac-dst": "02:52:00:01:00:02/FF:FF:FF:FF:FF:FF",
+        "name": "audit-runtime",
+        "port": "audit-runtime",
+        "special-footer": "true",
+        "udp-dst-port": "5001",
+        "udp-src-port": "5000"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/quick",
+    "rows": [
+      {
+        ".section": "0",
+        "id": "1",
+        "lost-packet": "0",
+        "lost-rate": "0",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-packet": "0",
+        "tx-rate": "0"
+      },
+      {
+        ".section": "1",
+        "id": "1",
+        "lost-packet": "0",
+        "lost-rate": "0",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-packet": "0",
+        "tx-rate": "0"
+      },
+      {
+        ".section": "2",
+        "id": "1",
+        "lost-packet": "0",
+        "lost-rate": "0",
+        "lost-ratio": "   0.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-packet": "0",
+        "tx-rate": "0"
+      },
+      {
+        ".section": "3",
+        "id": "1",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "1",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".section": "3",
+        "id": "1",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/print",
+    "rows": [
+      {
+        "latency-distribution-max": "100us",
+        "latency-distribution-measure-interval": "0-64.0ns",
+        "latency-distribution-samples": "64",
+        "measure-out-of-order": "true",
+        "running": "false",
+        "stats-samples-to-keep": "100",
+        "test-id": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/port/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "dynamic": "false",
+        "first-header": "mac",
+        "interface": "ether2",
+        "invalid": "false",
+        "name": "audit-runtime"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/stats/port/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "rx-unk-byte": "1280",
+        "rx-unk-packet": "10",
+        "rx-unk-rate": "10240",
+        "seq": "1",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*5",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "rx-unk-byte": "1280",
+        "rx-unk-packet": "10",
+        "rx-unk-rate": "10240",
+        "seq": "2",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*6",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "rx-unk-byte": "1280",
+        "rx-unk-packet": "10",
+        "rx-unk-rate": "10240",
+        "seq": "3",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*3",
+        "lost-byte": "3840",
+        "lost-packet": "30",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "rx-unk-byte": "3840",
+        "rx-unk-packet": "30",
+        "rx-unk-rate": "10240",
+        "seq": "TOT",
+        "tx-byte": "3840",
+        "tx-packet": "30",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/stats/stream/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "id": "1",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "1",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*3",
+        "id": "1",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "2",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*4",
+        "id": "1",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "3",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*FFFF0001",
+        "id": "1",
+        "lost-byte": "3840",
+        "lost-packet": "30",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-byte": "3840",
+        "tx-packet": "30",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/stats/raw/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "id": "1",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "1",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*5",
+        "id": "1",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "2",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*6",
+        "id": "1",
+        "lost-byte": "1280",
+        "lost-packet": "10",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "3",
+        "tx-byte": "1280",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      },
+      {
+        ".id": "*3",
+        "id": "1",
+        "lost-byte": "3840",
+        "lost-packet": "30",
+        "lost-rate": "10240",
+        "lost-ratio": " 100.000%",
+        "port": "audit-runtime:ether2",
+        "rx-bad-csum": "0",
+        "rx-byte": "0",
+        "rx-ooo": "0",
+        "rx-packet": "0",
+        "rx-rate": "0",
+        "seq": "TOT",
+        "tx-byte": "3840",
+        "tx-packet": "30",
+        "tx-rate": "10240"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/traffic-generator/stats/latency-distribution/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "count": "0",
+        "latency": "0-1.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1",
+        "count": "0",
+        "latency": "1.00ns-2.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2",
+        "count": "0",
+        "latency": "2.00ns-3.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3",
+        "count": "0",
+        "latency": "3.00ns-4.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*4",
+        "count": "0",
+        "latency": "4.00ns-5.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*5",
+        "count": "0",
+        "latency": "5.00ns-6.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*6",
+        "count": "0",
+        "latency": "6.00ns-7.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*7",
+        "count": "0",
+        "latency": "7.00ns-8.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*8",
+        "count": "0",
+        "latency": "8.00ns-9.00ns",
+        "share": "0"
+      },
+      {
+        ".id": "*9",
+        "count": "0",
+        "latency": "9.00ns-10.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*A",
+        "count": "0",
+        "latency": "10.0ns-11.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*B",
+        "count": "0",
+        "latency": "11.0ns-12.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*C",
+        "count": "0",
+        "latency": "12.0ns-13.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*D",
+        "count": "0",
+        "latency": "13.0ns-14.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*E",
+        "count": "0",
+        "latency": "14.0ns-15.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*F",
+        "count": "0",
+        "latency": "15.0ns-16.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*10",
+        "count": "0",
+        "latency": "16.0ns-17.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*11",
+        "count": "0",
+        "latency": "17.0ns-18.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*12",
+        "count": "0",
+        "latency": "18.0ns-19.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*13",
+        "count": "0",
+        "latency": "19.0ns-20.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*14",
+        "count": "0",
+        "latency": "20.0ns-21.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*15",
+        "count": "0",
+        "latency": "21.0ns-22.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*16",
+        "count": "0",
+        "latency": "22.0ns-23.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*17",
+        "count": "0",
+        "latency": "23.0ns-24.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*18",
+        "count": "0",
+        "latency": "24.0ns-25.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*19",
+        "count": "0",
+        "latency": "25.0ns-26.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1A",
+        "count": "0",
+        "latency": "26.0ns-27.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1B",
+        "count": "0",
+        "latency": "27.0ns-28.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1C",
+        "count": "0",
+        "latency": "28.0ns-29.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1D",
+        "count": "0",
+        "latency": "29.0ns-30.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1E",
+        "count": "0",
+        "latency": "30.0ns-31.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*1F",
+        "count": "0",
+        "latency": "31.0ns-32.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*20",
+        "count": "0",
+        "latency": "32.0ns-33.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*21",
+        "count": "0",
+        "latency": "33.0ns-34.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*22",
+        "count": "0",
+        "latency": "34.0ns-35.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*23",
+        "count": "0",
+        "latency": "35.0ns-36.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*24",
+        "count": "0",
+        "latency": "36.0ns-37.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*25",
+        "count": "0",
+        "latency": "37.0ns-38.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*26",
+        "count": "0",
+        "latency": "38.0ns-39.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*27",
+        "count": "0",
+        "latency": "39.0ns-40.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*28",
+        "count": "0",
+        "latency": "40.0ns-41.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*29",
+        "count": "0",
+        "latency": "41.0ns-42.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2A",
+        "count": "0",
+        "latency": "42.0ns-43.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2B",
+        "count": "0",
+        "latency": "43.0ns-44.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2C",
+        "count": "0",
+        "latency": "44.0ns-45.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2D",
+        "count": "0",
+        "latency": "45.0ns-46.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2E",
+        "count": "0",
+        "latency": "46.0ns-47.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*2F",
+        "count": "0",
+        "latency": "47.0ns-48.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*30",
+        "count": "0",
+        "latency": "48.0ns-49.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*31",
+        "count": "0",
+        "latency": "49.0ns-50.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*32",
+        "count": "0",
+        "latency": "50.0ns-51.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*33",
+        "count": "0",
+        "latency": "51.0ns-52.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*34",
+        "count": "0",
+        "latency": "52.0ns-53.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*35",
+        "count": "0",
+        "latency": "53.0ns-54.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*36",
+        "count": "0",
+        "latency": "54.0ns-55.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*37",
+        "count": "0",
+        "latency": "55.0ns-56.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*38",
+        "count": "0",
+        "latency": "56.0ns-57.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*39",
+        "count": "0",
+        "latency": "57.0ns-58.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3A",
+        "count": "0",
+        "latency": "58.0ns-59.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3B",
+        "count": "0",
+        "latency": "59.0ns-60.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3C",
+        "count": "0",
+        "latency": "60.0ns-61.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3D",
+        "count": "0",
+        "latency": "61.0ns-62.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3E",
+        "count": "0",
+        "latency": "62.0ns-63.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*3F",
+        "count": "0",
+        "latency": "63.0ns-64.0ns",
+        "share": "0"
+      },
+      {
+        ".id": "*40",
+        "count": "0",
+        "latency": "0-64.0ns",
+        "share": "0"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/traffic-generator/quick",
+    "rows": [
+      {
+        ".section": "1",
+        "id": "1",
+        "jitter": "2.61ms",
+        "lat-avg": "994.us",
+        "lat-max": "2.95ms",
+        "lat-min": "347.us",
+        "lost-packet": "-9",
+        "lost-rate": "11232",
+        "lost-ratio": " -90.000%",
+        "rx-bad-csum": "0",
+        "rx-ooo": "9",
+        "rx-packet": "19",
+        "rx-rate": "21472",
+        "seq": "1",
+        "tx-packet": "10",
+        "tx-rate": "10240"
+      }
+    ]
+  }
+]

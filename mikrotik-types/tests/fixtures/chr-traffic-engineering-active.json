@@ -1,0 +1,179 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/mpls/traffic-eng/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "bandwidth": "1000000",
+        "disabled": "false",
+        "interface": "ether2",
+        "invalid": "false",
+        "lih": "3",
+        "local-address-ip6": "fe80::52:ff:fe00:1",
+        "remaining-bw": "1000000",
+        "remaining-bw-prios": "1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/traffic-eng/tunnel/print",
+    "rows": [
+      {
+        ".about": "must have valid primary or at least one secondary path",
+        ".id": "*1",
+        "disabled": "false",
+        "invalid": "true",
+        "name": "audit-te-wire",
+        "to-address": "192.0.2.200"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/romon/port/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "cost": "100",
+        "default": "true",
+        "disabled": "false",
+        "dynamic": "false",
+        "forbid": "false",
+        "interface": "all"
+      },
+      {
+        ".id": "*2",
+        "cost": "100",
+        "disabled": "true",
+        "dynamic": "false",
+        "forbid": "true",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/traffic-eng/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "bandwidth": "1000000",
+        "disabled": "false",
+        "interface": "ether2",
+        "invalid": "false",
+        "lih": "3",
+        "local-address-ip6": "fe80::52:ff:fe00:1",
+        "remaining-bw": "1000000",
+        "remaining-bw-prios": "1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/traffic-eng/tunnel/print",
+    "rows": [
+      {
+        ".about": "must have valid primary or at least one secondary path",
+        ".id": "*1",
+        "disabled": "false",
+        "invalid": "true",
+        "name": "audit-te-wire",
+        "to-address": "192.0.2.200"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/tool/romon/port/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "cost": "100",
+        "default": "true",
+        "disabled": "false",
+        "dynamic": "false",
+        "forbid": "false",
+        "interface": "all"
+      },
+      {
+        ".id": "*2",
+        "cost": "100",
+        "disabled": "true",
+        "dynamic": "false",
+        "forbid": "true",
+        "interface": "ether2"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/traffic-eng/interface/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "bandwidth": "1000000",
+        "blockade-k-factor": "3",
+        "disabled": "false",
+        "down-flood-thresholds": "15,30,45,60,75,80,85,90,95,97,98,99,100",
+        "igp-flood-period": "3m",
+        "interface": "ether2",
+        "invalid": "true",
+        "k-factor": "3",
+        "refresh-time": "30s",
+        "resource-class": "0",
+        "te-metric": "1",
+        "up-flood-thresholds": "15,30,45,60,75,80,85,90,95,97,98,99,100",
+        "use-udp": "false"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/traffic-eng/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "auto-bandwidth-avg-interval": "5m",
+        "auto-bandwidth-range": "0",
+        "auto-bandwidth-reserve": "0",
+        "auto-bandwidth-update-interval": "1h",
+        "bandwidth": "0",
+        "bandwidth-limit": "disabled",
+        "disable-running-check": "false",
+        "disabled": "false",
+        "from-address": "auto",
+        "mtu": "1500",
+        "name": "audit-te-wire",
+        "primary-path": "*FFFFFFFF",
+        "primary-retry-interval": "1m",
+        "running": "false",
+        "to-address": "192.0.2.200"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/romon/port/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "cost": "100",
+        "default": "true",
+        "disabled": "false",
+        "dynamic": "false",
+        "forbid": "false",
+        "interface": "all"
+      },
+      {
+        ".id": "*2",
+        "cost": "100",
+        "disabled": "true",
+        "dynamic": "false",
+        "forbid": "true",
+        "interface": "ether2"
+      }
+    ]
+  }
+]

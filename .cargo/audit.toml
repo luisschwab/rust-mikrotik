@@ -1,5 +1,2 @@
 [advisories]
-ignore = [
-    # Cargo.lock
-    "RUSTSEC-2026-0009", # note: unpatcheable, time@0.3.47 needs Rust 1.88.0
-]
+ignore = []

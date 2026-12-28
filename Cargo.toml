@@ -15,25 +15,29 @@ members = [
 authors = ["Luis Schwab <dev@luisschwab.net>"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/luisschwab/rust-mikrotik"
-rust-version = "1.85.0" # MSRV
+rust-version = "1.95.0" # MSRV
 edition = "2024"
 
 [workspace.dependencies]
 argh = { version = "0.1.13" }
-serde = { version = "1.0.228", default-features = false, features = ["alloc", "derive"] }
+serde = { version = "1.0.230", default-features = false, features = ["alloc", "derive"] }
 serde_ignored = { version = "0.1.14" }
-serde_json = { version = "1.0.140", default-features = false, features = ["alloc"] }
-time = { version = "0.3.41", default-features = false }
-tokio = { version = "1.52.3" }
+serde_json = { version = "1.0.157", default-features = false, features = ["alloc"] }
+time = { version = "0.3.55", default-features = false }
+tokio = { version = "1.55.0" }
 tracing = { version = "0.1.44" }
 tracing-appender = { version = "0.2.3" }
 tracing-subscriber = { version = "0.3.23", default-features = false, features = ["ansi", "env-filter", "fmt"] }
+xshell = { version = "0.3.0-pre.2" }
 
 [workspace.metadata.rbmt]
-version = "0.5.3"
-toolchains = { stable = "1.98.1", nightly = "nightly-2026-09-06" }
-tools = { cargo-audit = "0.22.2", cargo-llvm-cov = "0.9.0", zizmor = "1.30.0" }
+version = "0.6.1"
+toolchains = { stable = "1.100.1", nightly = "nightly-2026-12-23" }
+tools = { cargo-audit = "0.22.2", cargo-llvm-cov = "0.9.1", zizmor = "1.30.1" }
 test = { sample_strategy = "all" }
+
+[workspace.metadata.rbmt.lock]
+lockfiles = ["minimal", "recent", "maximum"]
 
 [workspace.lints.rust]
 missing_debug_implementations = "warn"

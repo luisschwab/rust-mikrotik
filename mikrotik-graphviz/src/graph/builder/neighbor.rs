@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::collections::HashMap;
@@ -7,6 +9,7 @@ use mikrotik_types::device::DeviceRole;
 use mikrotik_types::device::TopologyNodeKey;
 use mikrotik_types::primitives::interface::InterfaceName;
 use mikrotik_types::primitives::ip::DiscoveryProtocol;
+use mikrotik_types::primitives::ip::InterfaceMacAddress;
 use mikrotik_types::primitives::ip::MacAddress;
 use mikrotik_types::topology::FailedNeighborCrawl;
 use mikrotik_types::topology::InferredDevice;
@@ -262,10 +265,10 @@ pub(super) fn failed_neighbor_l3_edges(
 
 /// Return a remote graph key from neighbor evidence.
 pub(super) fn remote_key(neighbor: &Neighbor, target_keys: &HashMap<String, TopologyNodeKey>) -> TopologyNodeKey {
-    if let Some(address) = neighbor.management_address() {
-        if let Some(key) = target_keys.get(&address.to_string()) {
-            return key.clone();
-        }
+    if let Some(address) = neighbor.management_address()
+        && let Some(key) = target_keys.get(&address.to_string())
+    {
+        return key.clone();
     }
 
     neighbor
@@ -382,7 +385,7 @@ fn interface_mac_nodes(snapshots: &[GraphSnapshot]) -> HashMap<MacAddress, BTree
     for snapshot in snapshots {
         let node = snapshot.topology_node_key();
         for interface in &snapshot.interface.interfaces.data {
-            if let Some(mac_address) = interface.mac_address {
+            if let Some(mac_address) = interface.mac_address.and_then(InterfaceMacAddress::valid) {
                 index.entry(mac_address).or_default().insert(node.clone());
             }
         }

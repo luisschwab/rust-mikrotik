@@ -15,3 +15,9 @@ Graph construction and export for MikroTik device snapshots.
 
 This crate builds topology graphs from `GraphSnapshot` values and exports DOT,
 SVG/PNG via Graphviz, and interactive HTML artifacts.
+
+Pass owned snapshots to `graph::build_graph(snapshots, failed_neighbors)` or
+`graph::build_graph_with_neighbor_evidence`. Both consume their inputs and move
+the endpoint rows into graph nodes. For a stored export, use
+`TopologyReplay::into_graph()`. Save any seed addresses needed for styling
+before consuming the replay.

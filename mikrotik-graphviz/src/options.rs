@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! DOT and Graphviz process options.
 
 use std::path::PathBuf;
@@ -6,11 +8,9 @@ use mikrotik_types::abstractions::LinkKind;
 use serde::Deserialize;
 use serde::Serialize;
 
-use crate::constants::GRAPHVIZ_FIXED_POSITION_LAYOUT;
+use crate::classification::LayerOverrides;
 use crate::constants::GRAPHVIZ_FIXED_POSITION_OVERLAP;
 use crate::constants::GRAPHVIZ_FONT_DIR;
-use crate::constants::GRAPHVIZ_GRAPH_LAYOUT;
-use crate::constants::GRAPHVIZ_LAYERED_LAYOUT;
 use crate::constants::GRAPHVIZ_LAYERED_NODE_SEPARATION;
 use crate::constants::GRAPHVIZ_LAYERED_OVERLAP;
 use crate::constants::GRAPHVIZ_LAYERED_RANK_SEPARATION;
@@ -22,12 +22,9 @@ use crate::constants::GRAPHVIZ_PNG_DPI;
 use crate::constants::GRAPHVIZ_PNG_FORMAT;
 use crate::constants::GRAPHVIZ_RANK_DIRECTION;
 use crate::constants::GRAPHVIZ_RANK_SEPARATION;
-use crate::constants::GRAPHVIZ_RECURSIVE_RADIAL_LAYOUT;
 use crate::constants::GRAPHVIZ_SEPARATION;
-use crate::constants::GRAPHVIZ_SFDP_LAYOUT;
 use crate::constants::GRAPHVIZ_SFDP_SEPARATION;
 use crate::constants::GRAPHVIZ_SPLINES;
-use crate::constants::GRAPHVIZ_TYPED_RADIAL_LAYOUT;
 
 /// Options used when invoking Graphviz.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,11 +44,50 @@ impl Default for GraphvizRenderOptions {
     }
 }
 
+/// Semantic presentation, independent of existing layout engine choices.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TopologyPresentation {
+    /// Preserve the caller's current layout and styling.
+    #[default]
+    Current,
+    /// Five horizontal bands, ordered from upstream to customer.
+    Layered,
+}
+
+/// Supported graph layouts, serialized using their original engine or preset names.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Layout {
+    /// Concentric rings around a root node.
+    #[serde(rename = "twopi")]
+    Radial,
+    /// Radial sectors grouped by device type.
+    TypedRadial,
+    /// Radial subtrees around each parent.
+    RecursiveRadial,
+    /// Hierarchical ranks.
+    #[serde(rename = "dot")]
+    Layered,
+    /// Horizontal bands grouped by network role.
+    SemanticBands,
+    /// Force-directed layout for large graphs.
+    Sfdp,
+    /// Native Graphviz spring model.
+    Neato,
+}
+
 /// Options that control DOT generation.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DotExportOptions {
+    /// Optional semantic presentation; current behavior remains the default.
+    #[serde(default)]
+    pub presentation: TopologyPresentation,
+    /// Operator overrides used by the semantic presentation.
+    #[serde(default)]
+    pub layer_overrides: LayerOverrides,
     /// Graphviz layout engine attribute.
-    pub layout: String,
+    pub layout: Layout,
     /// Graphviz rank direction.
     pub rank_direction: String,
     /// Distance between visual ranks.
@@ -85,7 +121,9 @@ pub struct DotExportOptions {
 impl Default for DotExportOptions {
     fn default() -> Self {
         Self {
-            layout: GRAPHVIZ_GRAPH_LAYOUT.to_owned(),
+            presentation: TopologyPresentation::Current,
+            layer_overrides: LayerOverrides::new(),
+            layout: Layout::Radial,
             rank_direction: GRAPHVIZ_RANK_DIRECTION.to_owned(),
             rank_separation: GRAPHVIZ_RANK_SEPARATION.to_owned(),
             node_separation: GRAPHVIZ_NODE_SEPARATION.to_owned(),
@@ -107,8 +145,7 @@ impl Default for DotExportOptions {
 impl DotExportOptions {
     /// Return export options for one supported layout with layout-specific spacing.
     #[must_use]
-    pub fn for_layout(layout: impl Into<String>) -> Self {
-        let layout = layout.into();
+    pub fn for_layout(layout: Layout) -> Self {
         let mut options = Self {
             layout,
             ..Self::default()
@@ -130,25 +167,25 @@ impl DotExportOptions {
     /// Return whether these options request the layered `dot` layout.
     #[must_use]
     pub fn is_layered_layout(&self) -> bool {
-        self.layout == GRAPHVIZ_LAYERED_LAYOUT
+        self.layout == Layout::Layered
     }
 
     /// Return whether these options request the `sfdp` force-directed layout.
     #[must_use]
     pub fn is_sfdp_layout(&self) -> bool {
-        self.layout == GRAPHVIZ_SFDP_LAYOUT
+        self.layout == Layout::Sfdp
     }
 
     /// Return whether these options request the deterministic typed radial layout.
     #[must_use]
     pub fn is_typed_radial_layout(&self) -> bool {
-        self.layout == GRAPHVIZ_TYPED_RADIAL_LAYOUT
+        self.layout == Layout::TypedRadial
     }
 
     /// Return whether these options request the deterministic recursive radial layout.
     #[must_use]
     pub fn is_recursive_radial_layout(&self) -> bool {
-        self.layout == GRAPHVIZ_RECURSIVE_RADIAL_LAYOUT
+        self.layout == Layout::RecursiveRadial
     }
 
     /// Return whether these options request a fixed-position layout.
@@ -160,10 +197,11 @@ impl DotExportOptions {
     /// Return the Graphviz layout engine emitted to DOT.
     #[must_use]
     pub fn graphviz_layout_engine(&self) -> &str {
-        if self.is_fixed_position_layout() {
-            GRAPHVIZ_FIXED_POSITION_LAYOUT
-        } else {
-            &self.layout
+        match self.layout {
+            Layout::Layered | Layout::SemanticBands => "dot",
+            Layout::Radial => "twopi",
+            Layout::Sfdp => "sfdp",
+            Layout::TypedRadial | Layout::RecursiveRadial | Layout::Neato => "neato",
         }
     }
 }
@@ -226,30 +264,48 @@ mod tests {
     use super::*;
 
     #[test]
+    fn layout_names_round_trip_in_saved_options() {
+        for (layout, name) in [
+            (Layout::Radial, "twopi"),
+            (Layout::TypedRadial, "typed-radial"),
+            (Layout::RecursiveRadial, "recursive-radial"),
+            (Layout::Layered, "dot"),
+            (Layout::Neato, "neato"),
+            (Layout::SemanticBands, "semantic-bands"),
+            (Layout::Sfdp, "sfdp"),
+        ] {
+            let options = DotExportOptions::for_layout(layout);
+            let json = serde_json::to_value(&options).unwrap();
+            assert_eq!(json["layout"], name);
+            assert_eq!(serde_json::from_value::<DotExportOptions>(json).unwrap(), options);
+        }
+    }
+
+    #[test]
     fn layout_presets_select_their_engines_and_spacing() {
-        let layered = DotExportOptions::for_layout(GRAPHVIZ_LAYERED_LAYOUT);
+        let layered = DotExportOptions::for_layout(Layout::Layered);
         assert!(layered.is_layered_layout());
         assert_eq!(layered.rank_separation, GRAPHVIZ_LAYERED_RANK_SEPARATION);
         assert_eq!(layered.node_separation, GRAPHVIZ_LAYERED_NODE_SEPARATION);
         assert_eq!(layered.overlap, GRAPHVIZ_LAYERED_OVERLAP);
         assert_eq!(layered.overlap_scaling, None);
 
-        let sfdp = DotExportOptions::for_layout(GRAPHVIZ_SFDP_LAYOUT);
+        let sfdp = DotExportOptions::for_layout(Layout::Sfdp);
         assert!(sfdp.is_sfdp_layout());
         assert_eq!(sfdp.separation, GRAPHVIZ_SFDP_SEPARATION);
-        assert_eq!(sfdp.graphviz_layout_engine(), GRAPHVIZ_SFDP_LAYOUT);
+        assert_eq!(sfdp.graphviz_layout_engine(), "sfdp");
 
-        let typed = DotExportOptions::for_layout(GRAPHVIZ_TYPED_RADIAL_LAYOUT);
+        let typed = DotExportOptions::for_layout(Layout::TypedRadial);
         assert!(typed.is_typed_radial_layout());
         assert!(typed.is_fixed_position_layout());
-        assert_eq!(typed.graphviz_layout_engine(), GRAPHVIZ_FIXED_POSITION_LAYOUT);
+        assert_eq!(typed.graphviz_layout_engine(), "neato");
 
-        let recursive = DotExportOptions::for_layout(GRAPHVIZ_RECURSIVE_RADIAL_LAYOUT);
+        let recursive = DotExportOptions::for_layout(Layout::RecursiveRadial);
         assert!(recursive.is_recursive_radial_layout());
         assert!(recursive.is_fixed_position_layout());
         assert_eq!(recursive.overlap, GRAPHVIZ_FIXED_POSITION_OVERLAP);
 
-        let custom = DotExportOptions::for_layout("neato");
+        let custom = DotExportOptions::for_layout(Layout::Neato);
         assert!(!custom.is_layered_layout());
         assert!(!custom.is_sfdp_layout());
         assert!(!custom.is_fixed_position_layout());

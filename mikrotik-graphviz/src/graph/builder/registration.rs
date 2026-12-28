@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use std::collections::BTreeSet;
 use std::collections::HashMap;
 
@@ -6,6 +8,7 @@ use mikrotik_types::api::interface::WirelessRegistration;
 use mikrotik_types::device::TopologyNodeKey;
 use mikrotik_types::primitives::interface::InterfaceName;
 use mikrotik_types::primitives::ip::DiscoveryProtocol;
+use mikrotik_types::primitives::ip::InterfaceMacAddress;
 use mikrotik_types::primitives::ip::MacAddress;
 use mikrotik_types::topology::TopologyLink;
 
@@ -133,7 +136,7 @@ fn interface_mac_index(snapshots: &[GraphSnapshot]) -> HashMap<MacAddress, Vec<M
     for snapshot in snapshots {
         let node = snapshot.topology_node_key();
         for interface in &snapshot.interface.interfaces.data {
-            let Some(mac_address) = interface.mac_address else {
+            let Some(mac_address) = interface.mac_address.and_then(InterfaceMacAddress::valid) else {
                 continue;
             };
             index.entry(mac_address).or_default().insert(MacCandidate {

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 /// Append a Graphviz quoted-string-safe value.
 pub(super) fn push_dot_escaped(output: &mut String, value: &str) {
     for character in value.chars() {

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Device graph types and Graphviz export.
 //!
 //! The graph is built from collected
@@ -11,10 +13,13 @@ use mikrotik_types::abstractions::LinkKind;
 use mikrotik_types::device::TopologyNodeKey;
 use mikrotik_types::topology::TopologyLink;
 
-use crate::snapshot::GraphSnapshot;
+use crate::Layout;
+use crate::classification::classify_layers;
+use crate::options::TopologyPresentation;
 
 /// Interface address indexing for link labels.
 mod address_index;
+mod bands;
 /// Graph construction from collected evidence.
 mod builder;
 /// Invisible Graphviz layout constraints.
@@ -33,6 +38,7 @@ mod layout;
 pub mod model;
 /// Graphviz node rendering.
 mod node;
+mod placement;
 /// Graph rank and radio/backhaul classification helpers.
 mod rank;
 /// Graphviz presentation styles.
@@ -88,21 +94,40 @@ pub const GRAPHVIZ_RANK_CUSTOMER: u8 = 4;
 pub const GRAPHVIZ_RANK_UNKNOWN: u8 = 5;
 
 impl NetworkGraph {
-    /// Build a graph from collected device snapshots.
-    #[must_use]
-    pub fn from_snapshots(snapshots: &[GraphSnapshot]) -> Self {
-        build_graph(snapshots, [])
-    }
-
     /// Render this graph as Graphviz DOT.
     #[must_use]
     pub fn to_graphviz_dot(&self) -> String {
         self.to_graphviz_dot_with_options(&DotExportOptions::default())
     }
 
+    /// Normalize semantic layout and stabilize ordering before rendering.
+    fn to_semantic_dot(&self, options: &DotExportOptions) -> String {
+        let mut options = options.clone();
+        options.layout = Layout::SemanticBands;
+        "TB".clone_into(&mut options.rank_direction);
+        "line".clone_into(&mut options.splines);
+        options.overlap_scaling = None;
+        let mut graph = self.clone();
+        graph.nodes.sort_by(|a, b| a.key.cmp(&b.key));
+        graph.edges.sort_by(|a, b| {
+            (&a.local_node, &a.remote_node, &a.local_interface, &a.remote_interface).cmp(&(
+                &b.local_node,
+                &b.remote_node,
+                &b.local_interface,
+                &b.remote_interface,
+            ))
+        });
+        graph.to_graphviz_dot_with_options(&options)
+    }
+
     /// Render this graph as Graphviz DOT with explicit export options.
     #[must_use]
     pub fn to_graphviz_dot_with_options(&self, options: &DotExportOptions) -> String {
+        if options.presentation == TopologyPresentation::Layered && options.layout != Layout::SemanticBands {
+            return self.to_semantic_dot(options);
+        }
+        let assignments = (options.presentation == TopologyPresentation::Layered)
+            .then(|| classify_layers(self, &options.layer_overrides));
         let address_index = GraphAddressIndex::new(self);
         let mut dot = String::from("digraph mikrotik_topology {\n");
         push_graphviz_graph_attributes(&mut dot, options);
@@ -171,8 +196,12 @@ impl NetworkGraph {
                     options,
                     node_url_prefix,
                     "  ",
+                    assignments.as_ref().and_then(|a| a.get(&node.key)),
                 );
             }
+        }
+        if let Some(assignments) = &assignments {
+            bands::push_bands(&mut dot, self, assignments, &visible_nodes);
         }
         if options.is_layered_layout() {
             push_graphviz_ranks(&mut dot, self, &visible_nodes, options);

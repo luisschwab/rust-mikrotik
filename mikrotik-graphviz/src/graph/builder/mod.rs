@@ -1,6 +1,9 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use std::collections::BTreeMap;
 use std::collections::HashMap;
 
+use mikrotik_types::device::TopologyNodeKey;
 use mikrotik_types::topology::FailedNeighborCrawl;
 use mikrotik_types::topology::InferredNeighborEvidence;
 use mikrotik_types::topology::NetworkNode;
@@ -38,9 +41,9 @@ use self::neighbor::wireless_neighbor_edges;
 use self::registration::registration_topology;
 
 /// Build a graph from collected snapshots and failed neighbor crawl evidence.
-pub fn build_graph<S, I>(snapshots: &[S], failed_neighbors: I) -> NetworkGraph
+pub fn build_graph<S, I>(snapshots: impl IntoIterator<Item = S>, failed_neighbors: I) -> NetworkGraph
 where
-    for<'a> GraphSnapshot: From<&'a S>,
+    S: Into<GraphSnapshot>,
     I: IntoIterator<Item = FailedNeighborCrawl>,
 {
     build_graph_with_neighbor_evidence(snapshots, [], failed_neighbors)
@@ -48,18 +51,17 @@ where
 
 /// Build a graph from collected snapshots plus successful and failed neighbor crawl evidence.
 pub fn build_graph_with_neighbor_evidence<S, I, J>(
-    snapshots: &[S],
+    snapshots: impl IntoIterator<Item = S>,
     neighbor_evidence: I,
     failed_neighbors: J,
 ) -> NetworkGraph
 where
-    for<'a> GraphSnapshot: From<&'a S>,
+    S: Into<GraphSnapshot>,
     I: IntoIterator<Item = InferredNeighborEvidence>,
     J: IntoIterator<Item = FailedNeighborCrawl>,
 {
-    let snapshots = snapshots.iter().map(GraphSnapshot::from).collect::<Vec<_>>();
-    let snapshots = snapshots.as_slice();
-    let mut nodes = BTreeMap::new();
+    let inputs = snapshots.into_iter().map(Into::into).collect::<Vec<GraphSnapshot>>();
+    let snapshots = inputs.as_slice();
     let mut target_keys = HashMap::new();
     let mut address_interfaces = HashMap::new();
     let mut neighbor_keys = HashMap::new();
@@ -84,15 +86,6 @@ where
                 }
             }
         }
-        nodes.entry(key.clone()).or_insert_with(|| NetworkNode {
-            key,
-            status: NetworkNodeStatus::Collected,
-            role: Some(snapshot.role),
-            target_address: Some(snapshot.target_address),
-            management_addresses: snapshot.management_addresses.clone(),
-            snapshot: Some(snapshot.snapshot.clone()),
-            inferred: None,
-        });
     }
 
     for failure in &failed_neighbors {
@@ -128,10 +121,11 @@ where
             &mut neighbor_keys,
         ));
     }
+    edges.extend(reciprocal_mndp_radio_attachment_edges(snapshots));
+    let mut nodes = collected_nodes(inputs);
     for (key, node) in neighbor_keys {
         nodes.entry(key).or_insert(node);
     }
-    edges.extend(reciprocal_mndp_radio_attachment_edges(snapshots));
     edges.extend(registration.edges.iter().cloned());
     edges.extend(wireless_neighbor_edges(
         &nodes,
@@ -173,4 +167,23 @@ pub(super) fn target_address_host(target_address: &str) -> Option<&str> {
     let (host, port) = target_address.rsplit_once(':')?;
     port.parse::<u16>().ok()?;
     (!host.is_empty()).then_some(host)
+}
+
+/// Once edge inference has borrowed the rows, move them into collected nodes.
+/// Keep the first snapshot for each key ahead of any inferred peers.
+fn collected_nodes(inputs: Vec<GraphSnapshot>) -> BTreeMap<TopologyNodeKey, NetworkNode> {
+    let mut nodes = BTreeMap::new();
+    for snapshot in inputs {
+        let key = snapshot.topology_node_key();
+        nodes.entry(key.clone()).or_insert_with(|| NetworkNode {
+            key,
+            status: NetworkNodeStatus::Collected,
+            role: Some(snapshot.role),
+            target_address: Some(snapshot.target_address),
+            management_addresses: snapshot.management_addresses,
+            snapshot: Some(snapshot.snapshot),
+            inferred: None,
+        });
+    }
+    nodes
 }

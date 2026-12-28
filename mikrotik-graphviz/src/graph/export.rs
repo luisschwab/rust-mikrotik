@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use std::collections::BTreeSet;
 
 use mikrotik_types::device::TopologyNodeKey;

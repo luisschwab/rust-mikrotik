@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Graphviz process and interactive HTML rendering.
 
 use std::fs;
@@ -92,15 +94,25 @@ fn render_graphviz_html(template: &str, svg: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    use core::sync::atomic::AtomicU64;
+    use core::sync::atomic::Ordering;
+    use std::env;
+    use std::path::PathBuf;
     use std::process;
     use std::time::SystemTime;
     use std::time::UNIX_EPOCH;
 
     use super::*;
 
-    fn temporary_path(extension: &str) -> std::path::PathBuf {
+    static TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+
+    fn temporary_path(extension: &str) -> PathBuf {
         let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
-        std::env::temp_dir().join(format!("mikrotik-graphviz-{}-{nonce}.{extension}", process::id()))
+        let sequence = TEMP_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+        env::temp_dir().join(format!(
+            "mikrotik-graphviz-{}-{nonce}-{sequence}.{extension}",
+            process::id()
+        ))
     }
 
     #[test]

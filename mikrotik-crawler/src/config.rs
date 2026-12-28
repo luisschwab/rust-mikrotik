@@ -1,19 +1,28 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Runtime configuration for crawler workflows.
 
 use core::net::IpAddr;
+use core::num::NonZeroUsize;
 use core::time::Duration;
 
-use mikrotik_client::builder::Protocol;
+use mikrotik_client::Protocol;
 use mikrotik_types::target::DeviceTarget;
 use serde::Deserialize;
 use serde::Serialize;
 
-/// Default number of extra attempts for timed-out neighbor targets.
+/// Default number of extra attempts for transient one-shot collection failures.
 pub const DEFAULT_CONNECT_RETRIES: usize = 1;
 /// Default maximum time spent trying to connect to one discovered target.
 pub const DEFAULT_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 /// Default maximum time spent waiting for one `RouterOS` print command.
 pub const DEFAULT_COMMAND_TIMEOUT: Duration = Duration::from_secs(15);
+
+/// Worker stack size for large typed `RouterOS` snapshots and debug audit futures.
+///
+/// Audit entry points need the same bound as the crawler; Tokio's smaller
+/// default stack can abort before endpoint evidence is saved.
+pub const DEFAULT_WORKER_STACK_SIZE: usize = 16 * 1024 * 1024;
 
 /// Crawler limits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -23,8 +32,8 @@ pub struct CrawlConfig {
     /// Maximum number of devices to collect.
     pub max_devices: usize,
     /// Maximum number of in-flight device snapshot jobs.
-    pub max_concurrency: usize,
-    /// Number of additional attempts for targets that time out.
+    pub max_concurrency: NonZeroUsize,
+    /// Number of additional attempts for transient network failures.
     pub connect_retries: usize,
     /// Address family allowed for recursively discovered neighbor targets.
     pub address_family: AddressFamily,
@@ -35,7 +44,7 @@ impl Default for CrawlConfig {
         Self {
             max_depth: 1,
             max_devices: 1_000,
-            max_concurrency: 16,
+            max_concurrency: const { NonZeroUsize::new(16).unwrap() },
             connect_retries: DEFAULT_CONNECT_RETRIES,
             address_family: AddressFamily::Ipv4,
         }
@@ -72,7 +81,7 @@ pub struct CrawlerServiceConfig {
     /// Initial seed targets.
     pub seeds: Vec<DeviceTarget>,
     /// Maximum number of in-flight snapshot refresh jobs.
-    pub snapshot_concurrency: usize,
+    pub snapshot_concurrency: NonZeroUsize,
     /// Interval between target-registry discovery passes.
     pub discovery_interval: Duration,
     /// Interval between snapshot refresh passes.
@@ -93,13 +102,13 @@ impl CrawlerServiceConfig {
     pub fn new(seeds: Vec<DeviceTarget>) -> Self {
         Self {
             seeds,
-            snapshot_concurrency: 4,
+            snapshot_concurrency: const { NonZeroUsize::new(4).unwrap() },
             discovery_interval: Duration::from_secs(30),
             snapshot_interval: Duration::from_secs(60),
             connect_timeout: DEFAULT_CONNECT_TIMEOUT,
             command_timeout: DEFAULT_COMMAND_TIMEOUT,
             address_family: AddressFamily::Any,
-            protocol: Protocol::Api,
+            protocol: Protocol::ApiSsl,
         }
     }
 }
@@ -117,7 +126,7 @@ mod tests {
         let config = CrawlConfig::default();
         assert_eq!(config.max_depth, 1);
         assert_eq!(config.max_devices, 1_000);
-        assert_eq!(config.max_concurrency, 16);
+        assert_eq!(config.max_concurrency.get(), 16);
         assert_eq!(config.connect_retries, DEFAULT_CONNECT_RETRIES);
         assert_eq!(config.address_family, AddressFamily::Ipv4);
     }
@@ -145,12 +154,12 @@ mod tests {
         };
         let config = CrawlerServiceConfig::new(vec![seed.clone()]);
         assert_eq!(config.seeds, [seed]);
-        assert_eq!(config.snapshot_concurrency, 4);
+        assert_eq!(config.snapshot_concurrency.get(), 4);
         assert_eq!(config.discovery_interval, Duration::from_secs(30));
         assert_eq!(config.snapshot_interval, Duration::from_secs(60));
         assert_eq!(config.connect_timeout, DEFAULT_CONNECT_TIMEOUT);
         assert_eq!(config.command_timeout, DEFAULT_COMMAND_TIMEOUT);
         assert_eq!(config.address_family, AddressFamily::Any);
-        assert_eq!(config.protocol, Protocol::Api);
+        assert_eq!(config.protocol, Protocol::ApiSsl);
     }
 }

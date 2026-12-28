@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Successful collection envelope.
 
 use core::net::IpAddr;
@@ -79,13 +81,13 @@ impl DerefMut for CollectedSnapshot {
     }
 }
 
-impl From<&CollectedSnapshot> for GraphSnapshot {
-    fn from(collected: &CollectedSnapshot) -> Self {
+impl From<CollectedSnapshot> for GraphSnapshot {
+    fn from(collected: CollectedSnapshot) -> Self {
         Self {
             target_address: collected.target_address,
             management_addresses: collected.management_addresses(),
             role: DeviceRole::Unknown,
-            snapshot: collected.snapshot.clone(),
+            snapshot: collected.snapshot,
         }
     }
 }
@@ -166,9 +168,9 @@ mod tests {
     }
 
     #[test]
-    fn graph_snapshot_projection_copies_topology_inputs() {
+    fn graph_snapshot_projection_preserves_topology_inputs() {
         let collected = collected();
-        let graph = GraphSnapshot::from(&collected);
+        let graph = GraphSnapshot::from(collected.clone());
         assert_eq!(graph.target_address, collected.target_address);
         assert_eq!(graph.management_addresses, collected.management_addresses());
         assert_eq!(graph.role, DeviceRole::Unknown);

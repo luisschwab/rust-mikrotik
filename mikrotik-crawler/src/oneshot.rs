@@ -1,8 +1,11 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! One-shot recursive network graph crawler.
 
 use core::fmt;
 use core::net::IpAddr;
 use core::net::SocketAddr;
+use core::time::Duration;
 use std::collections::BTreeMap;
 use std::collections::HashSet;
 use std::collections::VecDeque;
@@ -15,17 +18,18 @@ use mikrotik_common::info_with_label;
 use mikrotik_common::warn_with_label;
 use mikrotik_graphviz::graph::build_graph_with_neighbor_evidence;
 use mikrotik_graphviz::graph::model::NetworkGraph;
-use mikrotik_graphviz::snapshot::GraphSnapshot;
 use mikrotik_types::api::ip::Neighbor;
 use mikrotik_types::target::DeviceTarget;
 use mikrotik_types::topology::FailedNeighborCrawl;
-use mikrotik_types::topology::InferredDeviceFailure;
 use mikrotik_types::topology::InferredNeighborEvidence;
 use serde::Deserialize;
 use serde::Serialize;
 use tokio::task::JoinSet;
+use tokio::time::sleep;
 
 use crate::CollectedSnapshot;
+use crate::FailureKind;
+use crate::TargetFailure;
 use crate::config::CrawlConfig;
 use crate::connector::RouterOsApiConnector;
 use crate::connector::SnapshotClientConnector;
@@ -50,8 +54,9 @@ pub struct CrawlReport {
 pub struct CrawlFailure {
     /// Target address.
     pub address: String,
-    /// Error text.
-    pub error: String,
+    /// Classified failure and diagnostic.
+    #[serde(flatten)]
+    pub failure: TargetFailure,
 }
 
 /// One queued crawl target.
@@ -105,9 +110,8 @@ impl CrawlState {
 
     /// Convert accumulated state into a crawl report.
     fn into_report(self) -> CrawlReport {
-        let graph_snapshots = self.snapshots.iter().map(GraphSnapshot::from).collect::<Vec<_>>();
         CrawlReport {
-            graph: build_graph_with_neighbor_evidence(&graph_snapshots, self.neighbor_evidence, self.failed_neighbors),
+            graph: build_graph_with_neighbor_evidence(self.snapshots, self.neighbor_evidence, self.failed_neighbors),
             failed_targets: self.failed_targets,
         }
     }
@@ -185,7 +189,7 @@ impl Crawler {
     {
         let mut state = CrawlState::from_seeds(seeds);
         let mut in_flight = JoinSet::new();
-        let max_concurrency = self.config.max_concurrency.max(1);
+        let max_concurrency = self.config.max_concurrency.get();
 
         loop {
             while in_flight.len() < max_concurrency && state.snapshots.len() + in_flight.len() < self.config.max_devices
@@ -265,13 +269,12 @@ impl Crawler {
     ) -> Option<CollectedSnapshot> {
         match result {
             Ok(snapshot) => Some(snapshot),
-            Err(error) if error.is_timeout_failure() && attempt < self.config.connect_retries => {
+            Err(error) if error.failure_kind().is_retryable() && attempt < self.config.connect_retries => {
                 let next_attempt = attempt + 1;
                 warn_with_label!(
                     target.address,
-                    "target timed out at depth {depth}; retrying attempt {}/{}",
-                    next_attempt + 1,
-                    self.config.connect_retries + 1
+                    "transient failure at depth {depth}: {error}; scheduling retry {next_attempt}/{}",
+                    self.config.connect_retries
                 );
                 state.queue.push_back(CrawlQueueItem {
                     target: target.clone(),
@@ -301,12 +304,15 @@ impl Crawler {
     ) {
         let factory = Arc::clone(&self.factory);
         in_flight.spawn(async move {
+            if item.attempt > 0 {
+                sleep(retry_delay(item.attempt)).await;
+            }
             let target = item.target;
             info_with_label!(
                 target.address,
                 "collecting RouterOS discovery snapshot at depth {} attempt {}",
                 item.depth,
-                item.attempt + 1
+                item.attempt.saturating_add(1)
             );
             let result = collect_target_snapshot(factory, &target).await;
             (target, item.depth, item.attempt, result)
@@ -418,6 +424,12 @@ impl Crawler {
     }
 }
 
+/// One-shot retries start at 250 ms and double up to five seconds.
+fn retry_delay(attempt: usize) -> Duration {
+    let exponent = attempt.saturating_sub(1).min(5);
+    Duration::from_millis(250 << exponent).min(Duration::from_secs(5))
+}
+
 /// Record a failed neighbor target.
 fn record_failed_target(
     target: &DeviceTarget,
@@ -426,28 +438,35 @@ fn record_failed_target(
     failed_neighbors: &mut Vec<FailedNeighborCrawl>,
     failed_targets: &mut Vec<CrawlFailure>,
 ) {
+    let failure = TargetFailure::from(error);
     if let Some(evidence) = neighbor_evidence.get(&target.address).cloned() {
-        let failure = if error.is_authentication_failure() {
-            InferredDeviceFailure::WrongCredentials
-        } else if error.is_connection_refused() {
-            InferredDeviceFailure::ApiRefused
-        } else {
-            InferredDeviceFailure::Unreachable
-        };
         failed_neighbors.push(FailedNeighborCrawl {
             neighbor: evidence.neighbor,
             local_node: evidence.local_node,
             local_interface: evidence.local_interface,
-            failure,
+            failure: failure.inferred(),
         });
     }
-    if error.is_authentication_failure() {
+    if failure.kind == FailureKind::InvalidCredentials {
         error_with_label!(target.address, "bad credentials: {error}");
     } else {
         warn_with_label!(target.address, "failed to collect device: {error}");
     }
     failed_targets.push(CrawlFailure {
         address: target.address.to_string(),
-        error: error.to_string(),
+        failure,
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn retry_backoff_doubles_and_saturates() {
+        assert_eq!(retry_delay(1), Duration::from_millis(250));
+        assert_eq!(retry_delay(2), Duration::from_millis(500));
+        assert_eq!(retry_delay(5), Duration::from_secs(4));
+        assert_eq!(retry_delay(usize::MAX), Duration::from_secs(5));
+    }
 }

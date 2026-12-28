@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Target discovery from latest `RouterOS` neighbor snapshots.
 
 use core::time::Duration;
@@ -15,7 +17,6 @@ use crate::config::AddressFamily;
 use crate::resolver::TargetResolver;
 use crate::state::CrawlerStateSnapshot;
 use crate::state::SnapshotEvent;
-use crate::state::publish_event;
 
 /// Discover new targets from latest neighbor snapshots on a fixed interval.
 pub(crate) async fn discovery_loop(
@@ -30,10 +31,10 @@ pub(crate) async fn discovery_loop(
     timer.set_missed_tick_behavior(MissedTickBehavior::Delay);
 
     loop {
+        timer.tick().await;
         if discover_once(&state, &events, &target_resolver, address_family).await {
             snapshot_requested.notify_one();
         }
-        timer.tick().await;
     }
 }
 
@@ -78,9 +79,9 @@ async fn discover_once(
     let mut inserted = false;
     for target in discovered {
         let address = target.address;
-        if state.targets.insert(address, target).is_none() {
+        if !state.targets.contains_key(&address) {
             inserted = true;
-            publish_event(events, SnapshotEvent::TargetDiscovered { address });
+            state.register(target, events);
         }
     }
     inserted
@@ -152,12 +153,13 @@ mod tests {
         state_value.targets.insert(source.address, source.clone());
         state_value.snapshots.insert(
             "source".to_owned().into(),
-            snapshot(source.address, vec![mikrotik_neighbor("10.0.0.2")]),
+            Arc::new(snapshot(source.address, vec![mikrotik_neighbor("10.0.0.2")])),
         );
         let state = Arc::new(RwLock::new(state_value));
         let (events, mut receiver) = broadcast::channel(4);
-        let resolver: Arc<dyn TargetResolver> =
-            Arc::new(StaticTargetResolver::new().with_target("10.0.0.2".parse().unwrap(), "127.0.0.1:18728"));
+        let resolver: Arc<dyn TargetResolver> = Arc::new(
+            StaticTargetResolver::new().with_target("10.0.0.2".parse().unwrap(), "127.0.0.1:18728".parse().unwrap()),
+        );
 
         assert!(discover_once(&state, &events, &resolver, AddressFamily::Ipv4).await);
         assert!(
@@ -188,9 +190,10 @@ mod tests {
         ];
         let mut state_value = CrawlerStateSnapshot::default();
         state_value.targets.insert(source.address, source.clone());
-        state_value
-            .snapshots
-            .insert("source".to_owned().into(), snapshot(source.address, neighbors));
+        state_value.snapshots.insert(
+            "source".to_owned().into(),
+            Arc::new(snapshot(source.address, neighbors)),
+        );
         let state = Arc::new(RwLock::new(state_value));
         let (events, _) = broadcast::channel(4);
         let resolver: Arc<dyn TargetResolver> = Arc::new(StaticTargetResolver::new());

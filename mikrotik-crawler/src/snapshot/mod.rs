@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Device snapshot collection over a connected `RouterOS` API client.
 
 pub(crate) mod collector;
@@ -9,7 +11,7 @@ use core::time::Duration;
 use std::sync::Arc;
 use std::time::Instant;
 
-use mikrotik_client::client::Client;
+use mikrotik_client::Client;
 use mikrotik_client::commands::PrintCommand;
 use mikrotik_client::commands::interface::Interface as InterfaceCommand;
 use mikrotik_client::commands::system::System;
@@ -17,18 +19,33 @@ use mikrotik_common::info_with_label;
 use mikrotik_types::api::interface::Interface;
 use mikrotik_types::api::system::Health;
 use mikrotik_types::api::system::Resource;
+use mikrotik_types::device::RouterOsSnapshot;
 use mikrotik_types::target::DeviceTarget;
 use time::OffsetDateTime;
 
 use self::collector::EndpointCollector;
 use self::sections::collect_router_os_snapshot;
 use crate::CollectedSnapshot;
+use crate::SnapshotSource;
 use crate::connector::BoxFuture;
 use crate::connector::DiscoveryClient;
 use crate::connector::SnapshotClientConnector;
 use crate::error::Error;
 use crate::error::Result;
 use crate::telemetry::TelemetrySnapshot;
+
+/// Collect all sections using the same timeouts and endpoint-local failure policy as a live crawl.
+///
+/// # Errors
+/// Returns errors for required commands. Optional failures remain attached to their endpoints.
+pub async fn collect_snapshot_from(
+    target_address: &str,
+    source: &impl SnapshotSource,
+    timeout: Duration,
+) -> Result<RouterOsSnapshot> {
+    let collector = EndpointCollector::new(target_address, source, timeout);
+    Box::pin(collect_router_os_snapshot(&collector)).await
+}
 
 /// Collect one target snapshot.
 pub(crate) async fn collect_target_snapshot(
@@ -136,10 +153,22 @@ fn parse_target_address(target_address: &str) -> Result<SocketAddr> {
 pub(crate) mod tests {
     use std::sync::Mutex;
 
-    use mikrotik_client::builder::ClientBuilder;
-    use mikrotik_client::builder::Protocol;
+    use mikrotik_client::ClientBuilder;
+    use mikrotik_client::Protocol;
     use mikrotik_client::commands::interface::Interface as InterfaceCommand;
+    use mikrotik_client::commands::routing::Routing;
+    use mikrotik_client::commands::service::Service;
+    use mikrotik_types::api::routing::BgpAdvertisement;
+    use mikrotik_types::api::routing::RoutingOspfVirtualLinkV6;
+    use mikrotik_types::api::service::MplsLdpNeighbor;
+    use mikrotik_types::api::service::MplsLocalMapping;
+    use mikrotik_types::api::service::MplsRemoteMapping;
+    use mikrotik_types::api::service::MplsTrafficEngInterface;
+    use mikrotik_types::api::service::MplsTrafficEngPath;
+    use mikrotik_types::api::service::SpecialLogin;
+    use mikrotik_types::api::service::TrafficEngineeringTunnel;
     use mikrotik_types::api::system::Identity;
+    use mikrotik_types::api::system::ScriptEnvironment;
     use mikrotik_types::device::EndpointErrorKind;
     use mikrotik_types::device::RouterOsSnapshot;
     use mikrotik_types::target::Credentials;
@@ -238,6 +267,7 @@ pub(crate) mod tests {
     #[derive(Clone, Copy)]
     pub(crate) enum MockBehavior {
         Success,
+        NoRouterboard,
         PermissionTrap,
         Stall,
     }
@@ -257,6 +287,18 @@ pub(crate) mod tests {
                     .expect("every client command has a tag");
                 let tag_word = format!(".tag={tag}");
 
+                if command == "/system/routerboard/print" && matches!(behavior, MockBehavior::NoRouterboard) {
+                    stream
+                        .write_all(&encode_sentence(&[
+                            b"!trap",
+                            tag_word.as_bytes(),
+                            b"=message=no such command or directory (routerboard)",
+                        ]))
+                        .await
+                        .unwrap();
+                    command_count += 1;
+                    continue;
+                }
                 if command != "/login" && matches!(behavior, MockBehavior::PermissionTrap) {
                     stream
                         .write_all(&encode_sentence(&[
@@ -366,8 +408,13 @@ pub(crate) mod tests {
         assert!(snapshot.ip.neighbors.data.is_empty());
         assert!(snapshot.ipv6.ipv6_addresses.data.is_empty());
         assert!(snapshot.routing.bgp_sessions.data.is_empty());
+        assert!(snapshot.routing.bgp_advertisements.data.is_empty());
+        assert!(snapshot.routing.bgp_advertisements.error.is_none());
+        assert!(snapshot.routing.routing_ospf_virtual_links_v6.data.is_empty());
+        assert!(snapshot.routing.routing_ospf_virtual_links_v6.error.is_none());
         assert!(snapshot.queue.queue_interfaces.data.is_empty());
         assert!(snapshot.user.users.data.is_empty());
+        drop(snapshot);
 
         let telemetry = client.telemetry(&address.to_string()).await.unwrap();
         assert_eq!(telemetry.target_address, address);
@@ -384,6 +431,23 @@ pub(crate) mod tests {
     }
 
     #[tokio::test]
+    async fn chr_without_routerboard_preserves_the_endpoint_error() {
+        let (client, server, address) = mock_router_connection(MockBehavior::NoRouterboard).await;
+        let client = RouterOsApiDiscoveryClient {
+            client,
+            command_timeout: Duration::from_secs(1),
+        };
+        let snapshot = client.snapshot(&address.to_string()).await.unwrap();
+        let failure = snapshot.system.routerboard.error.as_ref().unwrap();
+        assert_eq!(failure.kind, EndpointErrorKind::Unsupported);
+        assert_eq!(failure.command, "/system/routerboard/print");
+        assert!(snapshot.system.identity.error.is_none());
+        assert!(snapshot.system.resource.error.is_none());
+        drop(client);
+        server.await.unwrap();
+    }
+
+    #[tokio::test]
     async fn endpoint_collector_preserves_required_optional_and_empty_failures() {
         let (client, server, _) = mock_router_connection(MockBehavior::PermissionTrap).await;
         let collector = EndpointCollector::new("test-router", &client, Duration::from_secs(1));
@@ -397,6 +461,76 @@ pub(crate) mod tests {
             .optional_many::<Identity>(PrintCommand::System(System::Identity))
             .await;
         assert_eq!(optional.error.unwrap().kind, EndpointErrorKind::PermissionDenied);
+        let advertisements = collector
+            .optional_many::<BgpAdvertisement>(PrintCommand::Routing(Routing::BgpAdvertisement))
+            .await;
+        assert!(advertisements.data.is_empty());
+        let error = advertisements.error.unwrap();
+        assert_eq!(error.kind, EndpointErrorKind::PermissionDenied);
+        assert_eq!(error.command, "/routing/bgp/advertisements/print");
+        for command in [Service::MplsTrafficEngTunnel, Service::LegacyTrafficEngInterface] {
+            let tunnels = collector
+                .optional_many::<TrafficEngineeringTunnel>(PrintCommand::Service(command))
+                .await;
+            assert!(tunnels.data.is_empty());
+            let failure = tunnels.error.unwrap();
+            assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+            assert_eq!(failure.command, command.as_path());
+        }
+        let variables = collector
+            .optional_many::<ScriptEnvironment>(PrintCommand::System(System::ScriptEnvironment))
+            .await;
+        assert!(variables.data.is_empty());
+        let failure = variables.error.unwrap();
+        assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+        assert_eq!(failure.command, System::ScriptEnvironment.as_path());
+        let logins = collector
+            .optional_many::<SpecialLogin>(PrintCommand::Service(Service::SpecialLogin))
+            .await;
+        assert!(logins.data.is_empty());
+        let failure = logins.error.unwrap();
+        assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+        assert_eq!(failure.command, Service::SpecialLogin.as_path());
+        let neighbors = collector
+            .optional_many::<MplsLdpNeighbor>(PrintCommand::Service(Service::MplsLdpNeighbor))
+            .await;
+        assert!(neighbors.data.is_empty());
+        let failure = neighbors.error.unwrap();
+        assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+        assert_eq!(failure.command, Service::MplsLdpNeighbor.as_path());
+        for command in [Service::MplsLdpLocalMapping, Service::LegacyMplsLocalBindings] {
+            let bindings = collector
+                .optional_many::<MplsLocalMapping>(PrintCommand::Service(command))
+                .await;
+            assert!(bindings.data.is_empty());
+            let failure = bindings.error.unwrap();
+            assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+            assert_eq!(failure.command, command.as_path());
+        }
+        for command in [Service::MplsLdpRemoteMapping, Service::LegacyMplsRemoteBindings] {
+            let bindings = collector
+                .optional_many::<MplsRemoteMapping>(PrintCommand::Service(command))
+                .await;
+            assert!(bindings.data.is_empty());
+            let failure = bindings.error.unwrap();
+            assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+            assert_eq!(failure.command, command.as_path());
+        }
+        let paths = collector
+            .optional_many::<MplsTrafficEngPath>(PrintCommand::Service(Service::LegacyTrafficEngPath))
+            .await;
+        assert!(paths.data.is_empty());
+        let failure = paths.error.unwrap();
+        assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+        assert_eq!(failure.command, Service::LegacyTrafficEngPath.as_path());
+        let interfaces = collector
+            .optional_many::<MplsTrafficEngInterface>(PrintCommand::Service(Service::MplsTrafficEngInterface))
+            .await;
+        assert!(interfaces.data.is_empty());
+        let failure = interfaces.error.unwrap();
+        assert_eq!(failure.kind, EndpointErrorKind::PermissionDenied);
+        assert_eq!(failure.command, Service::MplsTrafficEngInterface.as_path());
+
         drop(client);
         server.await.unwrap();
 
@@ -413,6 +547,21 @@ pub(crate) mod tests {
             .await;
         assert_eq!(optional.data, Identity::default());
         assert!(optional.error.is_none());
+        drop(client);
+        server.await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn legacy_virtual_link_failure_retains_its_exact_api_command() {
+        let (client, server, _) = mock_router_connection(MockBehavior::PermissionTrap).await;
+        let collector = EndpointCollector::new("test-router", &client, Duration::from_secs(1));
+        let virtual_links = collector
+            .optional_many::<RoutingOspfVirtualLinkV6>(PrintCommand::Routing(Routing::RoutingOspfVirtualLinkV6))
+            .await;
+        assert!(virtual_links.data.is_empty());
+        let error = virtual_links.error.unwrap();
+        assert_eq!(error.kind, EndpointErrorKind::PermissionDenied);
+        assert_eq!(error.command, "/routing/ospf/virtual-link/print");
         drop(client);
         server.await.unwrap();
     }

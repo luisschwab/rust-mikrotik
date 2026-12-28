@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Target resolution for recursively discovered neighbors.
 //!
 //! Real networks can usually connect to the management address reported by
@@ -65,10 +67,8 @@ impl StaticTargetResolver {
 
     /// Add a mapping from a discovered address to a connectable target address.
     #[must_use]
-    pub fn with_target(mut self, discovered: IpAddr, target_address: impl Into<String>) -> Self {
-        if let Ok(target) = DeviceTarget::new(target_address, "", None) {
-            self.targets.insert(discovered, target.address);
-        }
+    pub fn with_target(mut self, discovered: IpAddr, target_address: SocketAddr) -> Self {
+        self.targets.insert(discovered, target_address);
         self
     }
 
@@ -132,7 +132,7 @@ mod tests {
         let inherited = credentials("inherited");
         let overridden = credentials("override");
         let resolver = StaticTargetResolver::new()
-            .with_target(discovered, "127.0.0.1:18728")
+            .with_target(discovered, "127.0.0.1:18728".parse().unwrap())
             .with_credentials(discovered, overridden.clone());
         let target = resolver
             .resolve(
@@ -145,7 +145,8 @@ mod tests {
         assert_eq!(target.address, "127.0.0.1:18728".parse().unwrap());
         assert_eq!(target.credentials, overridden);
 
-        let inherited_resolver = StaticTargetResolver::new().with_target(discovered, "127.0.0.1:28728");
+        let inherited_resolver =
+            StaticTargetResolver::new().with_target(discovered, "127.0.0.1:28728".parse().unwrap());
         assert_eq!(
             inherited_resolver
                 .resolve(
@@ -161,9 +162,9 @@ mod tests {
     }
 
     #[test]
-    fn static_resolver_ignores_invalid_targets_and_unknown_addresses() {
+    fn static_resolver_skips_unknown_addresses() {
         let discovered = "10.0.0.2".parse().unwrap();
-        let resolver = StaticTargetResolver::new().with_target(discovered, "invalid-host");
+        let resolver = StaticTargetResolver::new();
         assert!(
             resolver
                 .resolve(

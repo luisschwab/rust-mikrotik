@@ -14,23 +14,23 @@ This crate has no default features. Enable only the components needed by your ap
 
 ## Re-exported crates
 
-| Crate | Feature | Re-export |
-|-------|---------|-----------|
-| [`mikrotik-client`] | `client` | `mikrotik_meta::client` |
-| [`mikrotik-common`] | `common` | `mikrotik_meta::common` |
-| [`mikrotik-crawler`] | `crawler` | `mikrotik_meta::crawler` |
-| [`mikrotik-graphviz`] | `graphviz` | `mikrotik_meta::graphviz` |
-| [`mikrotik-proto2`] | `proto2` | `mikrotik_meta::proto2` |
-| [`mikrotik-qemu-runner`] | `qemu-runner` | `mikrotik_meta::qemu_runner` |
-| [`mikrotik-types`] | `types` | `mikrotik_meta::types` |
+| Crate                                             | Feature       | Re-export                    |
+| :------------------------------------------------ | :------------ | :--------------------------- |
+| [`mikrotik-client`](../mikrotik-client)           | `client`      | `mikrotik_meta::client`      |
+| [`mikrotik-common`](../mikrotik-common)           | `common`      | `mikrotik_meta::common`      |
+| [`mikrotik-crawler`](../mikrotik-crawler)         | `crawler`     | `mikrotik_meta::crawler`     |
+| [`mikrotik-graphviz`](../mikrotik-graphviz)       | `graphviz`    | `mikrotik_meta::graphviz`    |
+| [`mikrotik-proto2`](../mikrotik-proto2)           | `proto2`      | `mikrotik_meta::proto2`      |
+| [`mikrotik-qemu-runner`](../mikrotik-qemu-runner) | `qemu-runner` | `mikrotik_meta::qemu_runner` |
+| [`mikrotik-types`](../mikrotik-types)             | `types`       | `mikrotik_meta::types`       |
 
 Each dependency has its default features disabled. A feature controls
 whether that crate is directly re-exported.
 
 ## Forwarded features
 
-| Feature | Enables |
-|---------|---------|
+| Feature      | Enables               |
+| :----------- | :-------------------- |
 | `common-log` | `mikrotik-common/log` |
 | `proto2-std` | `mikrotik-proto2/std` |
 
@@ -39,17 +39,17 @@ select crates that require `std`.
 
 ## Minimum Supported Rust Version
 
-This set of libraries should compile with any combination of features on 
-[Rust 1.85.0](https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/).
+This set of libraries should compile with any combination of features on
+[Rust 1.95.0](https://blog.rust-lang.org/2026/04/16/Rust-1.95.0/).
 
-To build with the MSRV toolchain, copy `Cargo-minimal.lock` to `Cargo.lock`.
+Run `just test-msrv` from the workspace root to test with the minimum supported dependencies.
 
 ## License
 
 Licensed under either of
 
-- Apache License, Version 2.0, ([LICENSE-APACHE](LICENSE-APACHE) or <https://www.apache.org/licenses/LICENSE-2.0>)
-- MIT license ([LICENSE-MIT](LICENSE-MIT) or <https://opensource.org/licenses/MIT>)
+- Apache License, Version 2.0, ([LICENSE-APACHE](../LICENSE-APACHE) or <https://www.apache.org/licenses/LICENSE-2.0>)
+- MIT license ([LICENSE-MIT](../LICENSE-MIT) or <https://opensource.org/licenses/MIT>)
 at your option.
 
 ### Contribution

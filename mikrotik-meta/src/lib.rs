@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! # `mikrotik-meta`
 //!
 //! Meta-crate for [`rust-mikrotik`](https://github.com/luisschwab/rust-mikrotik)'s crates.

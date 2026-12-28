@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! SNMP endpoint rows.
 //!
 //! This module models `/snmp/*` configuration returned by `RouterOS`.
@@ -11,6 +13,7 @@ use serde::Deserialize;
 use serde::Serialize;
 
 use crate::RouterOsId;
+use crate::primitives::SensitiveString;
 use crate::primitives::ip::IpPrefix;
 
 /// Response row from `/snmp/print`.
@@ -19,6 +22,11 @@ use crate::primitives::ip::IpPrefix;
 pub struct Snmp {
     /// SNMP engine identifier.
     pub engine_id: Option<String>,
+    /// Configurable text appended to the vendor engine identifier on newer releases.
+    pub engine_id_suffix: Option<String>,
+    /// IPv4 and IPv6 collectors receiving traps, preserving an empty target list.
+    #[serde(deserialize_with = "crate::comma_list_from_str")]
+    pub trap_target: Vec<IpAddr>,
     #[serde(deserialize_with = "crate::optional_from_str")]
     /// Source address or source address matcher.
     pub src_address: Option<IpAddr>,
@@ -44,6 +52,8 @@ impl fmt::Debug for Snmp {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Snmp")
             .field("engine_id", &self.engine_id)
+            .field("engine_id_suffix", &self.engine_id_suffix)
+            .field("trap_target", &self.trap_target)
             .field("src_address", &self.src_address)
             .field("trap_community", &self.trap_community.as_ref().map(|_| "<redacted>"))
             .field("trap_generators", &self.trap_generators)
@@ -60,6 +70,16 @@ impl fmt::Debug for Snmp {
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct SnmpCommunity {
+    /// SNMP object identifiers denied to this community.
+    #[serde(deserialize_with = "crate::comma_list")]
+    pub denied_oids: Vec<String>,
+    /// Authentication password reported by `RouterOS`.
+    #[serde(skip_serializing)]
+    pub authentication_password: Option<SensitiveString>,
+    /// Encryption password reported by `RouterOS`.
+    #[serde(skip_serializing)]
+    pub encryption_password: Option<SensitiveString>,
+
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,
@@ -92,6 +112,9 @@ pub struct SnmpCommunity {
 impl fmt::Debug for SnmpCommunity {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("SnmpCommunity")
+            .field("denied_oids", &self.denied_oids)
+            .field("authentication_password", &self.authentication_password)
+            .field("encryption_password", &self.encryption_password)
             .field("id", &self.id)
             .field("name", &self.name.as_ref().map(|_| "<redacted>"))
             .field("authentication_protocol", &self.authentication_protocol)

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Interface and layer-2 endpoint rows.
 //!
 //! This module covers rows from `/interface` and related submenus such as
@@ -18,6 +20,7 @@ use serde::Serialize;
 
 use crate::ParseError;
 use crate::parse_non_empty;
+use crate::primitives::system::RouterOsDuration;
 
 /// `RouterOS` interface name.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
@@ -187,6 +190,126 @@ impl fmt::Display for BridgePortStatus {
             Self::InBridge => f.write_str("in-bridge"),
             Self::Inactive => f.write_str("inactive"),
             Self::Unknown(value) => f.write_str(value),
+        }
+    }
+}
+
+/// Spanning-tree port priority, one of the sixteen hexadecimal steps from `0x00` to `0xf0`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(try_from = "String", into = "String")]
+pub struct BridgePortPriority(u8);
+
+impl BridgePortPriority {
+    /// Construct a priority in steps of sixteen.
+    ///
+    /// # Errors
+    /// Returns an error when the value is not a supported step.
+    pub const fn new(value: u8) -> Result<Self, ParseError> {
+        if value.trailing_zeros() < 4 {
+            return Err(ParseError::BridgePortPriority);
+        }
+        Ok(Self(value))
+    }
+
+    /// Return the numeric priority.
+    #[must_use]
+    pub const fn as_u8(self) -> u8 {
+        self.0
+    }
+}
+
+impl FromStr for BridgePortPriority {
+    type Err = ParseError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        let hex = value
+            .strip_prefix("0x")
+            .filter(|hex| hex.len() == 2)
+            .ok_or(ParseError::BridgePortPriority)?;
+        let priority = u8::from_str_radix(hex, 16).map_err(|_| ParseError::BridgePortPriority)?;
+        Self::new(priority)
+    }
+}
+
+impl fmt::Display for BridgePortPriority {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "0x{:02x}", self.0)
+    }
+}
+
+impl TryFrom<String> for BridgePortPriority {
+    type Error = ParseError;
+
+    fn try_from(value: String) -> Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+
+impl From<BridgePortPriority> for String {
+    fn from(value: BridgePortPriority) -> Self {
+        value.to_string()
+    }
+}
+
+/// ARP cache lifetime, including `RouterOS` automatic timeout selection.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "String", into = "String")]
+pub enum ArpTimeout {
+    /// `RouterOS` chooses the lifetime.
+    Auto,
+    /// Explicit cache lifetime.
+    Duration(RouterOsDuration),
+}
+impl FromStr for ArpTimeout {
+    type Err = ParseError;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        if value == "auto" {
+            Ok(Self::Auto)
+        } else {
+            value.parse().map(Self::Duration)
+        }
+    }
+}
+impl TryFrom<String> for ArpTimeout {
+    type Error = ParseError;
+    fn try_from(value: String) -> Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl From<ArpTimeout> for String {
+    fn from(value: ArpTimeout) -> Self {
+        value.to_string()
+    }
+}
+impl fmt::Display for ArpTimeout {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Auto => f.write_str("auto"),
+            Self::Duration(value) => value.fmt(f),
+        }
+    }
+}
+
+#[cfg(test)]
+mod bridge_port_priority_tests {
+    use super::*;
+
+    #[test]
+    fn all_sixteen_wire_priorities_round_trip_and_other_values_fail() {
+        let steps = [
+            0x00, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90, 0xa0, 0xb0, 0xc0, 0xd0, 0xe0, 0xf0,
+        ];
+        for value in 0..=u8::MAX {
+            if steps.contains(&value) {
+                let priority = BridgePortPriority::new(value).unwrap();
+                assert_eq!(priority.as_u8(), value);
+                assert_eq!(priority.to_string().parse::<BridgePortPriority>().unwrap(), priority);
+            } else {
+                assert!(BridgePortPriority::new(value).is_err());
+            }
+        }
+        for wire in ["128", "0x81", "0x100", "0x", "invalid"] {
+            assert!(wire.parse::<BridgePortPriority>().is_err());
         }
     }
 }

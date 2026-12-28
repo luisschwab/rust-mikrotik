@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! User endpoint rows.
 //!
 //! This module models local `RouterOS` user, group, and session rows.
@@ -9,6 +11,8 @@ use serde::Deserialize;
 use serde::Serialize;
 
 use crate::RouterOsId;
+use crate::primitives::SensitiveString;
+use crate::primitives::ip::IpPrefix;
 use crate::primitives::system::RouterOsDateTime;
 use crate::primitives::system::RouterOsDuration;
 
@@ -16,6 +20,10 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct User {
+    /// Source prefixes allowed to log in as this user.
+    #[serde(deserialize_with = "crate::comma_list_from_str")]
+    pub address: Vec<IpPrefix>,
+
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,
@@ -45,6 +53,10 @@ pub struct User {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct ActiveUser {
+    /// By romon reported by `RouterOS`.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub by_romon: Option<bool>,
+
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,
@@ -67,6 +79,19 @@ pub struct ActiveUser {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct SshKey {
+    /// Public key payload reported by `RouterOS` 7.25. Keep key material out of snapshots.
+    #[serde(skip_serializing)]
+    pub key: Option<SensitiveString>,
+    /// Public-key algorithm.
+    pub key_type: Option<String>,
+
+    /// Dsa reported by `RouterOS`.
+    #[serde(rename = "DSA", deserialize_with = "crate::optional_bool")]
+    pub dsa: Option<bool>,
+    /// Rsa reported by `RouterOS`.
+    #[serde(rename = "RSA", deserialize_with = "crate::optional_bool")]
+    pub rsa: Option<bool>,
+
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,
@@ -74,10 +99,41 @@ pub struct SshKey {
     pub user: Option<String>,
     /// SSH public key fingerprint.
     pub fingerprint: Option<String>,
-    /// Key bits or algorithm detail.
-    pub bits: Option<String>,
+    /// SSH key length in bits.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub bits: Option<u32>,
     /// Key name or comment.
     pub key_owner: Option<String>,
+    /// Public key metadata reported by newer `RouterOS` releases.
+    pub info: Option<String>,
+}
+
+/// Response row from `/user/ssh-keys/private/print`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "kebab-case")]
+pub struct SshPrivateKey {
+    /// Private-key algorithm.
+    pub key_type: Option<String>,
+
+    /// Dsa reported by `RouterOS`.
+    #[serde(rename = "DSA", deserialize_with = "crate::optional_bool")]
+    pub dsa: Option<bool>,
+    /// Rsa reported by `RouterOS`.
+    #[serde(rename = "RSA", deserialize_with = "crate::optional_bool")]
+    pub rsa: Option<bool>,
+
+    #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
+    /// Internal `RouterOS` row ID.
+    pub id: Option<RouterOsId>,
+    /// User that owns this SSH private key.
+    pub user: Option<String>,
+    /// SSH key length in bits.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub bits: Option<u32>,
+    /// Key name or comment.
+    pub key_owner: Option<String>,
+    /// Private key metadata reported by newer `RouterOS` releases.
+    pub info: Option<String>,
 }
 
 /// Response row from `/user/group/print`.
@@ -100,6 +156,9 @@ pub struct UserGroup {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct UserAaa {
+    /// User groups excluded from RADIUS authentication.
+    #[serde(deserialize_with = "crate::comma_list")]
+    pub exclude_groups: Vec<String>,
     /// Default user group assigned by this AAA configuration.
     pub default_group: Option<String>,
     #[serde(deserialize_with = "crate::optional_from_str")]

@@ -17,8 +17,10 @@ rustdoc-args = ["--cfg", "docsrs"]
 mikrotik-common = { path = "../mikrotik-common" }
 # External Dependencies
 serde = { workspace = true }
-serde_json = { workspace = true }
 time = { workspace = true, features = ["alloc", "serde"] }
+
+[dev-dependencies]
+serde_json = { workspace = true }
 
 [lints]
 workspace = true

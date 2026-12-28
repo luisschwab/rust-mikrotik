@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Routing endpoint rows.
 //!
 //! This module models `/routing/*` responses and routing-related value types.
@@ -11,15 +13,62 @@ use alloc::string::ToString as _;
 use core::convert::Infallible;
 use core::fmt;
 use core::net::IpAddr;
+use core::num::ParseIntError;
 use core::str::FromStr;
 
 use serde::Deserialize;
+use serde::Deserializer;
 use serde::Serialize;
+use serde::Serializer;
 
 use crate::ParseError;
 use crate::parse_non_empty;
 use crate::primitives::interface::InterfaceName;
 use crate::primitives::ip::IpPrefix;
+
+/// BGP hop limit, including the legacy automatic policy.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BgpTtl {
+    /// Let `RouterOS` select the hop limit.
+    Default,
+    /// Explicit IP hop limit.
+    Hops(u8),
+}
+
+impl FromStr for BgpTtl {
+    type Err = ParseIntError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        if value == "default" {
+            Ok(Self::Default)
+        } else {
+            value.parse().map(Self::Hops)
+        }
+    }
+}
+
+impl fmt::Display for BgpTtl {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Default => f.write_str("default"),
+            Self::Hops(hops) => hops.fmt(f),
+        }
+    }
+}
+
+impl Serialize for BgpTtl {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.collect_str(self)
+    }
+}
+
+impl<'de> Deserialize<'de> for BgpTtl {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        String::deserialize(deserializer)?
+            .parse()
+            .map_err(serde::de::Error::custom)
+    }
+}
 
 /// `RouterOS` routing table name.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
@@ -51,7 +100,7 @@ impl fmt::Display for RoutingTableName {
 impl<'de> Deserialize<'de> for RoutingTableName {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
-        D: serde::Deserializer<'de>,
+        D: Deserializer<'de>,
     {
         String::deserialize(deserializer)?
             .parse()
@@ -102,7 +151,7 @@ impl fmt::Display for RouteGateway {
 impl<'de> Deserialize<'de> for RouteGateway {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
-        D: serde::Deserializer<'de>,
+        D: Deserializer<'de>,
     {
         String::deserialize(deserializer)?
             .parse()
@@ -142,7 +191,7 @@ impl fmt::Display for RouteDestination {
 impl Serialize for RouteDestination {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
-        S: serde::Serializer,
+        S: Serializer,
     {
         serializer.serialize_str(&self.to_string())
     }
@@ -151,12 +200,96 @@ impl Serialize for RouteDestination {
 impl<'de> Deserialize<'de> for RouteDestination {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
-        D: serde::Deserializer<'de>,
+        D: Deserializer<'de>,
     {
         String::deserialize(deserializer)?
             .parse()
             .map_err(serde::de::Error::custom)
     }
+}
+
+/// `RouterOS` BGP session state.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum BgpSessionState {
+    /// Session is idle.
+    Idle,
+    /// Session is actively trying to connect.
+    Active,
+    /// TCP connection is being established.
+    Connect,
+    /// OPEN message was sent.
+    OpenSent,
+    /// OPEN message was confirmed.
+    OpenConfirm,
+    /// BGP session is established.
+    Established,
+    /// Any BGP state this version of the observer does not know yet.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl FromStr for BgpSessionState {
+    type Err = Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(match value {
+            "idle" => Self::Idle,
+            "active" => Self::Active,
+            "connect" => Self::Connect,
+            "open-sent" => Self::OpenSent,
+            "open-confirm" => Self::OpenConfirm,
+            "established" => Self::Established,
+            other => Self::Unknown(other.to_owned()),
+        })
+    }
+}
+
+impl fmt::Display for BgpSessionState {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Idle => f.write_str("idle"),
+            Self::Active => f.write_str("active"),
+            Self::Connect => f.write_str("connect"),
+            Self::OpenSent => f.write_str("open-sent"),
+            Self::OpenConfirm => f.write_str("open-confirm"),
+            Self::Established => f.write_str("established"),
+            Self::Unknown(value) => f.write_str(value),
+        }
+    }
+}
+
+/// Forwarding behavior of an IPv4 route.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum RouteType {
+    /// Forward packets toward the next hop.
+    Unicast,
+    /// Silently discard packets.
+    Blackhole,
+    /// Reject packets as administratively prohibited.
+    Prohibit,
+    /// Reject packets as unreachable.
+    Unreachable,
+}
+
+/// Gateway reachability method shared by DHCP, routes and next hops.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum GatewayCheck {
+    /// No active gateway probe.
+    None,
+    /// Probe the gateway with ARP.
+    Arp,
+    /// Probe the gateway with ping.
+    Ping,
+    /// ICMP spelling used by legacy next-hop rows.
+    Icmp,
+    /// Use bidirectional forwarding detection.
+    Bfd,
+    /// A method specific to another release.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[cfg(test)]
@@ -245,57 +378,6 @@ mod tests {
             let parsed = wire.parse::<BgpSessionState>().unwrap();
             assert_eq!(parsed, expected);
             assert_eq!(parsed.to_string(), wire);
-        }
-    }
-}
-
-/// `RouterOS` BGP session state.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum BgpSessionState {
-    /// Session is idle.
-    Idle,
-    /// Session is actively trying to connect.
-    Active,
-    /// TCP connection is being established.
-    Connect,
-    /// OPEN message was sent.
-    OpenSent,
-    /// OPEN message was confirmed.
-    OpenConfirm,
-    /// BGP session is established.
-    Established,
-    /// Any BGP state this version of the observer does not know yet.
-    #[serde(untagged)]
-    Unknown(String),
-}
-
-impl FromStr for BgpSessionState {
-    type Err = Infallible;
-
-    fn from_str(value: &str) -> Result<Self, Self::Err> {
-        Ok(match value {
-            "idle" => Self::Idle,
-            "active" => Self::Active,
-            "connect" => Self::Connect,
-            "open-sent" => Self::OpenSent,
-            "open-confirm" => Self::OpenConfirm,
-            "established" => Self::Established,
-            other => Self::Unknown(other.to_owned()),
-        })
-    }
-}
-
-impl fmt::Display for BgpSessionState {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Idle => f.write_str("idle"),
-            Self::Active => f.write_str("active"),
-            Self::Connect => f.write_str("connect"),
-            Self::OpenSent => f.write_str("open-sent"),
-            Self::OpenConfirm => f.write_str("open-confirm"),
-            Self::Established => f.write_str("established"),
-            Self::Unknown(value) => f.write_str(value),
         }
     }
 }

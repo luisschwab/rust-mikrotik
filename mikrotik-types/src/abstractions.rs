@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Shared domain abstractions built from `mikrotik-types` primitives.
 
 use core::fmt;

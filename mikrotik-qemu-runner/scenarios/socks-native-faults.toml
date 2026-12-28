@@ -1,0 +1,10 @@
+# Native SOCKS mutations can strand flows. This guest is restarted by the fixture
+# before restoring its listeners; keep it separate from populated stress guests.
+name = "socks-native-faults"
+allow_software_emulation = true
+
+[[routers]]
+name = "socks-owned"
+version = "7.24.5"
+memory_mib = 768
+cpus = 1

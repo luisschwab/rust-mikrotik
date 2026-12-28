@@ -1,0 +1,26 @@
+name = "throughput-peers"
+allow_software_emulation = true
+
+[[routers]]
+name = "peer-client"
+version = "7.24.5"
+
+bootstrap = [
+    "/tool/mac-server/ping/set enabled=yes",
+    "/ip/address/add address=192.0.2.1/30 interface=ether2",
+]
+
+[[routers]]
+name = "peer-server"
+version = "7.24.5"
+
+bootstrap = [
+    "/tool/mac-server/ping/set enabled=yes",
+    "/ip/address/add address=192.0.2.2/30 interface=ether2",
+    "/user/add name=audit-bandwidth group=full password=owned-bandwidth-fixture",
+    "/tool/bandwidth-server/set enabled=yes authenticate=yes max-sessions=2",
+]
+
+[[links]]
+a = "peer-client:ether2"
+b = "peer-server:ether2"

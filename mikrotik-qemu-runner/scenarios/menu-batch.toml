@@ -1,0 +1,7 @@
+name = "menu-batch"
+allow_software_emulation = true
+
+[[routers]]
+name = "audit-menu-batch"
+version = "7.24.5"
+isolated_ethernet_ports = 2

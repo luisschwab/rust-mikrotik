@@ -1,0 +1,6 @@
+name = "change-events"
+allow_software_emulation = true
+
+[[routers]]
+name = "notification-client"
+version = "7.24.5"

@@ -11,20 +11,32 @@ repository.workspace = true
 [dependencies]
 # Workspace Dependencies
 mikrotik-client = { path = "../mikrotik-client" }
-mikrotik-common = { path = "../mikrotik-common", features = ["log"] }
+mikrotik-common = { path = "../mikrotik-common" }
 mikrotik-types = { path = "../mikrotik-types" }
 # External Dependencies
-bitreq = { version = "0.3.7", default-features = false, features = ["std", "https"] }
+base64 = { version = "0.23.1" }
+bitreq = { version = "0.4.4", default-features = false, features = ["std", "https"] }
+form_urlencoded = { version = "1.2.3" }
+http-body-util = { version = "0.1.3" }
+hyper = { version = "1.9.0", features = ["http1", "server"] }
+hyper-util = { version = "0.1.20", features = ["tokio"] }
 serde = { workspace = true }
+serde_json = { workspace = true }
 terminal_size = { version = "0.4.4" }
-tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tokio-rustls = { version = "0.26.0", default-features = false, features = ["ring", "tls12"] }
 toml = { version = "0.8.23" }
 tracing = { workspace = true }
-xshell = { version = "0.3.0-pre.2" }
-zip = { version = "7.2.0", default-features = false, features = ["bzip2", "deflate"] }
+xshell = { workspace = true }
+zip = { version = "9.0.5", default-features = false, features = ["bzip2", "deflate"] }
+
 # Pinned transitive deps:
-bumpalo = { version = "3.20.3" } # blame: zip@7.2.0 -> zopfli@0.8.3 (RUSTSEC-2022-0078)
-memchr = { version = "2.7.0", default-features = false } # blame: zip@7.2.0 -> zopfli@0.8.3 -> memchr
+[target.'cfg(r#false)'.dependencies]
+rustix = { version = "1.1.6", default-features = false } # blame: terminal_size@0.4.4 and tempfile@3.27.0 -> rustix (RUSTSEC-2026-0486)
+
+[dev-dependencies]
+mikrotik-common = { path = "../mikrotik-common", features = ["log"] }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
 
 [lints]
 workspace = true
@@ -33,5 +45,6 @@ workspace = true
 lint = { allowed_duplicates = [
   "getrandom",
   "syn",
+  "windows-link",
   "windows-sys",
 ] }

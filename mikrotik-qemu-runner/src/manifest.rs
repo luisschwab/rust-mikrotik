@@ -1,5 +1,8 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! TOML scenario manifest loading.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
@@ -8,14 +11,21 @@ use serde::Deserialize;
 use crate::Error;
 use crate::EthernetInterface;
 use crate::EthernetLink;
-use crate::MikrotikDConf;
+use crate::MikrotikDConfig;
+use crate::OwnedDiskBus;
+use crate::OwnedDiskSize;
+use crate::ResponseExpectation;
 use crate::Result;
+use crate::RouterAttributeSource;
 use crate::RouterCommand;
 use crate::RouterOsVersion;
-use crate::ScenarioConf;
+use crate::RouterStreamSample;
+use crate::RouterTarget;
+use crate::ScenarioConfig;
+use crate::TrafficGenerationActivation;
 
 /// Load a scenario config from a TOML scenario manifest.
-pub(crate) fn read_scenario_conf(path: &Path) -> Result<ScenarioConf> {
+pub(crate) fn read_scenario_conf(path: &Path) -> Result<ScenarioConfig> {
     let contents = fs::read_to_string(path).map_err(|source| Error::io("read scenario manifest", path, source))?;
     match parse_scenario_conf(&contents) {
         Err(Error::Config(message)) => Err(Error::Config(format!(
@@ -27,7 +37,7 @@ pub(crate) fn read_scenario_conf(path: &Path) -> Result<ScenarioConf> {
 }
 
 /// Parse a scenario config from a TOML scenario manifest.
-pub(crate) fn parse_scenario_conf(contents: &str) -> Result<ScenarioConf> {
+pub(crate) fn parse_scenario_conf(contents: &str) -> Result<ScenarioConfig> {
     let manifest = toml::from_str::<ScenarioManifest>(contents)
         .map_err(|error| Error::Config(format!("invalid scenario TOML: {}", error.message())))?;
     manifest.try_into_scenario_conf()
@@ -42,6 +52,9 @@ struct ScenarioManifest {
     /// Allow software QEMU emulation when hardware acceleration is unavailable.
     #[serde(default = "default_allow_software_emulation")]
     allow_software_emulation: bool,
+    /// Reusable command lists, expanded in each device's declared profile order.
+    #[serde(default)]
+    bootstrap_profiles: BTreeMap<String, Vec<CommandManifest>>,
     /// Device manifests.
     #[serde(default, alias = "routers")]
     devices: Vec<DeviceManifest>,
@@ -52,14 +65,14 @@ struct ScenarioManifest {
 
 impl ScenarioManifest {
     /// Convert the TOML shape into runner config.
-    fn try_into_scenario_conf(self) -> Result<ScenarioConf> {
+    fn try_into_scenario_conf(self) -> Result<ScenarioConfig> {
         let devices = self
             .devices
             .into_iter()
-            .map(DeviceManifest::try_into_mikrotikd_conf)
+            .map(|device| device.try_into_mikrotikd_conf(&self.bootstrap_profiles))
             .collect::<Result<Vec<_>>>()?;
 
-        let mut scenario = ScenarioConf::new(self.name).with_software_emulation(self.allow_software_emulation);
+        let mut scenario = ScenarioConfig::new(self.name).with_software_emulation(self.allow_software_emulation);
         for device in &devices {
             scenario = scenario.with_device(device);
         }
@@ -86,27 +99,135 @@ struct DeviceManifest {
     /// CPU count.
     #[serde(default = "default_cpus")]
     cpus: u8,
+    /// Extra virtual ports isolated from the host and other guests.
+    #[serde(default = "default_isolated_ethernet_ports")]
+    isolated_ethernet_ports: u8,
+    /// Capacities of new blank guest media; existing host paths are never accepted.
+    #[serde(default = "default_owned_disks")]
+    owned_disks_mib: Vec<OwnedDiskSize>,
+    /// Emulated controller for factory-created media.
+    #[serde(default = "default_owned_disk_bus")]
+    owned_disk_bus: OwnedDiskBus,
+    /// Confirm traffic-generation device-mode permission on the owned overlay.
+    #[serde(default)]
+    activate_traffic_generation: bool,
+    /// Named bootstrap profiles to apply before device-specific commands.
+    #[serde(default)]
+    profiles: Vec<String>,
     /// Bootstrap commands.
     #[serde(default)]
-    bootstrap: Vec<String>,
+    bootstrap: Vec<CommandManifest>,
 }
 
 impl DeviceManifest {
     /// Convert the TOML shape into a device config.
-    fn try_into_mikrotikd_conf(self) -> Result<MikrotikDConf> {
-        let mut config = MikrotikDConf::new(self.name)
+    fn try_into_mikrotikd_conf(self, profiles: &BTreeMap<String, Vec<CommandManifest>>) -> Result<MikrotikDConfig> {
+        let mut commands = Vec::new();
+        for name in &self.profiles {
+            let profile = profiles.get(name).ok_or_else(|| {
+                Error::Config(format!(
+                    "router `{}` references unknown bootstrap profile `{name}`",
+                    self.name
+                ))
+            })?;
+            for command in profile {
+                commands.push(command.parse().map_err(|error| {
+                    Error::Config(format!("router `{}` bootstrap profile `{name}`: {error}", self.name))
+                })?);
+            }
+        }
+        let mut config = MikrotikDConfig::new(self.name)
             .with_version(self.version)
             .with_memory_mib(self.memory_mib)
-            .with_cpus(self.cpus);
+            .with_cpus(self.cpus)
+            .with_isolated_ethernet_ports(self.isolated_ethernet_ports)
+            .with_owned_disks(self.owned_disks_mib)
+            .with_owned_disk_bus(self.owned_disk_bus)
+            .with_traffic_generation(if self.activate_traffic_generation {
+                TrafficGenerationActivation::Enable
+            } else {
+                TrafficGenerationActivation::Preserve
+            });
         let bootstrap = self
             .bootstrap
             .iter()
-            .map(|command| parse_router_command(command))
+            .map(CommandManifest::parse)
             .collect::<Result<Vec<_>>>()?;
-        for command in bootstrap {
+        for command in commands.into_iter().chain(bootstrap) {
             config = config.with_bootstrap(command);
         }
         Ok(config)
+    }
+}
+
+/// Bootstrap shorthand or a command with a required response assertion.
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum CommandManifest {
+    /// Existing command-string shorthand.
+    Command(String),
+    /// Command plus explicit postcondition.
+    Structured(Box<StructuredCommand>),
+}
+
+/// A command and its response expectation in the scenario manifest.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct StructuredCommand {
+    /// API path and attributes, using the same syntax as command strings.
+    command: String,
+    /// Assertion applied to reply rows before the next command runs.
+    #[serde(default)]
+    expect: Option<ResponseExpectation>,
+    /// Optional caller-bounded progress collection.
+    #[serde(default)]
+    sample: Option<RouterStreamSample>,
+    /// Explicit attributes support values containing spaces without shell quoting.
+    #[serde(default)]
+    attributes: BTreeMap<String, String>,
+    /// Optional row selector supplying an item ID for a mutation.
+    #[serde(default)]
+    target: Option<RouterTarget>,
+    /// Runtime fields copied directly into command attributes.
+    #[serde(default)]
+    attribute_sources: Vec<RouterAttributeSource>,
+}
+
+impl CommandManifest {
+    /// Parse and validate either supported bootstrap representation.
+    fn parse(&self) -> Result<RouterCommand> {
+        match self {
+            Self::Command(command) => parse_router_command(command),
+            Self::Structured(step) => {
+                let mut command = parse_router_command(&step.command)?;
+                for (key, value) in &step.attributes {
+                    if key.is_empty() || command.attributes.iter().any(|attribute| &attribute.key == key) {
+                        return Err(Error::Config(format!(
+                            "{}: empty or duplicate structured attribute",
+                            command.command
+                        )));
+                    }
+                    command = command.with_attribute(key, value);
+                }
+                if let Some(target) = &step.target {
+                    target.validate(&command.command)?;
+                    command = command.with_target(target.clone());
+                }
+                for source in &step.attribute_sources {
+                    command = command.with_attribute_source(source.clone());
+                }
+                command.validate_attribute_sources()?;
+                if let Some(expectation) = &step.expect {
+                    expectation.validate(&command.command)?;
+                    command = command.with_expectation(expectation.clone());
+                }
+                if let Some(sample) = step.sample {
+                    sample.validate(&command.command)?;
+                    command = command.with_sample(sample);
+                }
+                Ok(command)
+            }
+        }
     }
 }
 
@@ -122,12 +243,12 @@ struct LinkManifest {
 
 impl LinkManifest {
     /// Convert the TOML shape into a typed Ethernet link.
-    fn try_into_ethernet_link(self, devices: &[MikrotikDConf]) -> Result<EthernetLink> {
+    fn try_into_ethernet_link(self, devices: &[MikrotikDConfig]) -> Result<EthernetLink> {
         let a = parse_endpoint(&self.a)?;
         let b = parse_endpoint(&self.b)?;
         let a_device = find_device(devices, a.device)?;
         let b_device = find_device(devices, b.device)?;
-        Ok(EthernetLink::create(a_device, a.interface, b_device, b.interface))
+        Ok(EthernetLink::new(a_device, a.interface, b_device, b.interface))
     }
 }
 
@@ -143,6 +264,21 @@ struct Endpoint<'a> {
 /// Default device memory in MiB.
 const fn default_memory_mib() -> u16 {
     crate::DEFAULT_MEMORY_MIB
+}
+
+/// Preserve existing scenario NIC allocation unless extra owned ports are requested.
+const fn default_isolated_ethernet_ports() -> u8 {
+    crate::DEFAULT_ISOLATED_ETHERNET_PORTS
+}
+
+/// Ordinary scenarios retain only the CHR boot overlay.
+fn default_owned_disks() -> Vec<OwnedDiskSize> {
+    crate::DEFAULT_OWNED_DISKS.to_vec()
+}
+
+/// Preserve the established layout for manifests that omit the controller.
+const fn default_owned_disk_bus() -> OwnedDiskBus {
+    crate::DEFAULT_OWNED_DISK_BUS
 }
 
 /// Default device CPU count.
@@ -167,7 +303,7 @@ fn parse_endpoint(value: &str) -> Result<Endpoint<'_>> {
 }
 
 /// Find a named device config.
-fn find_device<'a>(devices: &'a [MikrotikDConf], name: &str) -> Result<&'a MikrotikDConf> {
+fn find_device<'a>(devices: &'a [MikrotikDConfig], name: &str) -> Result<&'a MikrotikDConfig> {
     devices
         .iter()
         .find(|device| device.name == name)
@@ -190,7 +326,7 @@ fn parse_router_command(value: &str) -> Result<RouterCommand> {
     for part in parts {
         let (key, value) = part
             .split_once('=')
-            .map_or_else(|| (part, None), |(key, value)| (key, Some(value)));
+            .map_or((part, None), |(key, value)| (key, Some(value)));
         if key.is_empty() {
             return Err(Error::Config(format!(
                 "bootstrap command `{command}` has an empty attribute key"
@@ -229,6 +365,47 @@ mod tests {
     }
 
     #[test]
+    fn manifest_preserves_requested_isolated_port_count() {
+        let scenario =
+            parse_scenario_conf("name = 'owned'\n[[routers]]\nname = 'owned'\nisolated_ethernet_ports = 2\n").unwrap();
+        assert_eq!(scenario.devices[0].isolated_ethernet_ports, 2);
+    }
+
+    #[test]
+    fn manifest_accepts_only_bounded_owned_disk_capacities() {
+        let manifest = "name = 'owned'\n[[routers]]\nname = 'owned'\nowned_disks_mib = [64, 1024]\n";
+        let scenario = parse_scenario_conf(manifest).unwrap();
+        assert_eq!(
+            scenario.devices[0]
+                .owned_disks
+                .iter()
+                .map(|size| size.size_mib())
+                .collect::<Vec<_>>(),
+            [64, 1024]
+        );
+        for invalid in ["0", "63", "1025"] {
+            assert!(parse_scenario_conf(&manifest.replace("64, 1024", invalid)).is_err());
+        }
+        let scenario = parse_scenario_conf(&manifest.replace("owned_disks_mib = [64, 1024]", "")).unwrap();
+        assert!(scenario.devices[0].owned_disks.is_empty());
+    }
+
+    #[test]
+    fn manifest_selects_only_known_owned_media_controllers() {
+        let manifest = "name = 'owned'\n[[routers]]\nname = 'owned'\nowned_disks_mib = [64, 96]\n";
+        assert_eq!(
+            parse_scenario_conf(manifest).unwrap().devices[0].owned_disk_bus,
+            OwnedDiskBus::Sata
+        );
+        let nvme = format!("{manifest}owned_disk_bus = 'nvme'\n");
+        assert_eq!(
+            parse_scenario_conf(&nvme).unwrap().devices[0].owned_disk_bus,
+            OwnedDiskBus::Nvme
+        );
+        assert!(parse_scenario_conf(&nvme.replace("'nvme'", "'unknown'")).is_err());
+    }
+
+    #[test]
     fn manifest_uses_code_configuration_defaults() {
         let scenario = parse_scenario_conf(
             r#"
@@ -244,6 +421,99 @@ name = "R01"
         assert_eq!(scenario.devices[0].version, crate::DEFAULT_ROUTEROS_VERSION);
         assert_eq!(scenario.devices[0].memory_mib, crate::DEFAULT_MEMORY_MIB);
         assert_eq!(scenario.devices[0].cpus, crate::DEFAULT_CPUS);
+        assert_eq!(
+            scenario.devices[0].isolated_ethernet_ports,
+            crate::DEFAULT_ISOLATED_ETHERNET_PORTS
+        );
+        assert_eq!(
+            scenario.devices[0].traffic_generation,
+            TrafficGenerationActivation::Preserve
+        );
+        let enabled =
+            parse_scenario_conf("name = 'activation'\n[[routers]]\nname = 'owned'\nactivate_traffic_generation = true")
+                .unwrap();
+        assert_eq!(
+            enabled.devices[0].traffic_generation,
+            TrafficGenerationActivation::Enable
+        );
+    }
+
+    #[test]
+    fn profiles_expand_in_declared_order_before_router_commands() {
+        let scenario = parse_scenario_conf(
+            r#"
+name = "profiles"
+[bootstrap_profiles]
+base = ["/interface/bridge/add name=audit"]
+address = ["/ip/address/add address=192.0.2.1/24 interface=audit"]
+[[routers]]
+name = "R01"
+profiles = ["base", "address"]
+bootstrap = ["/system/identity/set name=R01"]
+[[routers]]
+name = "R02"
+profiles = ["base"]
+"#,
+        )
+        .unwrap();
+        let commands = &scenario.devices[0].bootstrap;
+        assert_eq!(commands.len(), 3);
+        assert_eq!(commands[0].command, "/interface/bridge/add");
+        assert_eq!(commands[1].command, "/ip/address/add");
+        assert_eq!(commands[2].command, "/system/identity/set");
+        assert_eq!(scenario.devices[1].bootstrap.len(), 1);
+        assert_eq!(scenario.devices[1].bootstrap[0], commands[0]);
+    }
+
+    #[test]
+    fn profile_errors_identify_the_router_and_profile() {
+        for definition in ["", "[bootstrap_profiles]\nmissing = [\"invalid\"]\n"] {
+            let error = parse_scenario_conf(&format!(
+                "name = \"profiles\"\n{definition}[[routers]]\nname = \"R01\"\nprofiles = [\"missing\"]\n"
+            ))
+            .unwrap_err()
+            .to_string();
+            assert!(error.contains("R01"));
+            assert!(error.contains("missing"));
+        }
+    }
+
+    #[test]
+    fn checked_profile_commands_preserve_expectations_and_reject_invalid_assertions() {
+        let manifest = r#"
+name = "checked"
+[bootstrap_profiles]
+checks = [
+  "/interface/bridge/add name=fixture",
+  { command = "/interface/bridge/print", expect = { select = { name = "fixture" }, count = 1, fields = [".id"], values = { disabled = "false" } } },
+]
+[[routers]]
+name = "R01"
+profiles = ["checks"]
+"#;
+        let scenario = parse_scenario_conf(manifest).unwrap();
+        assert!(scenario.devices[0].bootstrap[0].expectation.is_none());
+        let expectation = scenario.devices[0].bootstrap[1].expectation.as_ref().unwrap();
+        assert_eq!(expectation.count, 1);
+        assert_eq!(expectation.select["name"], "fixture");
+        assert_eq!(expectation.values["disabled"], "false");
+        assert!(parse_scenario_conf(&manifest.replace("count = 1", "count = 0")).is_err());
+        assert!(parse_scenario_conf(&manifest.replace("count = 1", "unknown = 1")).is_err());
+    }
+
+    #[test]
+    fn structured_attributes_preserve_spaces_and_reject_duplicates() {
+        let manifest = r#"
+name = "script"
+[[routers]]
+name = "R01"
+bootstrap = [{ command = "/system/script/add name=fixture", attributes = { source = ":delay 100ms" } }]
+"#;
+        let scenario = parse_scenario_conf(manifest).unwrap();
+        let command = &scenario.devices[0].bootstrap[0];
+        assert_eq!(command.attributes[1].value.as_deref(), Some(":delay 100ms"));
+        assert!(command.expectation.is_none());
+        assert!(parse_scenario_conf(&manifest.replace("source =", "name =")).is_err());
     }
 
     #[test]
@@ -279,7 +549,7 @@ version = "1.2.3"
 
     #[test]
     fn endpoint_and_bootstrap_parsers_reject_malformed_input() {
-        let devices = [MikrotikDConf::new("R01")];
+        let devices = [MikrotikDConfig::new("R01")];
         assert!(parse_endpoint("R01").is_err());
         assert!(parse_endpoint("R01:not-an-interface").is_err());
         assert!(find_device(&devices, "missing").is_err());
@@ -303,5 +573,29 @@ version = "1.2.3"
         ] {
             assert!(parse_scenario_conf(manifest).is_err());
         }
+    }
+    #[test]
+    fn runtime_attribute_sources_parse_without_embedding_generated_credentials() {
+        let input = r#"
+name = "runtime-source"
+[[routers]]
+name = "fixture"
+bootstrap = [{ command = "/certificate/add-scep template=audit-otp-client", attribute_sources = [{ argument = "challenge-password", command = "/certificate/scep-server/otp/print", select = { used = "false" }, field = "password" }] }]
+"#;
+        let config = parse_scenario_conf(input).unwrap();
+        let command = &config.devices[0].bootstrap[0];
+        assert_eq!(command.attribute_sources.len(), 1);
+        assert_eq!(command.attribute_sources[0].argument, "challenge-password");
+        assert!(
+            !command
+                .attributes
+                .iter()
+                .any(|attribute| attribute.key == "challenge-password")
+        );
+        let duplicate = input.replace(
+            "template=audit-otp-client",
+            "template=audit-otp-client challenge-password=fixed",
+        );
+        assert!(parse_scenario_conf(&duplicate).is_err());
     }
 }

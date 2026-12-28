@@ -1,0 +1,43 @@
+# Owned IKEv2 peers; all routed and protected addresses stay on the private virtual link.
+name = "ipsec-peers"
+allow_software_emulation = true
+
+[bootstrap_profiles]
+
+ipsec_common = [
+    "/interface/bridge/add name=audit-ipsec-loopback protocol-mode=none",
+    "/ip/ipsec/profile/add name=audit-live-ipsec enc-algorithm=aes-128 hash-algorithm=sha256 dh-group=modp2048",
+    "/ip/ipsec/proposal/add name=audit-live-ipsec enc-algorithms=aes-128-cbc auth-algorithms=sha256 pfs-group=modp2048",
+]
+
+[[routers]]
+name = "peer-client"
+version = "7.24.5"
+profiles = ["ipsec_common"]
+
+bootstrap = [
+    "/ip/address/add address=192.0.2.1/30 interface=ether2",
+    "/ip/address/add address=198.18.77.1/32 interface=audit-ipsec-loopback",
+    "/ip/route/add dst-address=198.18.77.2/32 gateway=192.0.2.2",
+    "/ip/ipsec/peer/add name=audit-live-ipsec address=192.0.2.2/32 local-address=192.0.2.1 exchange-mode=ike2 profile=audit-live-ipsec passive=no",
+    "/ip/ipsec/identity/add peer=audit-live-ipsec auth-method=pre-shared-key secret=owned-ipsec-fixture",
+    "/ip/ipsec/policy/add src-address=198.18.77.1/32 dst-address=198.18.77.2/32 tunnel=yes action=encrypt proposal=audit-live-ipsec peer=audit-live-ipsec comment=audit-live-ipsec",
+]
+
+[[routers]]
+name = "peer-server"
+version = "7.24.5"
+profiles = ["ipsec_common"]
+
+bootstrap = [
+    "/ip/address/add address=192.0.2.2/30 interface=ether2",
+    "/ip/address/add address=198.18.77.2/32 interface=audit-ipsec-loopback",
+    "/ip/route/add dst-address=198.18.77.1/32 gateway=192.0.2.1",
+    "/ip/ipsec/peer/add name=audit-live-ipsec address=192.0.2.1/32 local-address=192.0.2.2 exchange-mode=ike2 profile=audit-live-ipsec passive=yes",
+    "/ip/ipsec/identity/add peer=audit-live-ipsec auth-method=pre-shared-key secret=owned-ipsec-fixture",
+    "/ip/ipsec/policy/add src-address=198.18.77.2/32 dst-address=198.18.77.1/32 tunnel=yes action=encrypt proposal=audit-live-ipsec peer=audit-live-ipsec comment=audit-live-ipsec",
+]
+
+[[links]]
+a = "peer-client:ether2"
+b = "peer-server:ether2"

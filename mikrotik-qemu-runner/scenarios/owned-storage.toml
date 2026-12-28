@@ -1,0 +1,10 @@
+# Fresh blank media only; the focused auditor verifies ownership before formatting.
+name = "owned-storage"
+allow_software_emulation = true
+
+[[routers]]
+name = "owned-storage"
+version = "7.24.5"
+
+# Distinct capacities identify legacy API rows that do not expose disk serials.
+owned_disks_mib = [64, 96]

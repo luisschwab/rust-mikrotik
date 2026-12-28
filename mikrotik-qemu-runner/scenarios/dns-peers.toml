@@ -1,0 +1,22 @@
+name = "dns-peers"
+allow_software_emulation = true
+
+[[routers]]
+name = "peer-client"
+version = "7.24.5"
+
+bootstrap = [
+    "/ip/address/add address=192.0.2.1/30 interface=ether2",
+]
+
+[[routers]]
+name = "peer-server"
+version = "7.24.5"
+
+bootstrap = [
+    "/ip/address/add address=192.0.2.2/30 interface=ether2",
+]
+
+[[links]]
+a = "peer-client:ether2"
+b = "peer-server:ether2"

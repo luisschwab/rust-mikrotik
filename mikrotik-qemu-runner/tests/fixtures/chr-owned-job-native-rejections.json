@@ -1,0 +1,621 @@
+[
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*9"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*B"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*5",
+        ".nextid": "*9",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*9",
+        ".nextid": "*B",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*B",
+        ".nextid": "*C",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*C",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*5",
+        "started": "2026-10-07 09:03:40",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/comment",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*5",
+        ".nextid": "*9",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*9",
+        ".nextid": "*B",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*B",
+        ".nextid": "*F",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*F",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*5",
+        "started": "2026-10-07 09:03:40",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*5",
+        ".nextid": "*9",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*9",
+        ".nextid": "*B",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*B",
+        ".nextid": "*11",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*11",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*5",
+        "started": "2026-10-07 09:03:40",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*5",
+        ".nextid": "*9",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*9",
+        ".nextid": "*B",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*B",
+        ".nextid": "*13",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*13",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*5",
+        "started": "2026-10-07 09:03:40",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/get",
+    "rows": [],
+    "completion": {
+      "ret": "admin"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*5",
+        ".nextid": "*B",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*B",
+        ".nextid": "*16",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      },
+      {
+        ".id": "*16",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*5",
+        "started": "2026-10-07 09:03:40",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/get",
+    "rows": [],
+    "completion": {
+      "ret": "admin"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*5",
+        ".nextid": "*1A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "started": "2026-10-07 09:03:39",
+        "trace": "api:admin@10.64.1.2",
+        "type": "api-login"
+      },
+      {
+        ".id": "*1A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "parent": "*5",
+        "started": "2026-10-07 09:03:40",
+        "trace": "api:admin@10.64.1.2",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*10"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*12"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*B",
+        ".nextid": "*10",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:18",
+        "type": "api-login"
+      },
+      {
+        ".id": "*10",
+        ".nextid": "*12",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*12",
+        ".nextid": "*13",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*13",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*B",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/comment",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*B",
+        ".nextid": "*10",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:18",
+        "type": "api-login"
+      },
+      {
+        ".id": "*10",
+        ".nextid": "*12",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*12",
+        ".nextid": "*16",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*16",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*B",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/set",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*B",
+        ".nextid": "*10",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:18",
+        "type": "api-login"
+      },
+      {
+        ".id": "*10",
+        ".nextid": "*12",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*12",
+        ".nextid": "*18",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*18",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*B",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*B",
+        ".nextid": "*10",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:18",
+        "type": "api-login"
+      },
+      {
+        ".id": "*10",
+        ".nextid": "*12",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*12",
+        ".nextid": "*1A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*1A",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*B",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/get",
+    "rows": [],
+    "completion": {
+      "ret": "admin"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*B",
+        ".nextid": "*12",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:18",
+        "type": "api-login"
+      },
+      {
+        ".id": "*12",
+        ".nextid": "*1D",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      },
+      {
+        ".id": "*1D",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*B",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/get",
+    "rows": [],
+    "completion": {
+      "ret": "admin"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/system/script/job/print",
+    "rows": [
+      {
+        ".id": "*B",
+        ".nextid": "*21",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "started": "oct/07/2026 09:02:18",
+        "type": "api-login"
+      },
+      {
+        ".id": "*21",
+        "owner": "admin",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp",
+        "parent": "*B",
+        "started": "oct/07/2026 09:02:19",
+        "type": "command"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  }
+]

@@ -1,0 +1,9 @@
+name = "coverage-owned"
+allow_software_emulation = true
+
+[[routers]]
+name = "owned"
+version = "7.24.5"
+memory_mib = 384
+cpus = 1
+isolated_ethernet_ports = 2

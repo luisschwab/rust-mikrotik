@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! CHR image cache, HTTP download, validation, and archive extraction.
 
 use std::fs;
@@ -173,7 +175,7 @@ fn try_download_chr_archive(
         Err(source) if source.kind() == io::ErrorKind::NotFound => 0,
         Err(source) => return Err(Error::io("inspect partial CHR archive", partial, source)),
     };
-    let mut request = Request::new(Method::Get, url).with_timeout(timeout.as_secs());
+    let mut request = Request::new(Method::Get, url).with_timeout(timeout);
     if resume_from > 0 {
         request = request.with_header("Range", format!("bytes={resume_from}-"));
     }
@@ -216,12 +218,12 @@ fn try_download_chr_archive(
     progress.finish();
     let actual_len = downloaded.saturating_add(response_len);
 
-    if let Some(expected_len) = expected_len {
-        if actual_len != expected_len {
-            return Err(Error::Tool(format!(
-                "downloaded {actual_len} byte(s) from {url}, expected {expected_len}"
-            )));
-        }
+    if let Some(expected_len) = expected_len
+        && actual_len != expected_len
+    {
+        return Err(Error::Tool(format!(
+            "downloaded {actual_len} byte(s) from {url}, expected {expected_len}"
+        )));
     }
 
     validate_chr_archive(partial, archive_member)?;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Scenario configuration and lifecycle.
 
 use core::fmt;
@@ -11,7 +13,7 @@ use mikrotik_types::target::DeviceTarget;
 use crate::DEFAULT_ALLOW_SOFTWARE_EMULATION;
 use crate::Error;
 use crate::MikrotikD;
-use crate::MikrotikDConf;
+use crate::MikrotikDConfig;
 use crate::Result;
 use crate::RuntimeSocketDir;
 use crate::manifest;
@@ -74,10 +76,10 @@ pub struct EthernetLink {
 impl EthernetLink {
     /// Build a point-to-point Ethernet link between two configured `MikrotikD`s.
     #[must_use]
-    pub fn create(
-        a_device: &MikrotikDConf,
+    pub fn new(
+        a_device: &MikrotikDConfig,
         a_interface: EthernetInterface,
-        b_device: &MikrotikDConf,
+        b_device: &MikrotikDConfig,
         b_interface: EthernetInterface,
     ) -> Self {
         Self {
@@ -104,18 +106,18 @@ pub(crate) struct EthernetEndpoint {
 
 /// Configuration for a code-built scenario.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ScenarioConf {
+pub struct ScenarioConfig {
     /// Human-readable scenario name.
     pub name: String,
     /// Allow software QEMU emulation when hardware acceleration is unavailable.
     pub allow_software_emulation: bool,
     /// Devices in deterministic startup order.
-    pub devices: Vec<MikrotikDConf>,
+    pub devices: Vec<MikrotikDConfig>,
     /// Point-to-point Ethernet links.
     pub links: Vec<EthernetLink>,
 }
 
-impl ScenarioConf {
+impl ScenarioConfig {
     /// Build an empty scenario config.
     #[must_use]
     pub fn new(name: impl Into<String>) -> Self {
@@ -154,7 +156,7 @@ impl ScenarioConf {
 
     /// Add one `MikrotikD` config.
     #[must_use]
-    pub fn with_device(mut self, device: &MikrotikDConf) -> Self {
+    pub fn with_device(mut self, device: &MikrotikDConfig) -> Self {
         self.devices.push(device.clone());
         self
     }
@@ -167,9 +169,9 @@ impl ScenarioConf {
     }
 }
 
-impl Default for ScenarioConf {
+impl Default for ScenarioConfig {
     fn default() -> Self {
-        Self::new("scenario").with_device(&MikrotikDConf::default())
+        Self::new("scenario").with_device(&MikrotikDConfig::default())
     }
 }
 
@@ -187,28 +189,6 @@ pub struct Scenario {
 }
 
 impl Scenario {
-    /// Spawn a scenario with a default [`ScenarioConf`] and wait for router API readiness.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if configuration is invalid, required host tools are
-    /// unavailable, image preparation fails, QEMU cannot start, bootstrap
-    /// fails, or an API does not become ready.
-    pub async fn new() -> Result<Self> {
-        Self::new_with_conf(&ScenarioConf::default()).await
-    }
-
-    /// Spawn a scenario with a custom [`ScenarioConf`] and wait for router API readiness.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if configuration is invalid, required host tools are
-    /// unavailable, image preparation fails, QEMU cannot start, bootstrap
-    /// fails, or an API does not become ready.
-    pub async fn new_with_conf(config: &ScenarioConf) -> Result<Self> {
-        Self::spawn(config).await
-    }
-
     /// Spawn a code-built scenario and wait for router API readiness.
     ///
     /// # Errors
@@ -216,7 +196,7 @@ impl Scenario {
     /// Returns an error if configuration is invalid, required host tools are
     /// unavailable, image preparation fails, QEMU cannot start, bootstrap
     /// fails, or an API does not become ready.
-    pub async fn spawn(config: &ScenarioConf) -> Result<Self> {
+    pub async fn spawn(config: &ScenarioConfig) -> Result<Self> {
         let spawned = spawn_mikrotikds(
             &config.name,
             config.allow_software_emulation,
@@ -248,6 +228,12 @@ impl Scenario {
     #[must_use]
     pub fn device(&self, name: &str) -> Option<&MikrotikD> {
         self.devices.iter().find(|device| device.name() == name)
+    }
+
+    /// Borrow an owned guest by name for process-state checks or explicit shutdown.
+    #[must_use]
+    pub fn device_mut(&mut self, name: &str) -> Option<&mut MikrotikD> {
+        self.devices.iter_mut().find(|device| device.name() == name)
     }
 
     /// Return all crawler targets in configuration order.
@@ -300,9 +286,9 @@ mod tests {
 
     #[test]
     fn ethernet_links_capture_both_named_endpoints() {
-        let a = MikrotikDConf::new("R01");
-        let b = MikrotikDConf::new("R02");
-        let link = EthernetLink::create(
+        let a = MikrotikDConfig::new("R01");
+        let b = MikrotikDConfig::new("R02");
+        let link = EthernetLink::new(
             &a,
             EthernetInterface::new(2).unwrap(),
             &b,
@@ -316,15 +302,15 @@ mod tests {
 
     #[test]
     fn scenario_configuration_builders_preserve_order_and_options() {
-        let a = MikrotikDConf::new("R01");
-        let b = MikrotikDConf::new("R02");
-        let link = EthernetLink::create(
+        let a = MikrotikDConfig::new("R01");
+        let b = MikrotikDConfig::new("R02");
+        let link = EthernetLink::new(
             &a,
             EthernetInterface::new(2).unwrap(),
             &b,
             EthernetInterface::new(2).unwrap(),
         );
-        let config = ScenarioConf::new("two")
+        let config = ScenarioConfig::new("two")
             .with_software_emulation(false)
             .with_device(&a)
             .with_device(&b)
@@ -334,7 +320,7 @@ mod tests {
         assert_eq!(config.devices, [a, b]);
         assert_eq!(config.links, [link]);
 
-        let default = ScenarioConf::default();
+        let default = ScenarioConfig::default();
         assert_eq!(default.name, "scenario");
         assert_eq!(default.devices.len(), 1);
     }
@@ -356,6 +342,7 @@ mod tests {
             assert_eq!(scenario.name(), "empty");
             assert!(scenario.devices().is_empty());
             assert!(scenario.device("missing").is_none());
+            assert!(scenario.device_mut("missing").is_none());
             assert!(scenario.targets().is_empty());
             assert_eq!(scenario.run_dir(), Path::new("run"));
             scenario.shutdown();
@@ -364,9 +351,8 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn spawn_wrappers_reject_invalid_configuration_before_preparing_qemu() {
-        let invalid = ScenarioConf::new("empty");
-        assert!(Scenario::new_with_conf(&invalid).await.is_err());
+    async fn spawn_rejects_invalid_configuration_before_preparing_qemu() {
+        let invalid = ScenarioConfig::new("empty");
         assert!(Scenario::spawn(&invalid).await.is_err());
     }
 }

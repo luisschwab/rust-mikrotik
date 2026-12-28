@@ -1,0 +1,81 @@
+# Use with examples/audit_qkd_tls: guests run sequentially, one owned KME each.
+name = "qkd-tls"
+allow_software_emulation = true
+
+[[routers]]
+name = "QKD-7-21-4"
+version = "7.21.4"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-21-5"
+version = "7.21.5"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-22-1"
+version = "7.22.1"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-22-2"
+version = "7.22.2"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-22-3"
+version = "7.22.3"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23"
+version = "7.23"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23-1"
+version = "7.23.1"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23-2"
+version = "7.23.2"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23-3"
+version = "7.23.3"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23-4"
+version = "7.23.4"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23-5"
+version = "7.23.5"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23-7"
+version = "7.23.7"
+memory_mib = 768
+cpus = 1
+
+[[routers]]
+name = "QKD-7-23-8"
+version = "7.23.8"
+memory_mib = 768
+cpus = 1

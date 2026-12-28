@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Serde helpers for raw `RouterOS` API rows.
 
 use alloc::borrow::ToOwned;
@@ -16,6 +18,9 @@ use serde_json::from_value;
 use serde_json::to_value;
 
 use crate::row::Row;
+
+mod binary;
+pub use binary::deserialize_binary_with_ignored;
 
 /// Deserialize one raw `RouterOS` row into a typed endpoint response.
 ///
@@ -67,6 +72,27 @@ where
         .transpose()
 }
 
+/// Deserialize a typed property whose explicit empty wire value means absent.
+///
+/// Use only for fields observed to have that meaning, such as a `WireGuard`
+/// peer's current endpoint before its first handshake. Ordinary text fields
+/// continue to preserve their explicit empty values through [`optional_from_str`].
+///
+/// # Errors
+///
+/// Returns an error for incompatible scalar types or invalid nonempty values.
+pub fn optional_empty_from_str<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: FromStr,
+    T::Err: fmt::Display,
+{
+    Option::<StringOrPrimitive>::deserialize(deserializer)?
+        .filter(|value| !matches!(value, StringOrPrimitive::String(text) if text.is_empty()))
+        .map(|value| value.into_string().parse().map_err(D::Error::custom))
+        .transpose()
+}
+
 /// String-like scalar accepted from both raw `RouterOS` rows and serialized typed snapshots.
 #[derive(Deserialize)]
 #[serde(untagged)]
@@ -106,6 +132,49 @@ where
     let value = Option::<StringOrBool>::deserialize(deserializer)?;
 
     value.map(StringOrBool::into_bool).transpose().map_err(D::Error::custom)
+}
+
+/// Deserialize a boolean whose explicit empty wire value means unconfigured.
+///
+/// Apply this only to fields observed to use that spelling, such as raw packet
+/// templates' UDP checksum setting. Ordinary booleans and presence flags keep
+/// their separate semantics. Typed snapshot booleans remain accepted.
+///
+/// # Errors
+///
+/// Returns an error for nonempty values other than accepted boolean spellings.
+pub fn optional_empty_bool<'de, D>(deserializer: D) -> Result<Option<bool>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    Option::<StringOrBool>::deserialize(deserializer)?
+        .filter(|value| !matches!(value, StringOrBool::String(text) if text.is_empty()))
+        .map(StringOrBool::into_bool)
+        .transpose()
+        .map_err(D::Error::custom)
+}
+
+/// Deserialize a boolean property whose explicit empty wire value denotes presence.
+///
+/// Use this only for presence flags such as OSPF `passive`. Ordinary boolean
+/// properties must continue to reject empty strings through [`optional_bool`].
+/// Missing or null properties remain `None`; typed snapshots retain booleans.
+///
+/// # Errors
+///
+/// Returns an error for values other than an empty string or accepted boolean spellings.
+pub fn optional_presence_bool<'de, D>(deserializer: D) -> Result<Option<bool>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let value = Option::<StringOrBool>::deserialize(deserializer)?;
+    value
+        .map(|value| match value {
+            StringOrBool::String(ref text) if text.is_empty() => Ok(true),
+            value => value.into_bool(),
+        })
+        .transpose()
+        .map_err(D::Error::custom)
 }
 
 /// Boolean accepted from raw `RouterOS` strings and serialized typed snapshots.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Shared parsing and address-arithmetic helpers.
 
 use alloc::vec::Vec;

@@ -112,12 +112,18 @@ async fn exercise(client: &Client, router: &str, before: &[LogEntry], id: &str) 
                 row.message.as_deref() == Some(&expected)
                     && row.topics.iter().any(|topic| topic == severity)
                     && row.topics.iter().any(|topic| topic == "script")
-            }) || !before.iter().all(|row| rows.contains(row))
-            {
+            }) {
                 return Err(assertion(
                     router,
                     command,
-                    "public message or severity is absent, or preexisting logs were lost",
+                    "public message or script severity is absent",
+                ));
+            }
+            if !before.iter().all(|row| rows.contains(row)) {
+                return Err(assertion(
+                    router,
+                    command,
+                    "preexisting log entries changed or were lost",
                 ));
             }
         }

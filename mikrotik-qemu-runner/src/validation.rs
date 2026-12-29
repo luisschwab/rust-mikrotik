@@ -29,40 +29,31 @@ pub(super) fn validate_scenario(config: &ScenarioConfig) -> Result<()> {
             return Err(Error::Config(format!("duplicate router `{}`", router.name)));
         }
     }
-    if !config.links.is_empty() && config.devices.iter().any(|router| router.isolated_ethernet_ports > 0) {
-        return Err(Error::Config(
-            "isolated Ethernet ports require a scenario without links to preserve NIC ordering".into(),
-        ));
-    }
     for link in &config.links {
         validate_link_endpoint(&link.a)?;
         validate_link_endpoint(&link.b)?;
         for endpoint in [&link.a, &link.b] {
-            if config.devices.iter().any(|router| {
-                router.name == endpoint.router
-                    && owned_disks::overlaps_link_interface(
-                        router.owned_disks.len(),
-                        endpoint.interface.index(),
-                        router.owned_disk_bus,
-                    )
-            }) {
+            let router = config
+                .devices
+                .iter()
+                .find(|router| router.name == endpoint.router)
+                .ok_or_else(|| Error::Config(format!("link references unknown router `{}`", endpoint.router)))?;
+            if router.isolated_ethernet_ports > 0 {
+                return Err(Error::Config(format!(
+                    "router `{}` cannot mix isolated Ethernet ports and links because both allocate NICs after ether1",
+                    router.name
+                )));
+            }
+            if owned_disks::overlaps_link_interface(
+                router.owned_disks.len(),
+                endpoint.interface.index(),
+                router.owned_disk_bus,
+            ) {
                 return Err(Error::Config(format!(
                     "router `{}` interface {} overlaps an owned disk PCI slot",
                     endpoint.router, endpoint.interface
                 )));
             }
-        }
-        if !names.contains(&link.a.router) {
-            return Err(Error::Config(format!(
-                "link references unknown router `{}`",
-                link.a.router
-            )));
-        }
-        if !names.contains(&link.b.router) {
-            return Err(Error::Config(format!(
-                "link references unknown router `{}`",
-                link.b.router
-            )));
         }
         if link.a.router == link.b.router {
             return Err(Error::Config(format!(

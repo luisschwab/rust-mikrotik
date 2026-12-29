@@ -223,10 +223,35 @@ fn isolated_virtual_ports_are_bounded_and_cannot_overlap_link_nics() {
     assert!(validate_scenario(&isolated).is_ok());
     let peer = MikrotikDConfig::new("peer");
     let interface = EthernetInterface::new(2).unwrap();
+    let other = MikrotikDConfig::new("other");
+    let separate = isolated
+        .clone()
+        .with_device(&peer)
+        .with_device(&other)
+        .with_ethernet_link(EthernetLink::new(&other, interface, &peer, interface));
+    validate_scenario(&separate).unwrap();
     let mixed = isolated
         .with_device(&peer)
         .with_ethernet_link(EthernetLink::new(&router, interface, &peer, interface));
     assert!(validate_scenario(&mixed).is_err());
+}
+
+#[test]
+fn version_stress_profiles_have_ether2_on_every_router() {
+    let scenario = ScenarioConfig::parse(include_str!("../scenarios/version-stress-test.toml")).unwrap();
+    validate_scenario(&scenario).unwrap();
+    for router in &scenario.devices {
+        let linked = scenario
+            .links
+            .iter()
+            .flat_map(|link| [&link.a, &link.b])
+            .any(|endpoint| endpoint.router == router.name && endpoint.interface.index() == 2);
+        assert!(
+            linked || router.isolated_ethernet_ports() > 0,
+            "{} has no ether2",
+            router.name
+        );
+    }
 }
 
 #[test]

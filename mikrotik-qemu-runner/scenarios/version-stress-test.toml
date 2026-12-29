@@ -114,6 +114,8 @@ firewall_fields_common = [
     { command = "/ip/firewall/filter/print", expect = { select = { comment = "audit-field-orphan" }, count = 1, fields = [".id", "in-interface"], values = { disabled = "true", invalid = "false", action = "accept" } } },
 ]
 
+# Finish bandwidth tests and diagnostics before seeding v6 pools. On 6.49.21
+# and 6.49.23, pools created before these long-running steps can disappear.
 v6_dude = [
     # Start Dude before seeding RouterOS 6 configuration: activating it after
     # shared fixtures can clear existing IP pools on 6.49.22 CHR.
@@ -172,7 +174,10 @@ common = [
     # System, logging, scripting, users, and management services.
     { command = "/system/identity/get", attributes = { "value-name" = "name" }, expect = { count = 1, fields = ["ret"] } },
     "/system/note/set note=version-schema-audit show-at-login=no",
-    "/system/logging/action/add name=auditmemory target=memory memory-lines=200",
+    # Preserve earlier entries when the logging checks append markers after bootstrap.
+    # Both the default and the extra info buffer receive these messages.
+    "/system/logging/action/set numbers=memory memory-lines=4096",
+    "/system/logging/action/add name=auditmemory target=memory memory-lines=4096",
     "/system/logging/add topics=info action=auditmemory prefix=audit",
     { command = "/system/script/add name=audit-script policy=read,write,test", attributes = { source = ":delay 100ms" } },
     "/system/script/export file=audit-scripts",
@@ -344,6 +349,8 @@ network_common = [
     "/radius/incoming/set accept=no port=3799",
 ]
 
+# On v6, finish certificate enrollment before creating the IPsec peer in network_common.
+# Keep network_common next to configured_common, which resolves the peer by name.
 certificates_common = [
     "/certificate/add name=audit-template common-name=audit.invalid key-size=2048 days-valid=30 key-usage=digital-signature,key-encipherment,tls-server",
     "/certificate/add name=audit-ca common-name=ca.audit.invalid key-size=2048 days-valid=30 key-usage=key-cert-sign,crl-sign country=BR organization=Audit unit=QA state=SP locality=Lab",
@@ -2492,23 +2499,23 @@ version = "6.49.19"
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -2541,23 +2548,23 @@ version = "6.49.18"
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -2590,23 +2597,23 @@ version = "6.49.17"
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -2639,23 +2646,23 @@ version = "6.49.16"
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -2688,23 +2695,23 @@ version = "6.49.15"
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -2737,23 +2744,23 @@ version = "6.49.13"
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -2786,23 +2793,23 @@ version = "6.49.10"
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -2827,9 +2834,11 @@ bootstrap = [
     "/ip/route/add dst-address=10.100.14.0/24 gateway=172.16.14.1",
 ]
 
+# Routers outside the linked chain still need ether2 for shared v6 and v7 profiles.
 [[routers]]
 name = "R16"
 version = "7.24.2"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -2882,6 +2891,7 @@ bootstrap = [
 [[routers]]
 name = "R17"
 version = "7.24.1"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -2934,6 +2944,7 @@ bootstrap = [
 [[routers]]
 name = "R18"
 version = "7.24"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -2986,6 +2997,7 @@ bootstrap = [
 [[routers]]
 name = "R19"
 version = "7.23.5"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3039,6 +3051,7 @@ bootstrap = [
 [[routers]]
 name = "R20"
 version = "7.23.4"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3092,6 +3105,7 @@ bootstrap = [
 [[routers]]
 name = "R21"
 version = "7.23.3"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3145,6 +3159,7 @@ bootstrap = [
 [[routers]]
 name = "R22"
 version = "7.23.2"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3198,6 +3213,7 @@ bootstrap = [
 [[routers]]
 name = "R23"
 version = "7.21.5"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3246,26 +3262,27 @@ bootstrap = [
 [[routers]]
 name = "R24"
 version = "6.49.21"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -3283,26 +3300,27 @@ bootstrap = [
 [[routers]]
 name = "R25"
 version = "6.49.20"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -3320,6 +3338,7 @@ bootstrap = [
 [[routers]]
 name = "R26"
 version = "7.24.5"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3373,6 +3392,7 @@ bootstrap = [
 [[routers]]
 name = "R27"
 version = "7.23.7"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3426,26 +3446,27 @@ bootstrap = [
 [[routers]]
 name = "R28"
 version = "6.49.22"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -3463,6 +3484,7 @@ bootstrap = [
 [[routers]]
 name = "R29"
 version = "7.25.3"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3516,6 +3538,7 @@ bootstrap = [
 [[routers]]
 name = "R30"
 version = "7.25.2"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3569,6 +3592,7 @@ bootstrap = [
 [[routers]]
 name = "R31"
 version = "7.25.1"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3622,6 +3646,7 @@ bootstrap = [
 [[routers]]
 name = "R32"
 version = "7.25"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3675,6 +3700,7 @@ bootstrap = [
 [[routers]]
 name = "R33"
 version = "7.24.8"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3728,6 +3754,7 @@ bootstrap = [
 [[routers]]
 name = "R34"
 version = "7.24.7"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3781,6 +3808,7 @@ bootstrap = [
 [[routers]]
 name = "R35"
 version = "7.24.6"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3834,6 +3862,7 @@ bootstrap = [
 [[routers]]
 name = "R36"
 version = "7.23.8"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 activate_traffic_generation = true
 
@@ -3887,26 +3916,27 @@ bootstrap = [
 [[routers]]
 name = "R37"
 version = "6.49.24"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 
 profiles = [
-    "v6_dude",
-    "common",
-    "network_common",
-    "certificates_common",
-    "configured_common",
-    "traffic_templates_common",
-    "firewall_fields_common",
-    "root_execute_common",
     "bandwidth_common",
     "diagnostics_common",
     "diagnostics_upload",
     "diagnostics_service_legacy",
-    "certificate_import_v6",
+    "v6_dude",
+    "common",
+    "certificates_common",
+    "network_common",
+    "configured_common",
+    "traffic_templates_common",
+    "firewall_fields_common",
+    "root_execute_common",
     "v6",
     "v6_legacy_clearing",
     "roundtrip",
     "v6_tail",
+    "certificate_import_v6",
     "ipsec_keys_v6",
     "dhcp_relay_unset_v6",
     "owned_storage_v6",
@@ -3924,9 +3954,9 @@ bootstrap = [
 [[routers]]
 name = "R38"
 version = "6.49.23"
+isolated_ethernet_ports = 1
 owned_disks_mib = [64, 96]
 
-# On 6.49.23, short-lived network rows can disappear during diagnostics and certificate signing.
 profiles = [
     "bandwidth_common",
     "diagnostics_common",

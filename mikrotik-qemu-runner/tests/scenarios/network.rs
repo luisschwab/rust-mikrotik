@@ -3,7 +3,7 @@
 use super::*;
 
 #[test]
-fn v6_dude_initializes_before_shared_pool_fixtures() {
+fn v6_initialization_and_certificate_work_precede_dependent_network_fixtures() {
     let scenario =
         ScenarioConfig::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("scenarios/version-stress-test.toml")).unwrap();
     for device in scenario
@@ -24,11 +24,20 @@ fn v6_dude_initializes_before_shared_pool_fixtures() {
         assert_eq!(readiness.values.get("status").map(String::as_str), Some("running"));
         assert_eq!(readiness.within_seconds, 60);
         assert!(position("/dude/device-type/print") < position("/ip/pool/add"));
-        if device.version.as_str() == "6.49.23" {
-            assert!(position("/tool/bandwidth-test") < position("/ip/proxy/access/add"));
-            assert!(position("/tool/fetch") < position("/ip/pool/add"));
-            assert!(position("/certificate/sign-certificate-request") < position("/ip/ipsec/peer/add"));
-        }
+        let peer_add = position("/ip/ipsec/peer/add");
+        let peer_set = position("/ip/ipsec/peer/set");
+        assert!(
+            position("/certificate/sign-certificate-request") < peer_add,
+            "{}",
+            device.name
+        );
+        assert!(peer_add < peer_set, "{}", device.name);
+        assert!(
+            position("/tool/bandwidth-test") < position("/ip/proxy/access/add"),
+            "{}",
+            device.name
+        );
+        assert!(position("/tool/fetch") < position("/ip/pool/add"), "{}", device.name);
     }
 }
 

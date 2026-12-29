@@ -223,3 +223,31 @@ fn every_version_keeps_certificate_transition_assertions() {
         }
     }
 }
+
+#[test]
+fn stress_log_buffers_have_room_for_bootstrap_and_audit_markers() {
+    let scenario =
+        ScenarioConfig::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("scenarios/version-stress-test.toml")).unwrap();
+    for router in scenario.devices {
+        for (command, key, action) in [
+            ("/system/logging/action/set", "numbers", "memory"),
+            ("/system/logging/action/add", "name", "auditmemory"),
+        ] {
+            let capacity = router
+                .bootstrap
+                .iter()
+                .find(|step| {
+                    step.command == command
+                        && step
+                            .attributes
+                            .iter()
+                            .any(|attr| attr.key == key && attr.value.as_deref() == Some(action))
+                })
+                .and_then(|step| step.attributes.iter().find(|attr| attr.key == "memory-lines"))
+                .and_then(|attr| attr.value.as_deref()?.parse::<usize>().ok())
+                .unwrap();
+            // Budget one entry per bootstrap command and two markers per severity.
+            assert!(capacity >= router.bootstrap.len() + 8, "{}: {action}", router.name);
+        }
+    }
+}

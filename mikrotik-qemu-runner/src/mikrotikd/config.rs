@@ -138,7 +138,7 @@ impl MikrotikDConfig {
         self
     }
 
-    /// Add isolated virtual ports after the management NIC in a scenario without links.
+    /// Add isolated virtual ports after the management NIC on a router without links.
     /// Startup validates the bound against [`MAX_ISOLATED_ETHERNET_PORTS`].
     #[must_use]
     pub const fn with_isolated_ethernet_ports(mut self, count: u8) -> Self {

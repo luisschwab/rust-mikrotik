@@ -57,7 +57,7 @@ pub struct RoutingRoute {
     /// Check gateway reported by `RouterOS`.
     pub check_gateway: Option<GatewayCheck>,
     /// Pref src reported by `RouterOS`.
-    #[serde(deserialize_with = "crate::optional_from_str")]
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     pub pref_src: Option<IpAddr>,
     /// Ospf reported by `RouterOS`.
     #[serde(deserialize_with = "crate::optional_bool")]
@@ -84,7 +84,7 @@ pub struct RoutingRoute {
     #[serde(deserialize_with = "crate::optional_from_str")]
     /// Destination address or destination address matcher.
     pub dst_address: Option<RouteDestination>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     /// Configured gateway value.
     pub gateway: Option<RouteGateway>,
     #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
@@ -136,6 +136,7 @@ pub struct RoutingRoute {
     /// Whether this is a static route.
     pub static_route: Option<bool>,
     /// Route comment.
+    #[serde(deserialize_with = "crate::api::optional_display_text")]
     pub comment: Option<String>,
     /// Internal forwarding-plane pointer exposed for diagnostics.
     #[serde(rename = "debug.fwp-ptr")]

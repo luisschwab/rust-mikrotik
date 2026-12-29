@@ -52,7 +52,7 @@ fn native_blackhole_routes_decode_before_and_after_distance_reset() {
 }
 
 #[test]
-fn empty_blackhole_gateways_do_not_relax_other_gateway_or_boolean_fields() {
+fn empty_route_gateways_preserve_strict_boolean_parsing() {
     let mut row = Row::from([
         ("immediate-gw".into(), String::new()),
         ("blackhole".into(), String::new()),
@@ -67,6 +67,7 @@ fn empty_blackhole_gateways_do_not_relax_other_gateway_or_boolean_fields() {
     row.insert("immediate-gw".into(), "192.0.2.1%ether2".into());
     assert!(strict::<Route>(&row).immediate_gw.is_some());
     row.insert("gateway".into(), String::new());
-    assert!(mikrotik_types::deserialize::<Route>(&row).is_err());
-    assert!(mikrotik_types::deserialize::<RoutingRoute>(&row).is_err());
+    assert!(strict::<Route>(&row).gateway.is_none());
+    assert!(strict::<RoutingRoute>(&row).gateway.is_none());
+    assert!("".parse::<mikrotik_types::primitives::routing::RouteGateway>().is_err());
 }

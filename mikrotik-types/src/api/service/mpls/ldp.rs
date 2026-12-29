@@ -10,7 +10,7 @@ use serde::Serialize;
 
 use crate::RouterOsId;
 use crate::primitives::interface::InterfaceName;
-use crate::primitives::ip::IpPrefix;
+use crate::primitives::ip::IpHostOrPrefix;
 use crate::primitives::system::RouterOsDuration;
 
 /// Response row from `/mpls/ldp/print`.
@@ -102,7 +102,7 @@ pub struct MplsLdpAcceptFilter {
     pub next_id: Option<RouterOsId>,
     /// Matched label prefix.
     #[serde(deserialize_with = "crate::optional_from_str")]
-    pub prefix: Option<IpPrefix>,
+    pub prefix: Option<IpHostOrPrefix>,
     /// Neighbor selector, including the `all` sentinel.
     pub neighbor: Option<String>,
     /// Whether the matched prefix is accepted.
@@ -127,7 +127,7 @@ pub struct MplsLdpAdvertiseFilter {
     pub next_id: Option<RouterOsId>,
     /// Matched label prefix.
     #[serde(deserialize_with = "crate::optional_from_str")]
-    pub prefix: Option<IpPrefix>,
+    pub prefix: Option<IpHostOrPrefix>,
     /// Neighbor selector, including the `all` sentinel.
     pub neighbor: Option<String>,
     /// Whether the matched prefix is advertised.

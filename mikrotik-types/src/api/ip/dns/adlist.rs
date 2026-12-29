@@ -13,6 +13,8 @@ use crate::RouterOsId;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct DnsAdlist {
+    /// Local file supplying the address list.
+    pub file: Option<String>,
     /// Internal `RouterOS` row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

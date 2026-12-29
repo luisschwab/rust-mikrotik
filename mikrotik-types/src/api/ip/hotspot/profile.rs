@@ -17,6 +17,12 @@ use crate::primitives::system::RouterOsDurationOrNone;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct HotspotProfile {
+    /// Default RADIUS domain.
+    pub radius_default_domain: Option<String>,
+    /// RADIUS location identifier.
+    pub radius_location_id: Option<String>,
+    /// RADIUS location name.
+    pub radius_location_name: Option<String>,
     /// Hotspot rate limit in `RouterOS` composite rate-limit syntax.
     pub rate_limit: Option<String>,
     /// Directory overriding the hotspot HTML assets.
@@ -72,6 +78,11 @@ pub struct HotspotProfile {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct HotspotUserProfile {
+    /// Whether the profile shows advertisements.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub advertise: Option<bool>,
+    /// When to open the status page.
+    pub open_status_page: Option<String>,
     /// Firewall address list populated by logged-in clients.
     #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     pub address_list: Option<FirewallAddressListName>,

@@ -8,3 +8,4 @@ mod wire;
 
 pub use device::*;
 pub use switch::*;
+pub use wire::EthernetCounters;

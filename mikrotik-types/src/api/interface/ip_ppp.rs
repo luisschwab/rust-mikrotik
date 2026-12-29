@@ -20,6 +20,12 @@ use crate::primitives::interface::InterfaceName;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct PppIpServerInterface {
+    /// Whether encryption is hardware accelerated.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub hw_crypto: Option<bool>,
+    /// Address reported by the connected client.
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
+    pub client_address: Option<IpAddr>,
     /// Internal static or dynamically allocated row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

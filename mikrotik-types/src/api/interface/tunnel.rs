@@ -62,6 +62,9 @@ pub struct SixToFourInterface {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct IpTunnel {
+    /// Pre-shared key for tunnel encryption.
+    #[serde(skip_serializing)]
+    pub ipsec_secret: Option<crate::primitives::SensitiveString>,
     /// .id reported by `RouterOS`.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

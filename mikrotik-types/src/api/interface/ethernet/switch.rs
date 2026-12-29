@@ -16,6 +16,27 @@ use crate::primitives::interface::InterfaceName;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case", from = "super::wire::EthernetSwitchRow")]
 pub struct EthernetSwitch {
+    /// Frames dropped by custom switch rules.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub custom_drop_packet: Option<u64>,
+    /// Whether layer 3 hardware offloading is enabled.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub l3_hw_offloading: Option<bool>,
+    /// Addresses the switch could not learn.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub not_learned: Option<u64>,
+    /// Whether hardware `QoS` is enabled.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub qos_hw_offloading: Option<bool>,
+    /// Remote port mirroring enabled.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub rspan: Option<bool>,
+    /// Remote mirror egress VLAN.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub rspan_egress_vlan_id: Option<u16>,
+    /// Remote mirror ingress VLAN.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub rspan_ingress_vlan_id: Option<u16>,
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,
@@ -43,6 +64,27 @@ pub struct EthernetSwitch {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case", from = "super::wire::EthernetSwitchPortRow")]
 pub struct EthernetSwitchPort {
+    /// Whether the port allows hardware routing.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub l3_hw_offloading: Option<bool>,
+    /// Apply storm control to broadcasts.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub limit_broadcasts: Option<bool>,
+    /// Apply storm control to unknown multicast traffic.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub limit_unknown_multicasts: Option<bool>,
+    /// Apply storm control to unknown unicast traffic.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub limit_unknown_unicasts: Option<bool>,
+    /// Mirror outgoing frames.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub mirror_egress: Option<bool>,
+    /// Mirror incoming frames.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub mirror_ingress: Option<bool>,
+    /// Storm control rate.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub storm_rate: Option<u32>,
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,

@@ -42,6 +42,9 @@ pub struct BandwidthServer {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum BandwidthTestDirection {
+    /// Direction has not yet been negotiated.
+    #[serde(rename = "(unknown)")]
+    Unknown,
     /// Receive traffic sent by the server.
     Receive,
     /// Send traffic to the server.

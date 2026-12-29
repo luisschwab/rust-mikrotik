@@ -13,7 +13,29 @@ use crate::primitives::system::RouterOsDuration;
 /// Response row from `/system/health/settings/print`.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct SystemHealthSettings {}
+pub struct SystemHealthSettings {
+    /// Fan speed adjustment interval.
+    #[serde(rename = "fan-control-interval")]
+    pub fan_control_interval: Option<String>,
+    /// Temperature for maximum fan speed.
+    #[serde(rename = "fan-full-speed-temp", deserialize_with = "crate::optional_from_str")]
+    pub fan_full_speed_temp: Option<i32>,
+    /// Minimum fan speed percentage.
+    #[serde(rename = "fan-min-speed-percent", deserialize_with = "crate::optional_from_str")]
+    pub fan_min_speed_percent: Option<u8>,
+    /// Target temperature for fan control.
+    #[serde(rename = "fan-target-temp", deserialize_with = "crate::optional_from_str")]
+    pub fan_target_temp: Option<i32>,
+    /// Whether CPU overheating protection is enabled.
+    #[serde(rename = "cpu-overtemp-check", deserialize_with = "crate::optional_bool")]
+    pub cpu_overtemp_check: Option<bool>,
+    /// Delay before checking CPU temperature.
+    #[serde(rename = "cpu-overtemp-startup-delay")]
+    pub cpu_overtemp_startup_delay: Option<String>,
+    /// CPU shutdown temperature in degrees Celsius.
+    #[serde(rename = "cpu-overtemp-threshold", deserialize_with = "crate::optional_from_str")]
+    pub cpu_overtemp_threshold: Option<i32>,
+}
 
 /// Response row from `/system/health/print`.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

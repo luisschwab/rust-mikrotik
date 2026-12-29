@@ -14,6 +14,23 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct DnsCacheEntry {
+    /// SOA expiry interval in seconds.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub expire: Option<u32>,
+    /// SOA minimum TTL in seconds.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub minimum: Option<u32>,
+    /// SOA refresh interval in seconds.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub refresh: Option<u32>,
+    /// SOA contact mailbox.
+    pub responsible: Option<String>,
+    /// SOA retry interval in seconds.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub retry: Option<u32>,
+    /// SOA zone serial number.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub serial: Option<u32>,
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,

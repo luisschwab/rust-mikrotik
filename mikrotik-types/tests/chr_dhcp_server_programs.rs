@@ -22,7 +22,7 @@ fn native_dhcp_server_programs_and_address_lists_decode_without_ignored_fields()
         assert!(ignored.is_empty());
         assert_eq!(
             server.lease_script.as_ref().unwrap().expose_secret(),
-            capture.row["lease-script"]
+            capture.row["lease-script"].as_bytes()
         );
         if capture.row.get("address-lists").is_some_and(|value| !value.is_empty()) {
             assert_eq!(capture.router_os_version, "7.24.5");

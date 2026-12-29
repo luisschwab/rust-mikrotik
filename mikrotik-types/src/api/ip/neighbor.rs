@@ -49,7 +49,7 @@ pub struct Neighbor {
     /// Neighbor platform.
     pub platform: Option<String>,
     /// Neighbor `RouterOS` version, when reported.
-    #[serde(deserialize_with = "crate::optional_from_str")]
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     pub version: Option<RouterOsVersion>,
     /// Neighbor board, when reported.
     pub board: Option<String>,
@@ -83,7 +83,10 @@ impl Neighbor {
     /// Returns a usable management address, filtering `RouterOS` placeholder values.
     #[must_use]
     pub fn management_address(&self) -> Option<IpAddr> {
-        self.address.filter(|address| !address.is_unspecified())
+        // Neighbor rows carry no local scope ID for connecting to a link-local IPv6 peer.
+        self.address.filter(|address| {
+            !address.is_unspecified() && !matches!(address, IpAddr::V6(ip) if ip.is_unicast_link_local())
+        })
     }
 
     /// Whether this neighbor looks like a `MikroTik` `RouterOS` device.
@@ -101,6 +104,9 @@ impl Neighbor {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct NeighborDiscoverySettings {
+    /// Whether LLDP advertises the `PoE` input power.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub lldp_poe_in_power: Option<bool>,
     /// Whether LLDP advertises data-center bridging information.
     #[serde(deserialize_with = "crate::optional_bool")]
     pub lldp_dcbx: Option<bool>,

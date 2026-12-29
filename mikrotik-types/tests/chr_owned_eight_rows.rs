@@ -76,7 +76,7 @@ fn constructors_decode_all_fields_and_fib_presence_is_not_an_empty_boolean() {
                 }
                 "/system/script/print" => {
                     let script: Script = strict(&row);
-                    assert_eq!(script.source.as_ref().unwrap().expose_secret(), ":local audit 1;");
+                    assert_eq!(script.source.as_ref().unwrap().expose_secret(), b":local audit 1;");
                     assert!(!format!("{script:?}").contains(":local audit"));
                     assert!(serde_json::to_value(&script).unwrap().get("source").is_none());
                     sources += 1;

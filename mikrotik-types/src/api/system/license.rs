@@ -11,6 +11,8 @@ use serde::Serialize;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct License {
+    /// Additional licensed features.
+    pub features: Option<String>,
     #[serde(deserialize_with = "crate::optional_from_str")]
     /// `RouterOS` license level.
     pub nlevel: Option<u8>,

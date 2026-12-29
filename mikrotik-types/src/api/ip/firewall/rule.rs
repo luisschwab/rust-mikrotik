@@ -80,6 +80,7 @@ pub struct FirewallRule {
     /// Protocol value.
     pub protocol: Option<String>,
     /// Comment configured on this firewall rule.
+    #[serde(deserialize_with = "crate::api::optional_display_text")]
     pub comment: Option<String>,
     /// Connection states matched by the firewall rule.
     pub connection_state: Option<String>,

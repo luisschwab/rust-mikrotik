@@ -19,6 +19,7 @@ use mikrotik_types::api::ip::IpsecModeAddress;
 use mikrotik_types::api::ip::IpsecModeConfig;
 use mikrotik_types::api::ip::IpsecPeer;
 use mikrotik_types::api::ip::IpsecSettings;
+use mikrotik_types::api::ip::Neighbor;
 use mikrotik_types::api::ip::ResponderDnsMode;
 use mikrotik_types::api::ip::SmbShare;
 use mikrotik_types::api::queue::QueueDirectionNumbers;
@@ -35,6 +36,25 @@ fn row(fields: &[(&str, &str)]) -> Row {
         .iter()
         .map(|(key, value)| ((*key).to_owned(), (*value).to_owned()))
         .collect()
+}
+
+#[test]
+fn neighbor_accepts_empty_or_missing_advertised_version() {
+    let mut fields = row(&[
+        ("interface", "ether1"),
+        ("identity", "switch"),
+        ("discovered-by", "lldp"),
+    ]);
+    assert!(deserialize::<Neighbor>(&fields).unwrap().version.is_none());
+
+    fields.insert("version".to_owned(), String::new());
+    let neighbor = deserialize::<Neighbor>(&fields).unwrap();
+    assert!(neighbor.version.is_none());
+    assert_eq!(neighbor.identity.as_deref(), Some("switch"));
+
+    fields.insert("version".to_owned(), "7.19 (stable)".to_owned());
+    let neighbor = deserialize::<Neighbor>(&fields).unwrap();
+    assert_eq!(neighbor.version.unwrap().as_str(), "7.19 (stable)");
 }
 
 #[test]
@@ -314,4 +334,211 @@ fn discovered_bridge_macsec_and_queue_rows_validate_fields() {
     assert_eq!(queue.total_bytes, Some(42));
     assert!(deserialize::<SimpleQueue>(&row(&[("total-bytes", "invalid")])).is_err());
     assert!(deserialize::<SimpleQueue>(&row(&[("rate", "one/two")])).is_err());
+}
+
+#[test]
+fn discovery_skips_unscoped_link_local_ipv6() {
+    let neighbor = deserialize::<Neighbor>(&row(&[("address", "fe80::1")])).unwrap();
+    assert!(neighbor.management_address().is_none());
+    let neighbor = deserialize::<Neighbor>(&row(&[("address", "2001:db8::1")])).unwrap();
+    assert_eq!(neighbor.management_address(), neighbor.address);
+}
+
+#[test]
+fn hardware_counters_decode_without_masking_unknown_fields() {
+    use mikrotik_common::serde::deserialize_with_ignored;
+    use mikrotik_types::api::interface::EthernetInterface;
+    use mikrotik_types::api::interface::EthernetSwitch;
+    use mikrotik_types::api::interface::EthernetSwitchPort;
+
+    let values = row(&[
+        ("rx-64", "41"),
+        ("tx-queue7-packet", "1,2"),
+        ("tx-rx-1024-max", "31"),
+        ("future-counter", "4"),
+    ]);
+    let mut ignored = Vec::new();
+    let device: EthernetInterface = deserialize_with_ignored(&values, |key| ignored.push(key.to_owned())).unwrap();
+    assert_eq!(ignored, ["future-counter"]);
+    assert_eq!(device.counters.rx_64, [41]);
+    assert_eq!(device.counters.tx_queue7_packet, [1, 2]);
+    assert_eq!(device.counters.tx_rx_1024_max, [31]);
+    assert_eq!(
+        deserialize::<EthernetSwitch>(&values).unwrap().counters,
+        device.counters
+    );
+    assert_eq!(
+        deserialize::<EthernetSwitchPort>(&values).unwrap().counters,
+        device.counters
+    );
+    assert!(deserialize::<EthernetInterface>(&row(&[("rx-64", "bad")])).is_err());
+}
+
+#[test]
+fn empty_route_and_package_fields_are_absent_but_malformed_addresses_fail() {
+    use mikrotik_types::api::ip::Ipv6Route;
+    use mikrotik_types::api::ip::Route;
+    use mikrotik_types::api::routing::RoutingRoute;
+    use mikrotik_types::api::system::Package;
+
+    let fields = row(&[("pref-src", ""), ("gateway", ""), ("immediate-gw", "")]);
+    assert!(deserialize::<Route>(&fields).unwrap().gateway.is_none());
+    assert!(deserialize::<RoutingRoute>(&fields).unwrap().gateway.is_none());
+    assert!(deserialize::<Route>(&fields).unwrap().pref_src.is_none());
+    assert!(deserialize::<RoutingRoute>(&fields).unwrap().pref_src.is_none());
+    assert!(deserialize::<Route>(&row(&[("pref-src", "bad")])).is_err());
+    assert!(
+        deserialize::<Ipv6Route>(&row(&[("gateway", "")]))
+            .unwrap()
+            .gateway
+            .is_none()
+    );
+    assert!(
+        deserialize::<Package>(&row(&[("version", "")]))
+            .unwrap()
+            .version
+            .is_none()
+    );
+}
+
+#[test]
+fn tunnel_secrets_and_reset_scripts_stay_private() {
+    use mikrotik_types::api::interface::IpTunnel;
+    use mikrotik_types::api::system::RouterboardResetButton;
+
+    let tunnel = deserialize::<IpTunnel>(&row(&[("ipsec-secret", "private-key")])).unwrap();
+    let button = deserialize::<RouterboardResetButton>(&row(&[("on-event", "private-script")])).unwrap();
+    assert!(!format!("{tunnel:?} {button:?}").contains("private-"));
+    assert!(serde_json::to_value(tunnel).unwrap().get("ipsec-secret").is_none());
+    assert!(serde_json::to_value(button).unwrap().get("on-event").is_none());
+}
+
+#[test]
+fn non_utf8_comments_and_messages_preserve_readable_text() {
+    use mikrotik_common::row::BinaryRow;
+    use mikrotik_common::serde::deserialize_binary_with_ignored;
+    use mikrotik_types::api::ip::FirewallRule;
+    use mikrotik_types::api::ip::Route;
+    use mikrotik_types::api::system::LogEntry;
+
+    let bytes = b"port \xff - \xc2\xb5".to_vec();
+    let fields = BinaryRow::from_attributes([("comment".into(), Some(bytes.clone()))]);
+    let route: Route = deserialize_binary_with_ignored(&fields, |_| panic!()).unwrap();
+    let rule: FirewallRule = deserialize_binary_with_ignored(&fields, |_| panic!()).unwrap();
+    let fields = BinaryRow::from_attributes([("message".into(), Some(bytes))]);
+    let log: LogEntry = deserialize_binary_with_ignored(&fields, |_| panic!()).unwrap();
+    for text in [route.comment, rule.comment, log.message] {
+        assert_eq!(text.as_deref(), Some(r"port \xff - µ"));
+    }
+}
+
+#[test]
+fn non_utf8_scripts_preserve_bytes_and_remain_private() {
+    use mikrotik_common::row::BinaryRow;
+    use mikrotik_common::serde::deserialize_binary_with_ignored;
+    use mikrotik_types::api::ip::DhcpServer;
+    use mikrotik_types::api::system::Script;
+
+    let bytes = b"# private script\xff";
+    let fields = BinaryRow::from_attributes([("source".into(), Some(bytes.to_vec()))]);
+    let script: Script = deserialize_binary_with_ignored(&fields, |_| panic!()).unwrap();
+    let fields = BinaryRow::from_attributes([("lease-script".into(), Some(bytes.to_vec()))]);
+    let server: DhcpServer = deserialize_binary_with_ignored(&fields, |_| panic!()).unwrap();
+    assert_eq!(script.source.as_ref().unwrap().expose_secret(), bytes);
+    assert_eq!(server.lease_script.as_ref().unwrap().expose_secret(), bytes);
+    assert!(!format!("{script:?} {server:?}").contains("private script"));
+    assert!(serde_json::to_value(script).unwrap().get("source").is_none());
+    assert!(serde_json::to_value(server).unwrap().get("lease-script").is_none());
+}
+
+#[test]
+fn legacy_routing_filters_preserve_hosts_and_prefixes() {
+    use mikrotik_types::api::routing::RoutingFilterV6;
+    use mikrotik_types::api::service::MplsLdpAcceptFilter;
+    use mikrotik_types::api::service::MplsLdpAdvertiseFilter;
+    use mikrotik_types::primitives::ip::IpHostOrPrefix;
+
+    for prefix in ["192.0.2.1", "192.0.2.0/24"] {
+        let fields = row(&[("prefix", prefix)]);
+        let route = deserialize::<RoutingFilterV6>(&fields).unwrap();
+        let accept = deserialize::<MplsLdpAcceptFilter>(&fields).unwrap();
+        let advertise = deserialize::<MplsLdpAdvertiseFilter>(&fields).unwrap();
+        let expected = Some(prefix.parse::<IpHostOrPrefix>().unwrap());
+        assert_eq!(route.prefix.map(|matcher| matcher.address), expected);
+        assert_eq!(accept.prefix, expected);
+        assert_eq!(advertise.prefix, expected);
+    }
+
+    let rule = deserialize::<RoutingFilterV6>(&row(&[("prefix", "!2001:db8::/32")])).unwrap();
+    assert!(rule.prefix.as_ref().unwrap().negated);
+    assert_eq!(serde_json::to_value(rule).unwrap()["prefix"], "!2001:db8::/32");
+    assert!(deserialize::<RoutingFilterV6>(&row(&[("prefix", "!!192.0.2.1")])).is_err());
+}
+
+#[test]
+fn legacy_reply_flag_and_unnegotiated_bandwidth_direction_decode() {
+    use mikrotik_types::api::ip::FirewallConnection;
+    use mikrotik_types::api::tool::BandwidthServerSession;
+    use mikrotik_types::api::tool::BandwidthTestDirection;
+
+    for key in ["seen reply", "seen-reply"] {
+        let connection = deserialize::<FirewallConnection>(&row(&[(key, "false")])).unwrap();
+        assert_eq!(connection.seen_reply, Some(false));
+    }
+    let session = deserialize::<BandwidthServerSession>(&row(&[("direction", "(unknown)")])).unwrap();
+    assert_eq!(session.direction, Some(BandwidthTestDirection::Unknown));
+}
+
+#[test]
+fn ipv6_firewall_and_link_scoped_ospf_attributes_are_consumed() {
+    use mikrotik_common::serde::deserialize_with_ignored;
+    use mikrotik_types::api::ip::Ipv6FirewallFilterRule;
+    use mikrotik_types::api::ip::Ipv6FirewallRawRule;
+    use mikrotik_types::api::routing::RoutingOspfLsa;
+
+    let filter: Ipv6FirewallFilterRule =
+        deserialize_with_ignored(&row(&[("src-port", "53,123"), ("hop-limit", "equal:1")]), |key| {
+            panic!("unexpected field {key}")
+        })
+        .unwrap();
+    assert_eq!(filter.src_port.as_deref(), Some("53,123"));
+
+    let raw: Ipv6FirewallRawRule = deserialize_with_ignored(
+        &row(&[("in-interface", "ether1"), ("log-prefix", ""), ("src-port", "123")]),
+        |key| panic!("unexpected field {key}"),
+    )
+    .unwrap();
+    assert_eq!(raw.in_interface.as_deref(), Some("ether1"));
+    assert_eq!(raw.log_prefix.as_deref(), Some(""));
+    assert_eq!(raw.src_port.as_deref(), Some("123"));
+
+    let lsa: RoutingOspfLsa =
+        deserialize_with_ignored(&row(&[("link", "ether1")]), |key| panic!("unexpected field {key}")).unwrap();
+    assert_eq!(lsa.link.as_deref(), Some("ether1"));
+}
+
+#[test]
+fn ipv6_forward_rule_preserves_both_interface_lists() {
+    use mikrotik_common::serde::deserialize_with_ignored;
+    use mikrotik_types::api::ip::Ipv6FirewallFilterRule;
+
+    let fields = row(&[
+        (".id", "*A"),
+        ("action", "accept"),
+        ("bytes", "0"),
+        ("chain", "forward"),
+        ("comment", "Example forward rule"),
+        ("dynamic", "false"),
+        ("in-interface-list", "inside"),
+        ("invalid", "false"),
+        ("out-interface-list", "outside"),
+        ("packets", "0"),
+    ]);
+    let rule: Ipv6FirewallFilterRule =
+        deserialize_with_ignored(&fields, |key| panic!("unexpected field {key}")).unwrap();
+    assert_eq!(rule.in_interface_list.as_deref(), Some("inside"));
+    assert_eq!(rule.out_interface_list.as_deref(), Some("outside"));
+    let snapshot = serde_json::to_value(rule).unwrap();
+    assert_eq!(snapshot["in-interface-list"], "inside");
+    assert_eq!(snapshot["out-interface-list"], "outside");
 }

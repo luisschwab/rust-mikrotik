@@ -22,6 +22,9 @@ use crate::primitives::ip::IpPrefix;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct BgpAdvertisement {
+    /// Multi-exit discriminator.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub med: Option<u32>,
     /// v6 internal advertisement row ID; absent on captured v7 rows.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

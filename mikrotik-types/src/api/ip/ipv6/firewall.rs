@@ -38,6 +38,26 @@ pub struct Ipv6FirewallAddressListEntry {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct Ipv6FirewallFilterRule {
+    /// Source port or port expression matched by the rule.
+    pub src_port: Option<String>,
+    /// IPv6 hop limit matcher.
+    pub hop_limit: Option<String>,
+    /// Destination address list matcher.
+    pub dst_address_list: Option<String>,
+    /// Incoming interface list matcher.
+    pub in_interface_list: Option<String>,
+    /// Outgoing interface list matcher.
+    pub out_interface_list: Option<String>,
+    /// `IPsec` policy selector.
+    pub ipsec_policy: Option<String>,
+    /// Connection states to match.
+    pub connection_state: Option<String>,
+    /// Destination address matcher including optional negation.
+    pub dst_address: Option<String>,
+    /// Incoming interface matcher.
+    pub in_interface: Option<String>,
+    /// Source address list matcher.
+    pub src_address_list: Option<String>,
     /// Internal `RouterOS` row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,
@@ -172,6 +192,12 @@ pub struct Ipv6FirewallNatRule {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct Ipv6FirewallRawRule {
+    /// Source port or port expression matched by the rule.
+    pub src_port: Option<String>,
+    /// Incoming interface matcher.
+    pub in_interface: Option<String>,
+    /// Prefix added to logged packets.
+    pub log_prefix: Option<String>,
     /// Internal `RouterOS` row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

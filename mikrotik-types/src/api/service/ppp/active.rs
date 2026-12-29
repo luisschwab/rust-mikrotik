@@ -92,6 +92,8 @@ impl PppSessionId {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct PppActive {
+    /// Session comment.
+    pub comment: Option<String>,
     /// Internal API row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

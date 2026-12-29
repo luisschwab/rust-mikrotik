@@ -31,7 +31,7 @@ fn script_and_scheduler_code_decode_privately_without_losing_values() {
         |field| panic!("unexpected field {field}"),
     )
     .unwrap();
-    assert_eq!(script.source.as_ref().unwrap().expose_secret(), source);
+    assert_eq!(script.source.as_ref().unwrap().expose_secret(), source.as_bytes());
     assert_eq!(scheduler.on_event.as_ref().unwrap().expose_secret(), source);
     assert_eq!(monitor.on_event.as_ref().unwrap().expose_secret(), source);
     assert!(!format!("{script:?} {scheduler:?}").contains("private-fixture-secret"));

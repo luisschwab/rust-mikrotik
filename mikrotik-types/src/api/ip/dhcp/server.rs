@@ -11,6 +11,7 @@ use serde::Serialize;
 
 use crate::RouterOsId;
 use crate::primitives::FirewallAddressListName;
+use crate::primitives::SensitiveBytes;
 use crate::primitives::SensitiveString;
 use crate::primitives::interface::InterfaceName;
 use crate::primitives::ip::IpPrefix;
@@ -69,19 +70,20 @@ pub struct DhcpServerAlert {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct DhcpServer {
+    /// Whether leases create DNS records.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub add_dns_entries: Option<bool>,
     /// Firewall address lists populated from this server's bound leases.
     #[serde(deserialize_with = "crate::comma_list_from_str")]
     pub address_lists: Vec<FirewallAddressListName>,
     /// Lease event program text can contain embedded credentials.
     #[serde(skip_serializing)]
-    pub lease_script: Option<SensitiveString>,
-
+    pub lease_script: Option<SensitiveBytes>,
     /// Administrator comment.
+    #[serde(deserialize_with = "crate::api::optional_display_text")]
     pub comment: Option<String>,
-
     /// BOOTP support policy.
     pub bootp_support: Option<String>,
-
     /// Diagnostic explaining the current row state.
     #[serde(rename = ".about")]
     pub about: Option<String>,
@@ -90,7 +92,6 @@ pub struct DhcpServer {
     /// Relay reported by `RouterOS`.
     #[serde(deserialize_with = "crate::optional_from_str")]
     pub relay: Option<IpAddr>,
-
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,

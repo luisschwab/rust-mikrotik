@@ -68,7 +68,7 @@ pub struct Package {
     pub id: Option<RouterOsId>,
     /// Name of this package.
     pub name: Option<String>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     /// `RouterOS` version associated with this entry.
     pub version: Option<RouterOsVersion>,
     #[serde(deserialize_with = "crate::optional_from_str")]

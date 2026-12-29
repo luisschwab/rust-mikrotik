@@ -168,7 +168,7 @@ pub struct Route {
     #[serde(deserialize_with = "crate::optional_from_str")]
     pub dst_address: Option<IpPrefix>,
     /// Gateway value.
-    #[serde(deserialize_with = "crate::optional_from_str")]
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     pub gateway: Option<RouteGateway>,
     /// Immediate gateway value; blackhole routes report an empty value.
     #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
@@ -222,10 +222,11 @@ pub struct Route {
     #[serde(deserialize_with = "crate::optional_bool")]
     pub suppress_hw_offload: Option<bool>,
     /// Route comment.
+    #[serde(deserialize_with = "crate::api::optional_display_text")]
     pub comment: Option<String>,
     /// Resolved gateway status reported by legacy routing.
     pub gateway_status: Option<String>,
     /// Preferred source address.
-    #[serde(deserialize_with = "crate::optional_from_str")]
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     pub pref_src: Option<IpAddr>,
 }

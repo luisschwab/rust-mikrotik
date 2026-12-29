@@ -70,6 +70,9 @@ impl fmt::Debug for WireGuardInterface {
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct WireGuardPeer {
+    /// Listen port in the generated client configuration.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub client_listen_port: Option<u16>,
     /// Endpoint wire text included in generated client configurations.
     pub client_endpoint: Option<String>,
     /// Private key or explicit redaction marker returned for this peer.
@@ -144,6 +147,7 @@ pub struct WireGuardPeer {
 impl fmt::Debug for WireGuardPeer {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("WireGuardPeer")
+            .field("client_listen_port", &self.client_listen_port)
             .field("client_endpoint", &self.client_endpoint)
             .field("private_key", &self.private_key)
             .field("client_allowed_address", &self.client_allowed_address)

@@ -71,6 +71,7 @@ pub struct FirewallConnection {
     pub confirmed: Option<bool>,
     #[serde(deserialize_with = "crate::optional_bool")]
     /// Whether connection tracking has seen reply traffic.
+    #[serde(alias = "seen reply")]
     pub seen_reply: Option<bool>,
     #[serde(deserialize_with = "crate::optional_bool")]
     /// Whether source NAT has been applied.

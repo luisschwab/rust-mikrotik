@@ -15,6 +15,35 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct Netwatch {
+    /// Completed tests.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub done_tests: Option<u64>,
+    /// Failed tests.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub failed_tests: Option<u64>,
+    /// HTTP response codes.
+    pub http_codes: Option<String>,
+    /// Lost probes.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub loss_count: Option<u64>,
+    /// Probe loss percentage.
+    pub loss_percent: Option<String>,
+    /// Received responses.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub response_count: Option<u64>,
+    /// Average round-trip time.
+    pub rtt_avg: Option<String>,
+    /// Round-trip jitter.
+    pub rtt_jitter: Option<String>,
+    /// Maximum round-trip time.
+    pub rtt_max: Option<String>,
+    /// Minimum round-trip time.
+    pub rtt_min: Option<String>,
+    /// Round-trip time standard deviation.
+    pub rtt_stdev: Option<String>,
+    /// Sent probes.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub sent_count: Option<u64>,
     /// Internal `RouterOS` row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

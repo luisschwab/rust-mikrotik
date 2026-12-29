@@ -135,6 +135,10 @@ impl<'de> Deserialize<'de> for QueueDirectionNumbers {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct SimpleQueue {
+    /// Schedule for applying this queue.
+    pub time: Option<String>,
+    /// Destination prefix or interface selector.
+    pub dst: Option<String>,
     /// Comment configured on the queue.
     pub comment: Option<String>,
     /// Internal `RouterOS` row ID.

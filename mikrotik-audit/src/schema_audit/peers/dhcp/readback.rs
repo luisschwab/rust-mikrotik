@@ -77,7 +77,7 @@ pub(super) async fn collect(
                 && row
                     .lease_script
                     .as_ref()
-                    .is_some_and(|script| script.expose_secret() == LEASE_SCRIPT)
+                    .is_some_and(|script| script.expose_secret() == LEASE_SCRIPT.as_bytes())
                 && (version.starts_with('6')
                     || row.address_lists.iter().map(ToString::to_string).collect::<Vec<_>>()
                         == ["auditCaptureBound", "auditCapturePeer"])

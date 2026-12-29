@@ -3,12 +3,12 @@
 //! Types for `/interface/ethernet/print`.
 
 use alloc::string::String;
-use alloc::vec::Vec;
 
 use serde::Deserialize;
 use serde::Serialize;
 
 use crate::RouterOsId;
+use crate::api::interface::EthernetCounters;
 use crate::primitives::ArpMode;
 use crate::primitives::LoopProtection;
 use crate::primitives::LoopProtectionStatus;
@@ -22,6 +22,31 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case", from = "super::wire::EthernetInterfaceRow")]
 pub struct EthernetInterface {
+    /// Forward error correction mode.
+    pub fec_mode: Option<String>,
+    /// Whether LLDP can negotiate `PoE` power.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub poe_lldp_enabled: Option<bool>,
+    /// Power over Ethernet output mode.
+    pub poe_out: Option<String>,
+    /// Power allocation priority.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub poe_priority: Option<u32>,
+    /// Automatic power cycling interval.
+    pub power_cycle_interval: Option<String>,
+    /// Whether a failed ping triggers a power cycle.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub power_cycle_ping_enabled: Option<bool>,
+    /// Preferred medium on a combo port.
+    pub combo_mode: Option<String>,
+    /// Ignore the module loss-of-signal indication.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub sfp_ignore_rx_los: Option<bool>,
+    /// Transceiver rate selector.
+    pub sfp_rate_select: Option<String>,
+    /// Transceiver shutdown temperature in degrees Celsius.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub sfp_shutdown_temperature: Option<i32>,
     /// Whether ARP acceptance is enabled.
     #[serde(deserialize_with = "crate::optional_bool")]
     pub arp_accept: Option<bool>,
@@ -94,61 +119,4 @@ pub struct EthernetInterface {
     #[serde(flatten)]
     /// Driver and hardware counters reported by this row.
     pub counters: EthernetCounters,
-}
-
-/// Ethernet packet and byte counters shared by Ethernet menus.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(default, rename_all = "kebab-case")]
-pub struct EthernetCounters {
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes received by the Ethernet driver.
-    pub driver_rx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received packet count.
-    pub driver_rx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes transmitted by the Ethernet driver.
-    pub driver_tx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted packet count.
-    pub driver_tx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received byte count.
-    pub rx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted byte count.
-    pub tx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received broadcast Ethernet frames.
-    pub rx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted broadcast Ethernet frames.
-    pub tx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received multicast Ethernet frames.
-    pub rx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted multicast Ethernet frames.
-    pub tx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with FCS errors.
-    pub rx_fcs_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with alignment errors.
-    pub rx_align_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Receive overflow counter.
-    pub rx_overflow: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit collision counter.
-    pub tx_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Excessive transmit collision counter.
-    pub tx_excessive_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Late transmit collision counter.
-    pub tx_late_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit underrun counter.
-    pub tx_underrun: Vec<u64>,
 }

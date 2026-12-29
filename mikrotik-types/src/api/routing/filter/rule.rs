@@ -3,12 +3,15 @@
 //! Types for `/routing/filter/rule/print`, `/routing/filter/print`, `/routing/filter/select-rule/print`.
 
 use alloc::string::String;
+use core::fmt;
+use core::str::FromStr;
 
 use serde::Deserialize;
 use serde::Serialize;
 
+use crate::ParseError;
 use crate::RouterOsId;
-use crate::primitives::ip::IpPrefix;
+use crate::primitives::ip::IpHostOrPrefix;
 
 /// Response row from `/routing/filter/rule/print`.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -34,10 +37,67 @@ pub struct RoutingFilterRule {
     pub inactive: Option<bool>,
 }
 
+/// A legacy routing filter matches a host or network, optionally prefixed with `!`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RoutingFilterPrefix {
+    /// Host or network selected by the rule.
+    pub address: IpHostOrPrefix,
+    /// Whether this rule excludes the selected address.
+    pub negated: bool,
+}
+
+impl FromStr for RoutingFilterPrefix {
+    type Err = ParseError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        let (address, negated) = value
+            .strip_prefix('!')
+            .map_or((value, false), |address| (address, true));
+        Ok(Self {
+            address: address.parse()?,
+            negated,
+        })
+    }
+}
+
+impl fmt::Display for RoutingFilterPrefix {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.negated {
+            f.write_str("!")?;
+        }
+        self.address.fmt(f)
+    }
+}
+
+impl Serialize for RoutingFilterPrefix {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.collect_str(self)
+    }
+}
+
 /// Response row from `RouterOS` 6 `/routing/filter/print`.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct RoutingFilterV6 {
+    /// BGP communities appended to the existing attributes.
+    pub append_bgp_communities: Option<String>,
+    /// Route type assigned when a rule matches.
+    pub set_type: Option<String>,
+    /// Number of local AS prepends.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub set_bgp_prepend: Option<u32>,
+    /// BGP communities assigned by the rule.
+    pub set_bgp_communities: Option<String>,
+    /// AS path length matcher.
+    pub bgp_as_path_length: Option<String>,
+    /// BGP weight assigned by this rule.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub set_bgp_weight: Option<u32>,
+    /// Comment assigned to the route.
+    pub set_route_comment: Option<String>,
+    /// Administrative distance assigned by this rule.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub set_distance: Option<u8>,
     /// Explicit AS path prepended by this v6 rule in `RouterOS` syntax.
     pub set_bgp_prepend_path: Option<String>,
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
@@ -57,7 +117,7 @@ pub struct RoutingFilterV6 {
     pub invert_match: Option<bool>,
     #[serde(deserialize_with = "crate::optional_from_str")]
     /// Matched route prefix.
-    pub prefix: Option<IpPrefix>,
+    pub prefix: Option<RoutingFilterPrefix>,
     /// Prefix-length range in `RouterOS` syntax.
     pub prefix_length: Option<String>,
     /// Address family matched by this rule.

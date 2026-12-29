@@ -13,6 +13,12 @@ use crate::RouterOsId;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct RoutingOspfLsa {
+    /// Interface associated with a link-scoped advertisement.
+    pub link: Option<String>,
+    /// Advertised OSPF options.
+    pub options: Option<String>,
+    /// Link-state sequence number in wire notation.
+    pub sequence_number: Option<String>,
     /// Internal `RouterOS` row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub row_id: Option<RouterOsId>,

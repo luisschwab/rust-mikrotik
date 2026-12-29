@@ -14,7 +14,16 @@ use crate::primitives::system::RouterOsVersion;
 /// Response row from `/system/routerboard/usb/print`.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct SystemRouterboardUsb {}
+pub struct SystemRouterboardUsb {
+    /// USB bootstrap mode.
+    pub bootstrap: Option<String>,
+    /// USB operating mode.
+    #[serde(rename = "usb-mode")]
+    pub usb_mode: Option<String>,
+    /// Selected USB connector type.
+    #[serde(rename = "type")]
+    pub usb_type: Option<String>,
+}
 
 /// Empty response row from `/system/routerboard/bios/print` on CHR.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -122,6 +131,9 @@ pub struct RouterboardSettings {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct RouterboardResetButton {
+    /// Script invoked by the reset button.
+    #[serde(skip_serializing)]
+    pub on_event: Option<crate::primitives::SensitiveString>,
     #[serde(deserialize_with = "crate::optional_from_str")]
     /// Button hold time required for this action.
     pub hold_time: Option<RouterOsDurationRange>,

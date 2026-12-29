@@ -18,6 +18,12 @@ use crate::primitives::ip::IpPrefix;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PppSecret {
+    /// Caller ID of the previous session.
+    #[serde(rename = "last-caller-id")]
+    pub last_caller_id: Option<String>,
+    /// Reason the previous session ended.
+    #[serde(rename = "last-disconnect-reason")]
+    pub last_disconnect_reason: Option<String>,
     /// Required calling IP, MAC address, or telephone identifier, depending on service.
     #[serde(rename = "caller-id")]
     pub caller_id: Option<String>,

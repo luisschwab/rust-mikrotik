@@ -10,7 +10,6 @@ use serde::Serialize;
 
 use crate::RouterOsId;
 use crate::primitives::SensitiveBytes;
-use crate::primitives::SensitiveString;
 use crate::primitives::script::ScriptVariableName;
 use crate::primitives::system::RouterOsDateTime;
 
@@ -66,7 +65,7 @@ pub struct Script {
     pub last_started: Option<String>,
     /// Script source may embed credentials; omit it from public snapshots.
     #[serde(skip_serializing)]
-    pub source: Option<SensitiveString>,
+    pub source: Option<SensitiveBytes>,
     #[serde(deserialize_with = "crate::optional_bool")]
     /// Whether this row is invalid.
     pub invalid: Option<bool>,

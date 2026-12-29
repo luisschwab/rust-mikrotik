@@ -14,6 +14,13 @@ use crate::primitives::ip::IpPrefix;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct BridgeFilter {
+    /// New priority assigned to matching frames.
+    pub new_priority: Option<String>,
+    /// Continue evaluating subsequent rules.
+    #[serde(deserialize_with = "crate::optional_bool")]
+    pub passthrough: Option<bool>,
+    /// Ethernet packet type to match.
+    pub packet_type: Option<String>,
     /// Internal `RouterOS` rule ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

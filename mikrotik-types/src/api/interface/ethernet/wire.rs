@@ -10,9 +10,9 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use serde::Deserialize;
+use serde::Serialize;
 
 use crate::RouterOsId;
-use crate::api::interface::EthernetCounters;
 use crate::api::interface::EthernetInterface;
 use crate::api::interface::EthernetSwitch;
 use crate::api::interface::EthernetSwitchPort;
@@ -25,404 +25,267 @@ use crate::primitives::interface::Mtu;
 use crate::primitives::ip::MacAddress;
 use crate::primitives::system::RouterOsDuration;
 
-/// Explicit binary API shape for `EthernetInterface`.
-#[derive(Default, Deserialize)]
-#[serde(default, rename_all = "kebab-case")]
-pub(super) struct EthernetInterfaceRow {
-    /// Whether ARP acceptance is enabled.
-    #[serde(deserialize_with = "crate::optional_bool")]
-    arp_accept: Option<bool>,
-    /// Printed Ethernet cable-pair setting.
-    cable_settings: Option<String>,
-    /// Whether Ethernet full duplex is enabled.
-    #[serde(deserialize_with = "crate::optional_bool")]
-    full_duplex: Option<bool>,
-    /// Whether carrier detection is ignored for running state.
-    #[serde(deserialize_with = "crate::optional_bool")]
-    disable_running_check: Option<bool>,
-    /// Configured Ethernet link speed in `RouterOS` wire syntax.
-    speed: Option<String>,
-    #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
-    /// Internal `RouterOS` row ID.
-    id: Option<RouterOsId>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
-    /// Name of this ethernet interface.
-    name: Option<InterfaceName>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
-    /// Factory default interface name.
-    default_name: Option<InterfaceName>,
-    /// Comment configured on this ethernet interface.
-    comment: Option<String>,
-    /// Advertised addresses or link capabilities.
-    advertise: Option<String>,
-    /// ARP handling mode.
-    arp: Option<ArpMode>,
-    /// Timeout used for learned ARP entries.
-    arp_timeout: Option<ArpTimeout>,
-    /// Configured interface bandwidth setting.
-    bandwidth: Option<String>,
-    /// Loop protection mode.
-    loop_protect: Option<LoopProtection>,
-    /// Current loop-protection status.
-    loop_protect_status: Option<LoopProtectionStatus>,
-    /// Receive flow-control mode.
-    rx_flow_control: Option<String>,
-    /// Transmit flow-control mode.
-    tx_flow_control: Option<String>,
-    /// Switch chip or switch group associated with the interface.
-    switch: Option<String>,
-    /// MAC address associated with this row.
-    mac_address: Option<MacAddress>,
-    /// Original hardware MAC address.
-    orig_mac_address: Option<MacAddress>,
-    /// Configured MTU.
-    mtu: Option<Mtu>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
-    /// Layer-2 MTU.
-    l2mtu: Option<u32>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
-    /// Duration an interface stays disabled after loop detection.
-    loop_protect_disable_time: Option<RouterOsDuration>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
-    /// Interval between loop-protection probe packets.
-    loop_protect_send_interval: Option<RouterOsDuration>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether Ethernet link autonegotiation is enabled.
-    auto_negotiation: Option<bool>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether this row is disabled.
-    disabled: Option<bool>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether this interface or service is running.
-    running: Option<bool>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether the Ethernet interface is a slave interface.
-    slave: Option<bool>,
-
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes received by the Ethernet driver.
-    driver_rx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received packet count.
-    driver_rx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes transmitted by the Ethernet driver.
-    driver_tx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted packet count.
-    driver_tx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received byte count.
-    rx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted byte count.
-    tx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received broadcast Ethernet frames.
-    rx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted broadcast Ethernet frames.
-    tx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received multicast Ethernet frames.
-    rx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted multicast Ethernet frames.
-    tx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with FCS errors.
-    rx_fcs_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with alignment errors.
-    rx_align_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Receive overflow counter.
-    rx_overflow: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit collision counter.
-    tx_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Excessive transmit collision counter.
-    tx_excessive_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Late transmit collision counter.
-    tx_late_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit underrun counter.
-    tx_underrun: Vec<u64>,
-}
-
-impl From<EthernetInterfaceRow> for EthernetInterface {
-    fn from(row: EthernetInterfaceRow) -> Self {
-        Self {
-            cable_settings: row.cable_settings,
-            full_duplex: row.full_duplex,
-            disable_running_check: row.disable_running_check,
-            speed: row.speed,
-            id: row.id,
-            name: row.name,
-            default_name: row.default_name,
-            comment: row.comment,
-            advertise: row.advertise,
-            arp_accept: row.arp_accept,
-            arp: row.arp,
-            arp_timeout: row.arp_timeout,
-            bandwidth: row.bandwidth,
-            loop_protect: row.loop_protect,
-            loop_protect_status: row.loop_protect_status,
-            rx_flow_control: row.rx_flow_control,
-            tx_flow_control: row.tx_flow_control,
-            switch: row.switch,
-            mac_address: row.mac_address,
-            orig_mac_address: row.orig_mac_address,
-            mtu: row.mtu,
-            l2mtu: row.l2mtu,
-            loop_protect_disable_time: row.loop_protect_disable_time,
-            loop_protect_send_interval: row.loop_protect_send_interval,
-            auto_negotiation: row.auto_negotiation,
-            disabled: row.disabled,
-            running: row.running,
-            slave: row.slave,
-            counters: EthernetCounters {
-                driver_rx_byte: row.driver_rx_byte,
-                driver_rx_packet: row.driver_rx_packet,
-                driver_tx_byte: row.driver_tx_byte,
-                driver_tx_packet: row.driver_tx_packet,
-                rx_bytes: row.rx_bytes,
-                tx_bytes: row.tx_bytes,
-                rx_broadcast: row.rx_broadcast,
-                tx_broadcast: row.tx_broadcast,
-                rx_multicast: row.rx_multicast,
-                tx_multicast: row.tx_multicast,
-                rx_fcs_error: row.rx_fcs_error,
-                rx_align_error: row.rx_align_error,
-                rx_overflow: row.rx_overflow,
-                tx_collision: row.tx_collision,
-                tx_excessive_collision: row.tx_excessive_collision,
-                tx_late_collision: row.tx_late_collision,
-                tx_underrun: row.tx_underrun,
-            },
+/// Expand the same flat counter names for every physical Ethernet menu.
+macro_rules! ethernet_row {
+    ($row:ident, $model:ident, { $($(#[$attr:meta])* $field:ident: $ty:ty,)* }, $($counter:ident),*) => {
+        #[derive(Default, Deserialize)]
+        #[serde(default, rename_all = "kebab-case")]
+        pub(super) struct $row {
+            $($(#[$attr])* $field: $ty,)*
+            $(
+                #[serde(deserialize_with = "crate::comma_list_from_str")]
+                $counter: Vec<u64>,
+            )*
         }
-    }
-}
 
-/// Explicit binary API shape for `EthernetSwitch`.
-#[derive(Default, Deserialize)]
-#[serde(default, rename_all = "kebab-case")]
-pub(super) struct EthernetSwitchRow {
-    #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
-    /// Internal `RouterOS` row ID.
-    id: Option<RouterOsId>,
-    /// Name of this ethernet switch.
-    name: Option<String>,
-    #[serde(rename = "type")]
-    /// Switch chip type.
-    switch_type: Option<String>,
-    /// Switch port mirrored as the traffic source.
-    mirror_source: Option<String>,
-    /// Switch port receiving mirrored traffic.
-    mirror_target: Option<String>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether switch CPU-port flow control is enabled.
-    cpu_flow_control: Option<bool>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether `RouterOS` considers this row invalid.
-    invalid: Option<bool>,
-
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes received by the Ethernet driver.
-    driver_rx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received packet count.
-    driver_rx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes transmitted by the Ethernet driver.
-    driver_tx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted packet count.
-    driver_tx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received byte count.
-    rx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted byte count.
-    tx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received broadcast Ethernet frames.
-    rx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted broadcast Ethernet frames.
-    tx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received multicast Ethernet frames.
-    rx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted multicast Ethernet frames.
-    tx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with FCS errors.
-    rx_fcs_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with alignment errors.
-    rx_align_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Receive overflow counter.
-    rx_overflow: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit collision counter.
-    tx_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Excessive transmit collision counter.
-    tx_excessive_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Late transmit collision counter.
-    tx_late_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit underrun counter.
-    tx_underrun: Vec<u64>,
-}
-
-impl From<EthernetSwitchRow> for EthernetSwitch {
-    fn from(row: EthernetSwitchRow) -> Self {
-        Self {
-            id: row.id,
-            name: row.name,
-            switch_type: row.switch_type,
-            mirror_source: row.mirror_source,
-            mirror_target: row.mirror_target,
-            cpu_flow_control: row.cpu_flow_control,
-            invalid: row.invalid,
-            counters: EthernetCounters {
-                driver_rx_byte: row.driver_rx_byte,
-                driver_rx_packet: row.driver_rx_packet,
-                driver_tx_byte: row.driver_tx_byte,
-                driver_tx_packet: row.driver_tx_packet,
-                rx_bytes: row.rx_bytes,
-                tx_bytes: row.tx_bytes,
-                rx_broadcast: row.rx_broadcast,
-                tx_broadcast: row.tx_broadcast,
-                rx_multicast: row.rx_multicast,
-                tx_multicast: row.tx_multicast,
-                rx_fcs_error: row.rx_fcs_error,
-                rx_align_error: row.rx_align_error,
-                rx_overflow: row.rx_overflow,
-                tx_collision: row.tx_collision,
-                tx_excessive_collision: row.tx_excessive_collision,
-                tx_late_collision: row.tx_late_collision,
-                tx_underrun: row.tx_underrun,
-            },
+        impl From<$row> for $model {
+            fn from(row: $row) -> Self {
+                Self {
+                    $($field: row.$field,)*
+                    counters: EthernetCounters { $($counter: row.$counter,)* },
+                }
+            }
         }
-    }
+    };
 }
 
-/// Explicit binary API shape for `EthernetSwitchPort`.
-#[derive(Default, Deserialize)]
-#[serde(default, rename_all = "kebab-case")]
-pub(super) struct EthernetSwitchPortRow {
-    #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
-    /// Internal `RouterOS` row ID.
-    id: Option<RouterOsId>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
-    /// Name of this ethernet switch port.
-    name: Option<InterfaceName>,
-    /// Switch chip or switch group associated with the interface.
-    switch: Option<String>,
-    /// VLAN header handling mode for the switch port.
-    vlan_header: Option<String>,
-    /// VLAN mode configured for the switch port.
-    vlan_mode: Option<String>,
-    /// Default VLAN ID assigned to untagged traffic.
-    default_vlan_id: Option<String>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether `RouterOS` considers this row invalid.
-    invalid: Option<bool>,
-    #[serde(deserialize_with = "crate::optional_bool")]
-    /// Whether this interface or service is running.
-    running: Option<bool>,
-
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes received by the Ethernet driver.
-    driver_rx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received packet count.
-    driver_rx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Bytes transmitted by the Ethernet driver.
-    driver_tx_byte: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted packet count.
-    driver_tx_packet: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received byte count.
-    rx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted byte count.
-    tx_bytes: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received broadcast Ethernet frames.
-    rx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted broadcast Ethernet frames.
-    tx_broadcast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received multicast Ethernet frames.
-    rx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmitted multicast Ethernet frames.
-    tx_multicast: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with FCS errors.
-    rx_fcs_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Received Ethernet frames with alignment errors.
-    rx_align_error: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Receive overflow counter.
-    rx_overflow: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit collision counter.
-    tx_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Excessive transmit collision counter.
-    tx_excessive_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Late transmit collision counter.
-    tx_late_collision: Vec<u64>,
-    #[serde(deserialize_with = "crate::comma_list_from_str")]
-    /// Transmit underrun counter.
-    tx_underrun: Vec<u64>,
-}
-
-impl From<EthernetSwitchPortRow> for EthernetSwitchPort {
-    fn from(row: EthernetSwitchPortRow) -> Self {
-        Self {
-            id: row.id,
-            name: row.name,
-            switch: row.switch,
-            vlan_header: row.vlan_header,
-            vlan_mode: row.vlan_mode,
-            default_vlan_id: row.default_vlan_id,
-            invalid: row.invalid,
-            running: row.running,
-            counters: EthernetCounters {
-                driver_rx_byte: row.driver_rx_byte,
-                driver_rx_packet: row.driver_rx_packet,
-                driver_tx_byte: row.driver_tx_byte,
-                driver_tx_packet: row.driver_tx_packet,
-                rx_bytes: row.rx_bytes,
-                tx_bytes: row.tx_bytes,
-                rx_broadcast: row.rx_broadcast,
-                tx_broadcast: row.tx_broadcast,
-                rx_multicast: row.rx_multicast,
-                tx_multicast: row.tx_multicast,
-                rx_fcs_error: row.rx_fcs_error,
-                rx_align_error: row.rx_align_error,
-                rx_overflow: row.rx_overflow,
-                tx_collision: row.tx_collision,
-                tx_excessive_collision: row.tx_excessive_collision,
-                tx_late_collision: row.tx_late_collision,
-                tx_underrun: row.tx_underrun,
-            },
+/// Declare the public counters and every strict decoder from one list.
+macro_rules! ethernet_counters {
+    ($($counter:ident => $description:literal,)*) => {
+        /// Ethernet packet and byte counters shared by Ethernet menus.
+        #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+        #[serde(default, rename_all = "kebab-case")]
+        pub struct EthernetCounters {
+            $(
+                #[doc = $description]
+                #[serde(deserialize_with = "crate::comma_list_from_str")]
+                pub $counter: Vec<u64>,
+            )*
         }
-    }
+
+        ethernet_row!(EthernetInterfaceRow, EthernetInterface, {
+            fec_mode: Option<String>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            poe_lldp_enabled: Option<bool>,
+            poe_out: Option<String>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            poe_priority: Option<u32>,
+            power_cycle_interval: Option<String>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            power_cycle_ping_enabled: Option<bool>,
+            combo_mode: Option<String>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            sfp_ignore_rx_los: Option<bool>,
+            sfp_rate_select: Option<String>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            sfp_shutdown_temperature: Option<i32>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            arp_accept: Option<bool>,
+            cable_settings: Option<String>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            full_duplex: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            disable_running_check: Option<bool>,
+            speed: Option<String>,
+            #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
+            id: Option<RouterOsId>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            name: Option<InterfaceName>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            default_name: Option<InterfaceName>,
+            comment: Option<String>,
+            advertise: Option<String>,
+            arp: Option<ArpMode>,
+            arp_timeout: Option<ArpTimeout>,
+            bandwidth: Option<String>,
+            loop_protect: Option<LoopProtection>,
+            loop_protect_status: Option<LoopProtectionStatus>,
+            rx_flow_control: Option<String>,
+            tx_flow_control: Option<String>,
+            switch: Option<String>,
+            mac_address: Option<MacAddress>,
+            orig_mac_address: Option<MacAddress>,
+            mtu: Option<Mtu>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            l2mtu: Option<u32>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            loop_protect_disable_time: Option<RouterOsDuration>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            loop_protect_send_interval: Option<RouterOsDuration>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            auto_negotiation: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            disabled: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            running: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            slave: Option<bool>,
+        }, $($counter),*);
+
+        ethernet_row!(EthernetSwitchRow, EthernetSwitch, {
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            custom_drop_packet: Option<u64>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            l3_hw_offloading: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            not_learned: Option<u64>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            qos_hw_offloading: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            rspan: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            rspan_egress_vlan_id: Option<u16>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            rspan_ingress_vlan_id: Option<u16>,
+            #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
+            id: Option<RouterOsId>,
+            name: Option<String>,
+            #[serde(rename = "type")]
+            switch_type: Option<String>,
+            mirror_source: Option<String>,
+            mirror_target: Option<String>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            cpu_flow_control: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            invalid: Option<bool>,
+        }, $($counter),*);
+
+        ethernet_row!(EthernetSwitchPortRow, EthernetSwitchPort, {
+            #[serde(deserialize_with = "crate::optional_bool")]
+            l3_hw_offloading: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            limit_broadcasts: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            limit_unknown_multicasts: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            limit_unknown_unicasts: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            mirror_egress: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            mirror_ingress: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            storm_rate: Option<u32>,
+            #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
+            id: Option<RouterOsId>,
+            #[serde(deserialize_with = "crate::optional_from_str")]
+            name: Option<InterfaceName>,
+            switch: Option<String>,
+            vlan_header: Option<String>,
+            vlan_mode: Option<String>,
+            default_vlan_id: Option<String>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            invalid: Option<bool>,
+            #[serde(deserialize_with = "crate::optional_bool")]
+            running: Option<bool>,
+        }, $($counter),*);
+    };
+}
+
+ethernet_counters! {
+    driver_rx_byte => "Bytes received by the Ethernet driver.",
+    driver_rx_packet => "Received packet count.",
+    driver_tx_byte => "Bytes transmitted by the Ethernet driver.",
+    driver_tx_packet => "Transmitted packet count.",
+    rx_bytes => "Received byte count.",
+    tx_bytes => "Transmitted byte count.",
+    rx_broadcast => "Received broadcast Ethernet frames.",
+    tx_broadcast => "Transmitted broadcast Ethernet frames.",
+    rx_multicast => "Received multicast Ethernet frames.",
+    tx_multicast => "Transmitted multicast Ethernet frames.",
+    rx_fcs_error => "Received Ethernet frames with FCS errors.",
+    rx_align_error => "Received Ethernet frames with alignment errors.",
+    rx_overflow => "Receive overflow counter.",
+    tx_collision => "Transmit collision counter.",
+    tx_excessive_collision => "Excessive transmit collision counter.",
+    tx_late_collision => "Late transmit collision counter.",
+    tx_underrun => "Transmit underrun counter.",
+    rx_1024_1518 => "Receive 1024–1518 byte frames.",
+    rx_128_255 => "Receive 128–255 byte frames.",
+    rx_1519_max => "Receive 1519–max byte frames.",
+    rx_256_511 => "Receive 256–511 byte frames.",
+    rx_512_1023 => "Receive 512–1023 byte frames.",
+    rx_64 => "Receive 64 byte frames.",
+    rx_65_127 => "Receive 65–127 byte frames.",
+    rx_carrier_error => "Receive carrier error count.",
+    rx_code_error => "Receive code error count.",
+    rx_control => "Receive control count.",
+    rx_drop => "Receive drop count.",
+    rx_error_events => "Receive error events count.",
+    rx_fragment => "Receive fragment count.",
+    rx_ip_header_checksum_error => "Receive IP header checksum error count.",
+    rx_jabber => "Receive jabber count.",
+    rx_length_error => "Receive length error count.",
+    rx_packet => "Receive packet count.",
+    rx_pause => "Receive pause count.",
+    rx_tcp_checksum_error => "Receive TCP checksum error count.",
+    rx_too_long => "Receive too long count.",
+    rx_too_short => "Receive too short count.",
+    rx_udp_checksum_error => "Receive UDP checksum error count.",
+    rx_unicast => "Receive unicast count.",
+    rx_unknown_op => "Receive unknown op count.",
+    tx_1024_1518 => "Transmit 1024–1518 byte frames.",
+    tx_128_255 => "Transmit 128–255 byte frames.",
+    tx_1519_max => "Transmit 1519–max byte frames.",
+    tx_256_511 => "Transmit 256–511 byte frames.",
+    tx_512_1023 => "Transmit 512–1023 byte frames.",
+    tx_64 => "Transmit 64 byte frames.",
+    tx_65_127 => "Transmit 65–127 byte frames.",
+    tx_carrier_sense_error => "Transmit carrier sense error count.",
+    tx_control => "Transmit control count.",
+    tx_deferred => "Transmit deferred count.",
+    tx_drop => "Transmit drop count.",
+    tx_drop_byte => "Transmit drop byte count.",
+    tx_drop_packet => "Transmit drop packet count.",
+    tx_drop_queue0_byte => "Transmit drop queue 0 byte count.",
+    tx_drop_queue0_packet => "Transmit drop queue 0 packet count.",
+    tx_drop_queue1_byte => "Transmit drop queue 1 byte count.",
+    tx_drop_queue1_packet => "Transmit drop queue 1 packet count.",
+    tx_drop_queue2_byte => "Transmit drop queue 2 byte count.",
+    tx_drop_queue2_packet => "Transmit drop queue 2 packet count.",
+    tx_drop_queue3_byte => "Transmit drop queue 3 byte count.",
+    tx_drop_queue3_packet => "Transmit drop queue 3 packet count.",
+    tx_drop_queue4_byte => "Transmit drop queue 4 byte count.",
+    tx_drop_queue4_packet => "Transmit drop queue 4 packet count.",
+    tx_drop_queue5_byte => "Transmit drop queue 5 byte count.",
+    tx_drop_queue5_packet => "Transmit drop queue 5 packet count.",
+    tx_drop_queue6_byte => "Transmit drop queue 6 byte count.",
+    tx_drop_queue6_packet => "Transmit drop queue 6 packet count.",
+    tx_drop_queue7_byte => "Transmit drop queue 7 byte count.",
+    tx_drop_queue7_packet => "Transmit drop queue 7 packet count.",
+    tx_excessive_deferred => "Transmit excessive deferred count.",
+    tx_fcs_error => "Transmit FCS error count.",
+    tx_fragment => "Transmit fragment count.",
+    tx_jabber => "Transmit jabber count.",
+    tx_multiple_collision => "Transmit multiple collision count.",
+    tx_packet => "Transmit packet count.",
+    tx_pause => "Transmit pause count.",
+    tx_queue0_byte => "Transmit queue 0 byte count.",
+    tx_queue0_packet => "Transmit queue 0 packet count.",
+    tx_queue1_byte => "Transmit queue 1 byte count.",
+    tx_queue1_packet => "Transmit queue 1 packet count.",
+    tx_queue2_byte => "Transmit queue 2 byte count.",
+    tx_queue2_packet => "Transmit queue 2 packet count.",
+    tx_queue3_byte => "Transmit queue 3 byte count.",
+    tx_queue3_packet => "Transmit queue 3 packet count.",
+    tx_queue4_byte => "Transmit queue 4 byte count.",
+    tx_queue4_packet => "Transmit queue 4 packet count.",
+    tx_queue5_byte => "Transmit queue 5 byte count.",
+    tx_queue5_packet => "Transmit queue 5 packet count.",
+    tx_queue6_byte => "Transmit queue 6 byte count.",
+    tx_queue6_packet => "Transmit queue 6 packet count.",
+    tx_queue7_byte => "Transmit queue 7 byte count.",
+    tx_queue7_packet => "Transmit queue 7 packet count.",
+    tx_rx_1024_1518 => "Combined transmit and receive 1024–1518 byte frames.",
+    tx_rx_1024_max => "Combined transmit and receive 1024–max byte frames.",
+    tx_rx_128_255 => "Combined transmit and receive 128–255 byte frames.",
+    tx_rx_1519_max => "Combined transmit and receive 1519–max byte frames.",
+    tx_rx_256_511 => "Combined transmit and receive 256–511 byte frames.",
+    tx_rx_512_1023 => "Combined transmit and receive 512–1023 byte frames.",
+    tx_rx_64 => "Combined transmit and receive 64 byte frames.",
+    tx_rx_65_127 => "Combined transmit and receive 65–127 byte frames.",
+    tx_single_collision => "Transmit single collision count.",
+    tx_too_long => "Transmit too long count.",
+    tx_too_short => "Transmit too short count.",
+    tx_total_collision => "Transmit total collision count.",
+    tx_unicast => "Transmit unicast count.",
 }

@@ -18,6 +18,12 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SystemNtpClientServers {
+    /// Resolved server address.
+    #[serde(
+        rename = "resolved-address",
+        deserialize_with = "mikrotik_common::serde::optional_empty_from_str"
+    )]
+    pub resolved_address: Option<IpAddr>,
     /// `RouterOS` `.id` field.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

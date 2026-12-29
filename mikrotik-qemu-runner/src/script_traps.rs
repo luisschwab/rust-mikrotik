@@ -9,7 +9,7 @@ use mikrotik_client::Error as ClientError;
 use mikrotik_types::api::system::Identity;
 use mikrotik_types::api::system::Script;
 use mikrotik_types::primitives::RouterOsId;
-use mikrotik_types::primitives::SensitiveString;
+use mikrotik_types::primitives::SensitiveBytes;
 
 use crate::Error;
 use crate::MikrotikD;
@@ -116,7 +116,7 @@ async fn run(client: &Client, router: &str, id: &str, ids: &[String], marker: &s
     let (before, _) = read::<Script>(client, "/system/script/print").await?;
     let target = find(&before, id)
         .ok_or_else(|| assertion(router, "/system/script/print", "owned source target disappeared"))?;
-    if target.source.as_ref().map(SensitiveString::expose_secret) != Some(source.as_str())
+    if target.source.as_ref().map(SensitiveBytes::expose_secret) != Some(source.as_bytes())
         || target.invalid == Some(true)
     {
         return Err(assertion(

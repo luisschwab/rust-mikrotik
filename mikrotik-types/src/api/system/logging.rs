@@ -109,6 +109,7 @@ pub struct LogEntry {
     /// Internal `RouterOS` row ID.
     pub id: Option<RouterOsId>,
     /// Log message text.
+    #[serde(deserialize_with = "crate::api::optional_display_text")]
     pub message: Option<String>,
     /// Time value associated with this entry.
     pub time: Option<String>,

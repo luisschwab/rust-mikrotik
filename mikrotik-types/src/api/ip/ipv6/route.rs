@@ -47,7 +47,7 @@ pub struct Ipv6Route {
     #[serde(deserialize_with = "crate::optional_from_str")]
     /// Destination address or destination address matcher.
     pub dst_address: Option<IpPrefix>,
-    #[serde(deserialize_with = "crate::optional_from_str")]
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
     /// Configured gateway value.
     pub gateway: Option<RouteGateway>,
     #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]

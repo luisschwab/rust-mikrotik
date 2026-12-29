@@ -67,5 +67,6 @@ fn ipv6_presence_and_empty_gateway_rules_remain_field_specific() {
     assert!(mikrotik_types::deserialize::<Ipv6Route>(&row).is_err());
     row.remove("disabled");
     row.insert("gateway".into(), String::new());
-    assert!(mikrotik_types::deserialize::<Ipv6Route>(&row).is_err());
+    assert!(strict::<Ipv6Route>(&row).gateway.is_none());
+    assert!("".parse::<mikrotik_types::primitives::routing::RouteGateway>().is_err());
 }

@@ -14,6 +14,9 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct InterfaceDetectInternetState {
+    /// Cloud round-trip time or status.
+    #[serde(rename = "cloud-rtt")]
+    pub cloud_rtt: Option<String>,
     /// `RouterOS` `.id` field.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

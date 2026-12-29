@@ -52,7 +52,7 @@ fn configured_legacy_ospf_and_mpls_rows_decode() {
     }))
     .unwrap();
     assert_eq!(accept.accept, Some(false));
-    assert_eq!(accept.prefix.unwrap().as_str(), "198.18.94.0/24");
+    assert_eq!(accept.prefix.unwrap().to_string(), "198.18.94.0/24");
 
     let advertise: MplsLdpAdvertiseFilter = serde_json::from_value(json!({
         ".id": "*5", "prefix": "198.18.95.0/24", "neighbor": "all",
@@ -60,7 +60,7 @@ fn configured_legacy_ospf_and_mpls_rows_decode() {
     }))
     .unwrap();
     assert_eq!(advertise.advertise, Some(false));
-    assert_eq!(advertise.prefix.unwrap().as_str(), "198.18.95.0/24");
+    assert_eq!(advertise.prefix.unwrap().to_string(), "198.18.95.0/24");
 }
 
 #[test]

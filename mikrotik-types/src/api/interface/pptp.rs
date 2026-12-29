@@ -16,6 +16,9 @@ use crate::primitives::interface::Mtu;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct InterfacePptpServerServer {
+    /// Device support information.
+    #[serde(rename = ".about")]
+    pub about: Option<String>,
     /// `RouterOS` `authentication` field.
     #[serde(rename = "authentication")]
     pub authentication: Option<String>,

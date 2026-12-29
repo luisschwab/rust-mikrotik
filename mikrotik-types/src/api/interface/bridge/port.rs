@@ -18,6 +18,9 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct BridgePortController {
+    /// Device support information.
+    #[serde(rename = ".about")]
+    pub about: Option<String>,
     /// Interfaces connecting controlled switches.
     #[serde(deserialize_with = "crate::comma_list_from_str")]
     pub cascade_ports: Vec<InterfaceName>,
@@ -32,6 +35,9 @@ pub struct BridgePortController {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct BridgePortExtender {
+    /// Device support information.
+    #[serde(rename = ".about")]
+    pub about: Option<String>,
     /// Interfaces carrying port-extender control traffic.
     #[serde(deserialize_with = "crate::comma_list_from_str")]
     pub control_ports: Vec<InterfaceName>,
@@ -46,6 +52,8 @@ pub struct BridgePortExtender {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct BridgePort {
+    /// Parent interface of the bridge port.
+    pub parent: Option<String>,
     /// Whether this port is trusted for ARP.
     #[serde(deserialize_with = "crate::optional_bool")]
     pub trusted_arp: Option<bool>,

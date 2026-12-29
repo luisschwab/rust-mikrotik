@@ -13,6 +13,35 @@ use crate::RouterOsId;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RoutingOspfInstance {
+    /// MPLS traffic engineering area.
+    #[serde(rename = "mpls-te-area")]
+    pub mpls_te_area: Option<String>,
+    /// MPLS traffic engineering router ID selector.
+    #[serde(rename = "mpls-te-router-id")]
+    pub mpls_te_router_id: Option<String>,
+    /// Policy for originating the default route.
+    #[serde(rename = "originate-default")]
+    pub originate_default: Option<String>,
+    /// Output routing filter chain.
+    #[serde(rename = "out-filter-chain")]
+    pub out_filter_chain: Option<String>,
+    /// Routing table used by this instance.
+    #[serde(rename = "routing-table")]
+    pub routing_table: Option<String>,
+    /// Database exchanges.
+    #[serde(rename = "db-exchanges", deserialize_with = "crate::optional_from_str")]
+    pub db_exchanges: Option<u64>,
+    /// Shortest-path calculations.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub dijkstras: Option<u64>,
+    /// Active router ID.
+    #[serde(rename = "effective-router-id", deserialize_with = "crate::optional_from_str")]
+    pub effective_router_id: Option<core::net::Ipv4Addr>,
+    /// Imported external routes.
+    #[serde(rename = "external-imports", deserialize_with = "crate::optional_from_str")]
+    pub external_imports: Option<u64>,
+    /// Routing protocols redistributed into OSPF.
+    pub redistribute: Option<String>,
     /// `RouterOS` `.id` field.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

@@ -15,6 +15,25 @@ use crate::primitives::system::RouterOsDuration;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct RoutingOspfInterfaceV6 {
+    /// Backup designated router.
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
+    pub backup_designated_router: Option<core::net::Ipv4Addr>,
+    /// Designated router.
+    #[serde(deserialize_with = "mikrotik_common::serde::optional_empty_from_str")]
+    pub designated_router: Option<core::net::Ipv4Addr>,
+    /// Active OSPF network type.
+    pub used_network_type: Option<String>,
+    /// Fully adjacent neighbors.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub adjacent_neighbors: Option<u32>,
+    /// Owning OSPF instance.
+    pub instance: Option<String>,
+    /// Local interface address.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub ip_address: Option<core::net::IpAddr>,
+    /// Discovered neighbors.
+    #[serde(deserialize_with = "crate::optional_from_str")]
+    pub neighbors: Option<u32>,
     /// Internal `RouterOS` row ID.
     #[serde(rename = ".id", deserialize_with = "crate::optional_from_str")]
     pub id: Option<RouterOsId>,

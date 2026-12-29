@@ -209,6 +209,8 @@ mod tests {
     use mikrotik_types::target::Credentials;
     use rustls::client::WebPkiServerVerifier;
     use rustls::pki_types::pem::PemObject as _;
+    use tokio::net::TcpListener;
+    use tokio::time::timeout;
 
     use super::*;
     use crate::TrustedCas;
@@ -314,7 +316,7 @@ mod tests {
 
     #[tokio::test]
     async fn api_ssl_transport_rejects_non_tls_peers_after_tcp_connect() {
-        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
         let server = tokio::spawn(async move {
             let (mut stream, _) = listener.accept().await.unwrap();
@@ -331,6 +333,39 @@ mod tests {
         .with_port(port);
         assert!(matches!(connect_stream(&tls).await, Err(Error::Tls(_))));
         server.await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn truncated_tls_handshake_never_falls_back_to_plaintext_login() {
+        for policy in [TlsPolicy::Verify, TlsPolicy::Insecure] {
+            let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let builder = ClientBuilder::new(
+                "127.0.0.1",
+                Protocol::ApiSsl,
+                Credentials::new("test", Some("private-password".into())),
+            )
+            .with_port(listener.local_addr().unwrap().port())
+            .with_tls_policy(policy);
+            let peer = tokio::spawn(async move {
+                let (mut stream, _) = listener.accept().await.unwrap();
+                let mut header = [0; 5];
+                stream.read_exact(&mut header).await.unwrap();
+                assert_eq!(header[0], 22);
+                let mut hello = vec![0; usize::from(u16::from_be_bytes([header[3], header[4]]))];
+                stream.read_exact(&mut hello).await.unwrap();
+                assert_eq!(hello[0], 1);
+                stream.write_all(&[22, 3, 3, 0, 10, 2]).await.unwrap();
+                stream.shutdown().await.unwrap();
+                let mut remaining = Vec::new();
+                stream.read_to_end(&mut remaining).await.unwrap();
+                assert!(!remaining.windows(6).any(|window| window == b"/login"));
+            });
+            let result = timeout(Duration::from_secs(3), Session::connect(&builder))
+                .await
+                .unwrap();
+            assert!(matches!(result, Err(Error::Tls(_))));
+            peer.await.unwrap();
+        }
     }
 
     const CA: &[u8] = include_bytes!("../tests/fixtures/router-ca.pem");

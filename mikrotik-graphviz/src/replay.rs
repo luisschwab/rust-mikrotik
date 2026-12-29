@@ -159,3 +159,59 @@ fn failure_kind_from_message(message: &str) -> InferredDeviceFailure {
         InferredDeviceFailure::Unreachable
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn failure_overlay_preserves_the_collected_snapshot_and_inventory_identity() {
+        let mut snapshot = RouterOsSnapshot::default();
+        snapshot.system.routerboard.serial_number = Some("stale".into());
+        let graph = TopologyReplay {
+            devices: vec![ReplayDevice {
+                serial: "inventory".into(),
+                target_address: "192.0.2.1:8728".parse().unwrap(),
+                management_addresses: vec![],
+                device_kind: Some("switch".into()),
+                snapshot,
+            }],
+            failures: vec![ReplayFailure {
+                target_address: "192.0.2.1:8728".into(),
+                message: "Authentication failed".into(),
+                name: Some("edge".into()),
+            }],
+            seeds: vec![],
+        }
+        .into_graph();
+        assert_eq!(graph.nodes.len(), 1);
+        let node = &graph.nodes[0];
+        assert_eq!(node.role, Some(DeviceRole::Switch));
+        let snapshot = node.snapshot.as_ref().unwrap();
+        assert_eq!(snapshot.system.routerboard.serial_number.as_deref(), Some("inventory"));
+        let inferred = node.inferred.as_ref().unwrap();
+        assert_eq!(inferred.identity.as_deref(), Some("edge"));
+        assert_eq!(inferred.failure, Some(InferredDeviceFailure::WrongCredentials));
+    }
+
+    #[test]
+    fn failures_merge_by_ip_across_ports_and_keep_unparsed_targets_distinct() {
+        let mut graph = build_graph::<GraphSnapshot, _>([], []);
+        add_collection_failures_to_graph(
+            &mut graph,
+            vec![
+                ("[2001:db8::1]:8728".into(), "timeout".into(), Some("tower".into())),
+                ("[2001:db8::1]:8729".into(), "Connection refused".into(), None),
+                ("relay.invalid".into(), "timeout".into(), None),
+            ],
+        );
+        assert_eq!(graph.nodes.len(), 2);
+        let tower = graph.nodes[0].inferred.as_ref().unwrap();
+        assert_eq!(tower.identity.as_deref(), Some("tower"));
+        assert_eq!(tower.failure, Some(InferredDeviceFailure::ApiRefused));
+        let relay = graph.nodes[1].inferred.as_ref().unwrap();
+        assert_eq!(relay.identity.as_deref(), Some("relay.invalid"));
+        assert_eq!(relay.management_address, None);
+        assert_eq!(relay.failure, Some(InferredDeviceFailure::Unreachable));
+    }
+}

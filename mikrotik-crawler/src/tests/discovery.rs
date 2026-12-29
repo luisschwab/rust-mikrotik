@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+use core::future::pending;
 use core::num::NonZeroUsize;
 
 use tokio::sync::broadcast;
+use tokio::sync::mpsc;
+use tokio::sync::oneshot;
+use tokio::time::timeout;
 
 use super::*;
 use crate::FailureKind;
@@ -280,4 +284,75 @@ async fn crawl_uses_static_target_resolver_for_discovered_neighbors() {
         vec!["127.0.0.1:5001".to_owned(), "127.0.0.1:5002".to_owned()]
     );
     assert_eq!(collected_count(&report.graph), 2);
+}
+
+#[tokio::test]
+async fn duplicate_seeds_and_unresolvable_neighbors_do_not_consume_the_device_budget() {
+    let mut missing = neighbor("ether1", "10.0.0.3", "missing");
+    missing.address = None;
+    let seed = snapshot(
+        "10.0.0.1",
+        "seed",
+        "s1",
+        [
+            missing,
+            neighbor("ether2", "2001:db8::1", "filtered"),
+            neighbor("ether3", "10.0.0.4", "unmapped"),
+            neighbor("ether4", "10.0.0.2", "reachable"),
+        ],
+    );
+    let factory = Arc::new(FakeFactory::new(vec![
+        seed,
+        snapshot("10.0.0.2", "reachable", "s2", []),
+    ]));
+    let resolver = StaticTargetResolver::new()
+        .with_target("2001:db8::1".parse().unwrap(), socket("10.0.0.5"))
+        .with_target("10.0.0.2".parse().unwrap(), socket("10.0.0.2"));
+    let report = Crawler::new(factory.clone())
+        .with_config(CrawlConfig {
+            max_devices: 2,
+            address_family: AddressFamily::Ipv4,
+            ..CrawlConfig::default()
+        })
+        .with_target_resolver(Arc::new(resolver))
+        .crawl_many([target("10.0.0.1"), target("10.0.0.1")])
+        .await
+        .unwrap();
+    assert!(report.failed_targets.is_empty());
+    assert_eq!(collected_count(&report.graph), 2);
+    assert_eq!(factory.connects(), ["10.0.0.1:8728", "10.0.0.2:8728"]);
+}
+
+/// Dropping a connection future closes its channel, even when it never resolved.
+#[derive(Debug)]
+struct PendingConnector(mpsc::Sender<oneshot::Receiver<()>>);
+
+impl SnapshotClientConnector for PendingConnector {
+    fn connect<'a>(&'a self, _target: &'a DeviceTarget) -> BoxFuture<'a, Result<Arc<dyn DiscoveryClient>>> {
+        Box::pin(async move {
+            let (_guard, closed) = oneshot::channel();
+            self.0.send(closed).await.unwrap();
+            pending().await
+        })
+    }
+}
+
+#[tokio::test]
+async fn cancelling_a_crawl_drops_every_in_flight_connection() {
+    timeout(Duration::from_secs(3), async {
+        let (tx, mut rx) = mpsc::channel(2);
+        let crawler = Crawler::new(Arc::new(PendingConnector(tx))).with_config(CrawlConfig {
+            max_concurrency: NonZeroUsize::new(2).unwrap(),
+            ..CrawlConfig::default()
+        });
+        let task = tokio::spawn(async move { crawler.crawl_many([target("10.0.0.1"), target("10.0.0.2")]).await });
+        let first = rx.recv().await.unwrap();
+        let second = rx.recv().await.unwrap();
+        task.abort();
+        assert!(task.await.unwrap_err().is_cancelled());
+        assert!(first.await.is_err());
+        assert!(second.await.is_err());
+    })
+    .await
+    .unwrap();
 }

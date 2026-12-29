@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+use mikrotik_types::api::events::RowChange;
+
 use super::*;
 
 #[tokio::test]
@@ -153,4 +155,49 @@ async fn stream_deadline_cancels_even_without_reply_rows() {
     assert!(rows.is_empty());
     assert_eq!(client.call("/system/identity/print", &[]).await.unwrap().len(), 1);
     server.await.unwrap();
+}
+
+#[tokio::test]
+async fn sampled_listener_preserves_updates_and_sparse_removals_in_order() {
+    let (stream, mut peer) = tokio::io::duplex(4096);
+    let server = tokio::spawn(async move {
+        let tag = format!(".tag={}", read_command_tag(&mut peer).await);
+        let mut bytes = sentence(&[b"!re", tag.as_bytes(), b"=.dead=false", b"=name=edge"]);
+        bytes.extend(sentence(&[b"!re", tag.as_bytes(), b"=.dead=true", b"=.id=*A"]));
+        bytes.extend(sentence(&[b"!done", tag.as_bytes()]));
+        peer.write_all(&bytes).await.unwrap();
+    });
+    let changes = test_client(stream)
+        .sample_changes::<TestIdentity>(
+            "/system/identity/listen",
+            &[],
+            Duration::from_secs(2),
+            NonZeroUsize::new(4).unwrap(),
+        )
+        .await
+        .unwrap();
+    assert!(
+        matches!(&changes[..],[RowChange::Changed(row),RowChange::Removed(removed)] if row.name=="edge" && removed.id().as_str()=="*A")
+    );
+    server.await.unwrap();
+}
+
+#[test]
+fn invalid_listener_markers_report_the_original_index_and_redact_secrets() {
+    let path = "/system/identity/listen";
+    for marker in ["", "not-a-boolean"] {
+        let rows = [
+            Row::from([("name".into(), "first".into())]),
+            Row::from([
+                (".dead".into(), marker.into()),
+                ("password".into(), "private-value".into()),
+            ]),
+        ];
+        let Err(Error::Decode(error)) = Client::decode_change_rows::<TestIdentity>(path, &rows) else {
+            panic!("malformed marker accepted")
+        };
+        assert_eq!(error.command(), path);
+        assert_eq!(error.row_index(), 1);
+        assert!(!format!("{error:?}").contains("private-value"));
+    }
 }

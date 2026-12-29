@@ -9,6 +9,8 @@ use tokio::net::TcpListener;
 
 use super::*;
 use crate::schema_audit::SchemaObservation;
+use crate::schema_audit::test_router::Exchange;
+use crate::schema_audit::test_router::Router;
 
 #[tokio::test]
 async fn probe_reconnect_budget_bounds_an_unresponsive_login() {
@@ -677,4 +679,75 @@ fn singleton_getter_omits_an_advertised_but_unusable_number_argument() {
         getter_number(&entry, &unidentified, unidentified.fields.get("enabled")),
         Err(CommandFailureKind::MissingScalar)
     );
+}
+
+#[tokio::test]
+async fn incomplete_discovery_retains_sibling_commands_and_the_exact_bad_path() {
+    let inspect = "/console/inspect";
+    let router = Router::start(vec![
+        Exchange::reply(
+            inspect,
+            &[
+                &["!re", "=type=child", "=node-type=dir", "=name=ip"],
+                &["!re", "=type=child", "=node-type=dir", "=name=ip"],
+                &["!re", "=type=child", "=node-type=dir", "=name=.."],
+                &["!re", "=type=child", "=node-type=dir", "=name=bad"],
+            ],
+        ),
+        Exchange::reply(inspect, &[&["!re", "=type=child", "=name=missing-kind"]]),
+        Exchange::reply(
+            inspect,
+            &[
+                &["!re", "=type=child", "=node-type=cmd", "=name=print"],
+                &["!re", "=type=child", "=node-type=cmd", "=name=get"],
+            ],
+        ),
+        Exchange::reply(inspect, &[]),
+        Exchange::reply(
+            inspect,
+            &[&["!re", "=type=child", "=node-type=arg", "=name=value-name"]],
+        ),
+        Exchange::reply(
+            inspect,
+            &[&["!re", "=type=syntax", "=symbol-type=explanation", "=symbol=address"]],
+        ),
+    ])
+    .await;
+    let mut probe = Probe::connect(&router.target).await.unwrap();
+    let inventory = discovery::discover(&mut probe, &MikrotikDConfig::new("fixture")).await;
+    assert_eq!(inventory.discovery, DiscoveryStatus::Incomplete);
+    assert_eq!(inventory.discovery_failures.len(), 1);
+    let error = &inventory.discovery_failures[0];
+    assert_eq!(error.kind, CommandFailureKind::Decoding);
+    assert_eq!(error.command, "/console/inspect request=child path=bad");
+    assert_eq!(inventory.commands.len(), 2);
+    assert_eq!(inventory.commands[0].command, "/ip/get");
+    assert_eq!(inventory.commands[1].command, "/ip/print");
+    for entry in inventory.commands {
+        assert_eq!(entry.readable_properties, BTreeSet::from(["address".into()]));
+    }
+    assert_eq!(probe.inspections, 6);
+    let requests = router.requests().await;
+    assert!(requests[5].contains(&"=path=ip,get,value-name".into()));
+}
+
+#[tokio::test]
+async fn only_an_unsupported_root_marks_discovery_unsupported() {
+    for (message, status) in [
+        ("no such command", DiscoveryStatus::Unsupported),
+        ("invalid request", DiscoveryStatus::Incomplete),
+    ] {
+        let router = Router::start(vec![Exchange::reply(
+            "/console/inspect",
+            &[&["!trap", &format!("=message={message}")]],
+        )])
+        .await;
+        let mut probe = Probe::connect(&router.target).await.unwrap();
+        let result = discovery::discover(&mut probe, &MikrotikDConfig::new("fixture")).await;
+        assert_eq!(result.discovery, status);
+        assert!(result.commands.is_empty());
+        assert_eq!(result.discovery_failures.len(), 1);
+        assert_eq!(probe.inspections, 0);
+        assert_eq!(router.requests().await.len(), 1);
+    }
 }

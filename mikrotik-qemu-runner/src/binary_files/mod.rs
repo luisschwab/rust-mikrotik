@@ -295,3 +295,23 @@ async fn chunks(guest: &MikrotikD, client: &Client, audit: &mut BinaryFileAudit)
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_router::Exchange;
+    use crate::test_router::Router;
+
+    #[tokio::test]
+    async fn file_inventory_retains_exact_bytes_but_never_displays_contents() {
+        let router = Router::start(vec![Exchange::binary_row(
+            "/file/print",
+            &[b"=.id=*1", b"=name=test.txt", b"=size=9", b"=contents=secret\xff\0\n"],
+        )])
+        .await;
+        let rows = files(&router.client().await).await.unwrap();
+        assert_eq!(rows[0].contents.as_ref().unwrap().expose_secret(), b"secret\xff\0\n");
+        assert!(!format!("{rows:?}").contains("secret"));
+        assert_eq!(router.requests().await.len(), 1);
+    }
+}

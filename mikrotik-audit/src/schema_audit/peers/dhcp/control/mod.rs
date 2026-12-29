@@ -93,3 +93,103 @@ pub(super) async fn collect(
     super::static_lease::collect(client, server, version, mac, report, commands).await?;
     super::reconfigure::collect(client, server, version, mac, report, commands).await
 }
+
+#[cfg(test)]
+mod tests {
+    use mikrotik_common::row::Row;
+    use serde::Deserialize;
+
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[derive(Deserialize)]
+    struct Binding {
+        router_os_version: String,
+        row: Row,
+    }
+
+    #[derive(Deserialize)]
+    struct Capture {
+        command: String,
+        router_os_version: String,
+        rows: Vec<Row>,
+    }
+
+    #[tokio::test]
+    async fn renewal_requires_a_longer_lifetime_and_failed_release_still_restores_the_server() {
+        let version = "7.24.5";
+        let bindings: Vec<Binding> = serde_json::from_str(include_str!(
+            "../../../../../../mikrotik-types/tests/fixtures/chr-dhcp-client-caps-managers.json"
+        ))
+        .unwrap();
+        let captures: Vec<Capture> = serde_json::from_str(include_str!(
+            "../../../../../../mikrotik-types/tests/fixtures/chr-dhcp-live.json"
+        ))
+        .unwrap();
+        let binding = bindings
+            .into_iter()
+            .find(|c| c.router_os_version == version)
+            .unwrap()
+            .row;
+        let mut old = binding.clone();
+        old.insert("expires-after".into(), "1m".into());
+        let print = "/ip/dhcp-client/print";
+        let lease = "/ip/dhcp-server/lease/print";
+        let server_print = "/ip/dhcp-server/print";
+        let rows = |path: &str| {
+            &captures
+                .iter()
+                .find(|c| c.router_os_version == version && c.command == path)
+                .unwrap()
+                .rows
+        };
+        let mut stopped = rows(server_print).clone();
+        stopped[0].insert("disabled".into(), "true".into());
+        let bound = || Exchange::rows(print, core::slice::from_ref(&binding));
+        let client = Router::start(vec![
+            Exchange::rows(print, core::slice::from_ref(&old)),
+            Exchange::reply("/ip/dhcp-client/renew", &[]),
+            Exchange::rows(print, &[old]),
+            bound(),
+            bound(),
+            bound(),
+            bound(),
+            Exchange::reply("/ip/dhcp-client/release", &[&["!trap", "=message=release failed"]]),
+        ])
+        .await;
+        let server = Router::start(vec![
+            Exchange::rows(lease, rows(lease)),
+            Exchange::rows(lease, rows(lease)),
+            Exchange::rows(lease, rows(lease)),
+            Exchange::rows(lease, rows(lease)),
+            Exchange::rows(server_print, rows(server_print)),
+            Exchange::reply("/ip/dhcp-server/disable", &[]),
+            Exchange::rows(server_print, &stopped),
+            Exchange::reply("/ip/dhcp-server/enable", &[]),
+            Exchange::rows(server_print, rows(server_print)),
+        ])
+        .await;
+        let mut commands = [Vec::new(), Vec::new()];
+        let mut report = SchemaAuditReport::default();
+        let mac = rows(lease)[0]["active-mac-address"].parse().unwrap();
+        let error = collect(
+            &client.client().await,
+            &server.client().await,
+            version,
+            mac,
+            &mut report,
+            &mut commands,
+        )
+        .await
+        .unwrap_err();
+        assert!(error.to_string().contains("/ip/dhcp-client/release"), "{error}");
+        assert_eq!(commands[0].len(), 1);
+        assert_eq!(commands[0][0].command, "/ip/dhcp-client/renew");
+        assert_eq!(commands[1][1].command, "/ip/dhcp-server/enable");
+        assert!(report.target_failures.is_empty());
+        assert!(client.requests().await[1].contains(&format!("=numbers={}", binding[".id"])));
+        let requests = server.requests().await;
+        assert_eq!(requests[5][1], requests[7][1]);
+    }
+}

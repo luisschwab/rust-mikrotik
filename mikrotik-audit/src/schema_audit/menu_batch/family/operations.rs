@@ -200,6 +200,7 @@ impl MenuFamily {
             Self::WifiInterworking => ("domain-names", "audit.invalid"),
             Self::BridgeNat | Self::BridgeFilter => ("dst-address", "198.51.100.0/24"),
             Self::HotspotWalledGarden => ("dst-port", "8080"),
+            Self::PppSecret => ("local-address", "198.51.100.2"),
             Self::PppProfile => ("rate-limit", "1000000/1000000"),
             Self::CommunityList | Self::LargeCommunityList | Self::ExtendedCommunityList => ("regexp", "64512.*"),
             Self::BridgeCalea | Self::FirewallCalea => ("dst-address", "198.51.100.0/24"),

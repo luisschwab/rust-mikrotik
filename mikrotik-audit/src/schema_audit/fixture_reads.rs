@@ -227,3 +227,49 @@ pub(super) fn bootstrap_report(version: &str, responses: &[BootstrapResponseAudi
     }
     report
 }
+
+#[cfg(test)]
+mod tests {
+    use mikrotik_qemu_runner::RouterCommand;
+
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn finite_reads_preserve_empty_and_invalid_rows_without_replaying_mutations() {
+        let file = "/file/read";
+        let check = "/system/check-installation";
+        let caps = "/caps-man/actual-interface-configuration/print";
+        let router = Router::start(vec![
+            Exchange::reply(file, &[&["!re", "=data=private-fixture-content"]]),
+            Exchange::reply(check, &[&["!re", "=.section=invalid"]]),
+            Exchange::reply(caps, &[]),
+        ])
+        .await;
+        let mut config = MikrotikDConfig::new("fixture");
+        config.bootstrap = vec![
+            RouterCommand::new("/caps-man/interface/add"),
+            RouterCommand::new(file).with_attribute("file", "fixture.txt"),
+            RouterCommand::new(check),
+        ];
+        let report = audit_fixture_reads(&router.target, &config, &[]).await;
+        assert_eq!(router.requests().await[0], [file, "=file=fixture.txt"]);
+        assert_eq!(report.target_failures.len(), 1);
+        assert!(report.target_failures[0].message.contains(check));
+        assert_eq!(report.decode_failures[0].command, check);
+        assert_eq!(report.coverage_failures[0].command, caps);
+        assert_eq!(report.coverage_failures[0].kind, SchemaCoverageFailureKind::Empty);
+        assert!(
+            report
+                .observations
+                .iter()
+                .any(|o| o.command == file && o.observed_fields.contains("data"))
+        );
+        assert!(
+            !serde_json::to_string(&report)
+                .unwrap()
+                .contains("private-fixture-content")
+        );
+    }
+}

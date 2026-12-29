@@ -100,3 +100,75 @@ impl Upstream {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn restore_preserves_individual_peer_dns_settings_by_native_id() {
+        const ROWS: &[&[&str]] = &[
+            &["!re", "=.id=*A", "=interface=ether1", "=use-peer-dns=true"],
+            &["!re", "=.id=*B", "=interface=ether2", "=use-peer-dns=false"],
+        ];
+        let router = Router::start(vec![
+            Exchange::reply("/ip/dhcp-client/print", ROWS),
+            Exchange::reply("/ip/dhcp-client/set", &[]),
+            Exchange::reply("/ip/dhcp-client/set", &[]),
+            Exchange::reply("/ip/dns/print", &[&["!re"]]),
+            Exchange::reply("/ip/dhcp-client/set", &[]),
+            Exchange::reply("/ip/dhcp-client/set", &[]),
+            Exchange::reply("/ip/dhcp-client/print", ROWS),
+        ])
+        .await;
+        let client = router.client().await;
+        let mut report = SchemaAuditReport::default();
+        let version = "7.24.8";
+        let upstream = Upstream::capture(&client, version, &mut report).await.unwrap();
+        upstream.disable(&client, version, &mut report).await.unwrap();
+        upstream.restore(&client, version, &mut report).await.unwrap();
+        let requests = router.requests().await;
+        for (index, id, value) in [(1, "*A", "no"), (2, "*B", "no"), (4, "*A", "yes"), (5, "*B", "no")] {
+            assert_eq!(requests[index].len(), 3);
+            assert!(requests[index].contains(&format!("=numbers={id}")));
+            assert!(requests[index].contains(&format!("=use-peer-dns={value}")));
+        }
+    }
+
+    #[tokio::test]
+    async fn restoring_peer_dns_cannot_mask_a_changed_management_route() {
+        let print = "/ip/dhcp-client/print";
+        let router = Router::start(vec![
+            Exchange::reply(
+                print,
+                &[&[
+                    "!re",
+                    "=.id=*1",
+                    "=interface=ether1",
+                    "=use-peer-dns=true",
+                    "=add-default-route=yes",
+                ]],
+            ),
+            Exchange::reply("/ip/dhcp-client/set", &[]),
+            Exchange::reply(
+                print,
+                &[&[
+                    "!re",
+                    "=.id=*1",
+                    "=interface=ether1",
+                    "=use-peer-dns=true",
+                    "=add-default-route=no",
+                ]],
+            ),
+        ])
+        .await;
+        let client = router.client().await;
+        let mut report = SchemaAuditReport::default();
+        let upstream = Upstream::capture(&client, "7.24.5", &mut report).await.unwrap();
+        let error = upstream.restore(&client, "7.24.5", &mut report).await.unwrap_err();
+        assert!(matches!(error,Error::StateMismatch{command,..} if command=="/ip/dhcp-client/set"));
+        assert_eq!(router.requests().await.len(), 3);
+    }
+}

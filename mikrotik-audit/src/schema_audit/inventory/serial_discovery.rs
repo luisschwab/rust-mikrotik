@@ -619,6 +619,22 @@ mod tests {
     }
 
     #[test]
+    fn truncated_serial_help_cannot_establish_an_empty_grammar() {
+        for reply in [
+            b"".as_slice(),
+            b"[admin@CHR] > /ip pool get value-name=",
+            b"\x1b[31mValueNam\x1b[",
+        ] {
+            assert!(parse_property_help(reply).is_err());
+        }
+        assert!(
+            parse_property_help(b"\x1b[32mValueName ::=\x1b[0m\r\n")
+                .unwrap()
+                .is_empty()
+        );
+    }
+
+    #[test]
     fn value_name_help_supplies_readable_properties_missing_from_print() {
         let names = parse_property_names(
             b"ValueName ::= actual-interface | address | ...\r\n  actual-interface -- Actual interfaces\r\n  broadcast -- Broadcast address\r\n  disabled -- Defines whether item is ignored\r\n",

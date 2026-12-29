@@ -52,3 +52,33 @@ pub(super) async fn configure(client: &Client, server: &Client) -> Result<()> {
     .await?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn endpoints_share_the_service_and_keep_the_management_route() {
+        let client = Router::start(vec![Exchange::reply("/interface/pppoe-client/add", &[])]).await;
+        let server = Router::start(vec![
+            Exchange::reply("/ppp/secret/add", &[]),
+            Exchange::reply("/interface/pppoe-server/server/add", &[]),
+        ])
+        .await;
+        configure(&client.client().await, &server.client().await).await.unwrap();
+        let server = server.requests().await;
+        let client = client.requests().await;
+        assert!(server[0].contains(&format!("=name={USER}")));
+        assert!(client[0].contains(&format!("=user={USER}")));
+        for endpoint in [&server[1], &client[0]] {
+            assert!(endpoint.contains(&format!("=service-name={USER}")));
+            assert!(endpoint.contains(&"=interface=ether2".into()));
+        }
+        assert!(server[1].contains(&"=authentication=pap".into()));
+        assert!(client[0].contains(&"=allow=pap".into()));
+        assert!(client[0].contains(&"=add-default-route=no".into()));
+        assert!(client[0].contains(&"=use-peer-dns=no".into()));
+    }
+}

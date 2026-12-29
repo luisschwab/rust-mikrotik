@@ -417,7 +417,109 @@ fn failed(command: &str, message: &str) -> Error {
 
 #[cfg(test)]
 mod tests {
+    use mikrotik_qemu_runner::OwnedDiskSize;
+    use mikrotik_qemu_runner::RouterCommand;
+    use mikrotik_qemu_runner::RouterOsVersion;
+    use mikrotik_types::api::service::DiskTestPattern;
+
     use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn format_selects_by_serial_and_capacity_and_rejects_peer_changes() {
+        let router_config = MikrotikDConfig::new("test")
+            .with_version(RouterOsVersion::V7_24_5)
+            .with_owned_disks(vec![OwnedDiskSize::new(64).unwrap(), OwnedDiskSize::new(96).unwrap()]);
+        let ownership = Ownership::new(&router_config).unwrap();
+        let print = "/disk/print";
+        let peer = [
+            "!re",
+            "=.id=*A",
+            "=serial=audit-data-1",
+            "=size=100663296",
+            "=mounted=false",
+        ];
+        let blank = [
+            "!re",
+            "=.id=*B",
+            "=serial=audit-data-0",
+            "=size=67108864",
+            "=mounted=false",
+        ];
+        let mounted = [
+            "!re",
+            "=.id=*B",
+            "=serial=audit-data-0",
+            "=size=67108864",
+            "=mounted=true",
+            "=fs=ext4",
+        ];
+        for already_mounted in [false, true] {
+            let mut script = vec![Exchange::reply(
+                print,
+                &[&peer, if already_mounted { &mounted[..] } else { &blank[..] }],
+            )];
+            if !already_mounted {
+                script.extend([
+                    Exchange::reply("/disk/format", &[&["!re", "=formatted=100"]]),
+                    Exchange::reply(
+                        print,
+                        &[
+                            &mounted,
+                            &[
+                                "!re",
+                                "=.id=*A",
+                                "=serial=audit-data-1",
+                                "=size=100663296",
+                                "=mounted=true",
+                            ],
+                        ],
+                    ),
+                ]);
+            }
+            let router = Router::start(script).await;
+            let mut commands = Vec::new();
+            let error = Box::pin(collect(
+                &router.client().await,
+                "7.24.5",
+                "test",
+                &ownership,
+                OwnedStorageAuditOptions::new(OwnedStorageContract::All, DiskTestPattern::Sequential),
+                &mut SchemaAuditReport::default(),
+                &mut commands,
+            ))
+            .await
+            .unwrap_err();
+            let expected = if already_mounted {
+                "not positively blank"
+            } else {
+                "independent owned disk changed"
+            };
+            assert!(error.to_string().contains(expected), "{error}");
+            assert_eq!(commands.len(), 1);
+            assert_eq!(commands[0].command, print);
+            let requests = router.requests().await;
+            if already_mounted {
+                assert_eq!(requests.len(), 1);
+            } else {
+                assert!(requests[1].contains(&"=numbers=*B".into()));
+                assert!(requests[1].contains(&"=file-system=ext4".into()));
+            }
+        }
+    }
+
+    #[test]
+    fn ambiguous_disk_configurations_are_refused_before_boot() {
+        let size = OwnedDiskSize::new(64).unwrap();
+        let config = MikrotikDConfig::new("test");
+        assert!(Ownership::new(&config).is_err());
+        assert!(Ownership::new(&config.clone().with_owned_disks(vec![size, size])).is_err());
+        let configured = config
+            .with_owned_disks(vec![size, OwnedDiskSize::new(96).unwrap()])
+            .with_bootstrap(RouterCommand::new("/system/identity/print"));
+        assert!(Ownership::new(&configured).is_err());
+    }
 
     #[test]
     fn downstream_scan_failure_retains_its_exact_command() {

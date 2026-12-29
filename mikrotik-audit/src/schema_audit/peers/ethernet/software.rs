@@ -116,3 +116,49 @@ fn generic_interface<'a>(rows: &'a [Interface], name: &str) -> Result<&'a Interf
     }
     Ok(row)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn reset_must_preserve_management_counters_and_allow_new_traffic() {
+        let print = "/interface/print";
+        let reset = "/interface/ethernet/reset-counters";
+        let management = ["!re", "=.id=*1", "=name=ether1", "=rx-byte=900", "=tx-byte=800"];
+        let busy = ["!re", "=.id=*2", "=name=ether2", "=rx-byte=120000", "=tx-byte=125000"];
+        let idle = ["!re", "=.id=*2", "=name=ether2", "=rx-byte=0", "=tx-byte=0"];
+        let damaged = ["!re", "=.id=*1", "=name=ether1", "=rx-byte=0", "=tx-byte=0"];
+        let selected = EthernetInterface {
+            id: Some("*A".parse().unwrap()),
+            ..EthernetInterface::default()
+        };
+        for preserved in [true, false] {
+            let mut script = vec![
+                Exchange::reply(print, &[&management, &busy]),
+                Exchange::reply(reset, &[]),
+                Exchange::reply(print, &[if preserved { &management } else { &damaged }, &idle]),
+            ];
+            if preserved {
+                let response = &["!re", "=time=1ms", "=size=1400"][..];
+                script.push(Exchange::reply("/ping", &[response; 90]));
+                script.push(Exchange::reply(print, &[&management, &busy]));
+            }
+            let router = Router::start(script).await;
+            let mut commands = Vec::new();
+            let outcome = exercise(
+                &router.client().await,
+                "7.24.5",
+                &mut SchemaAuditReport::default(),
+                &mut commands,
+                &selected,
+            )
+            .await;
+            assert_eq!(outcome.is_ok(), preserved, "{outcome:?}");
+            assert_eq!(commands.len(), usize::from(preserved));
+            assert_eq!(router.requests().await[1], [reset, "=numbers=*A"]);
+        }
+    }
+}

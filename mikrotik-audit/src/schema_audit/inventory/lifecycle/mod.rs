@@ -340,6 +340,33 @@ mod tests {
     use mikrotik_types::deserialize;
 
     use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn failed_marker_readback_blocks_reboot_and_rejected_transitions_remain_errors() {
+        let print = "/interface/bridge/print";
+        let reboot = "/system/reboot";
+        let router = Router::start(vec![
+            Exchange::reply(print, &[]),
+            Exchange::reply("/interface/bridge/add", &[]),
+            Exchange::reply(print, &[&["!re", "=name=unrelated"]]),
+        ])
+        .await;
+        let failure = restart(&router.target, reboot, "7.24.5").await.unwrap_err();
+        assert_eq!(failure.command, reboot);
+        assert_eq!(failure.kind, CommandFailureKind::ValueMismatch);
+        let requests = router.requests().await;
+        assert_eq!(requests.len(), 3);
+        assert!(requests[1].contains(&format!("=name={MARKER}")));
+        let rejected = Router::start(vec![Exchange::reply(reboot, &[&["!trap", "=message=reboot refused"]])]).await;
+        let failure = invoke_transition(&rejected.client().await, reboot, &[])
+            .await
+            .unwrap_err();
+        assert_eq!(failure.command, reboot);
+        assert_eq!(failure.kind, CommandFailureKind::Trap);
+        assert_eq!(rejected.requests().await.len(), 1);
+    }
 
     #[test]
     fn shutdown_login_trap_is_transient_but_rejected_credentials_are_not() {

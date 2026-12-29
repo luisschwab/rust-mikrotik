@@ -351,6 +351,8 @@ mod tests {
     use serde::Deserialize;
 
     use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
 
     #[derive(Deserialize)]
     struct Capture {
@@ -395,6 +397,47 @@ mod tests {
         }
         for prefix in ["2001:db8:700::/64", "192.0.2.0/24", "2001:db8:600::/56"] {
             assert!(!owned_prefix(&prefix.parse().unwrap()));
+        }
+    }
+
+    #[tokio::test]
+    async fn captured_delegation_requires_a_matching_dynamic_pool_and_route() {
+        let captures: Vec<Capture> = serde_json::from_str(include_str!(
+            "../../../../../mikrotik-types/tests/fixtures/chr-dhcpv6-live.json"
+        ))
+        .unwrap();
+        for version in ["6.49.22", "7.24.5"] {
+            let replay = |path: &'static str| {
+                let capture = captures
+                    .iter()
+                    .find(|c| c.router_os_version == version && c.command == path)
+                    .unwrap();
+                Exchange::rows(path, &capture.rows)
+            };
+            let client = Router::start(vec![replay("/ipv6/dhcp-client/print"), replay("/ipv6/pool/print")]).await;
+            let server = Router::start(vec![
+                replay("/ipv6/dhcp-server/binding/print"),
+                replay("/ipv6/route/print"),
+            ])
+            .await;
+            let mut commands = [Vec::new(), Vec::new()];
+            let mut report = SchemaAuditReport::default();
+            effects(
+                &client.client().await,
+                &server.client().await,
+                version,
+                &"2001:db8:600::/64".parse().unwrap(),
+                &mut report,
+                &mut commands,
+            )
+            .await
+            .unwrap();
+            assert_eq!(commands[0][0].command, "/ipv6/pool/print");
+            assert_eq!(commands[1][0].command, "/ipv6/route/print");
+            assert_eq!(report.observations.len(), 4);
+            assert!(report.decode_failures.is_empty());
+            assert_eq!(client.requests().await.len(), 2);
+            assert_eq!(server.requests().await.len(), 2);
         }
     }
 }

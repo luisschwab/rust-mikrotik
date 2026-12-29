@@ -169,3 +169,64 @@ impl SnapshotSource for AuditedSource<'_> {
         Ok(audited.into_rows())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use mikrotik_client::commands::system::System;
+    use mikrotik_types::api::system::Identity;
+    use mikrotik_types::api::system::Resource;
+
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn repeated_prints_merge_fields_and_deduplicate_decode_failures() {
+        let identity = "/system/identity/print";
+        let resource = "/system/resource/print";
+        let router = Router::start(vec![
+            Exchange::reply(identity, &[&["!re", "=name=router", "=new-field=one"]]),
+            Exchange::reply(identity, &[&["!re", "=name=renamed", "=another=two"]]),
+            Exchange::reply(resource, &[&["!re", "=cpu-load=invalid"]]),
+            Exchange::reply(resource, &[&["!re", "=cpu-load=invalid"]]),
+        ])
+        .await;
+        let client = router.client().await;
+        let recorder = SchemaAuditRecorder::new("7.25.3");
+        let source = AuditedSource {
+            client: &client,
+            recorder: &recorder,
+        };
+        for name in ["router", "renamed"] {
+            let rows = source
+                .print::<Identity>(PrintCommand::System(System::Identity))
+                .await
+                .unwrap();
+            assert_eq!(rows[0].name.as_deref(), Some(name));
+        }
+        for _ in 0..2 {
+            assert!(matches!(
+                source.print::<Resource>(PrintCommand::System(System::Resource)).await,
+                Err(ClientError::Decode(_))
+            ));
+        }
+        assert_eq!(router.requests().await.len(), 4);
+        let report = recorder.report();
+        assert_eq!(report.observations.len(), 1);
+        let entry = &report.observations[0];
+        assert_eq!(entry.command, identity);
+        assert_eq!(entry.modeled_fields, BTreeSet::from(["name".into()]));
+        assert_eq!(
+            entry.ignored_fields,
+            BTreeSet::from(["new-field".into(), "another".into()])
+        );
+        assert_eq!(
+            entry.observed_fields,
+            BTreeSet::from(["new-field".into(), "another".into(), "name".into()])
+        );
+        assert_eq!(report.decode_failures.len(), 1);
+        assert_eq!(report.decode_failures[0].command, resource);
+        assert_eq!(report.decode_failures[0].row_index, 0);
+        assert!(report.target_failures.is_empty());
+    }
+}

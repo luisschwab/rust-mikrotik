@@ -322,6 +322,59 @@ async fn cleanup(context: &mut Context<'_>, before: &[Bridge], files: &[File]) -
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::schema_audit::SchemaAuditReport;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn backup_cleanup_removes_only_owned_ids_and_checks_the_original_inventories() {
+        let files = "/file/print";
+        let original = ["!re", "=.id=*1", "=name=original"];
+        for preserved in [true, false] {
+            let router = Router::start(vec![
+                Exchange::reply(BRIDGES, &[&original]),
+                Exchange::reply(BRIDGES, &[&original, &["!re", "=.id=*A", &format!("=name={MARKER}")]]),
+                Exchange::reply("/interface/bridge/remove", &[]),
+                Exchange::binary_row(
+                    files,
+                    &[
+                        b"=.id=*B",
+                        b"=name=audit-owned-roundtrip.backup",
+                        b"=contents=private-backup\xff",
+                    ],
+                ),
+                Exchange::reply("/file/remove", &[]),
+                Exchange::reply(BRIDGES, &[&original]),
+                Exchange::reply(
+                    files,
+                    if preserved {
+                        &[]
+                    } else {
+                        &[&["!re", "=.id=*B", "=name=audit-owned-roundtrip.backup"]]
+                    },
+                ),
+            ])
+            .await;
+            let mut context = Context {
+                client: router.client().await,
+                target: router.target.clone(),
+                version: "7.24.5",
+                report: SchemaAuditReport::default(),
+                commands: Vec::new(),
+            };
+            let before = context.read::<Bridge>(BRIDGES).await.unwrap();
+            let result = cleanup(&mut context, &before, &[]).await;
+            assert_eq!(result.is_ok(), preserved, "{result:?}");
+            assert!(
+                !serde_json::to_string(&context.report)
+                    .unwrap()
+                    .contains("private-backup")
+            );
+            let requests = router.requests().await;
+            assert_eq!(requests[2], ["/interface/bridge/remove", "=numbers=*A"]);
+            assert_eq!(requests[4], ["/file/remove", "=numbers=*B"]);
+        }
+    }
 
     #[test]
     fn reboot_proof_requires_same_version_and_uptime_discontinuity() {

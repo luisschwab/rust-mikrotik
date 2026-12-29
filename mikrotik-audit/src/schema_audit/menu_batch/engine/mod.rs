@@ -950,3 +950,6 @@ mod tests {
         assert!(!wire_matches("prefix", "invalid", "2001:db8:54::/64"));
     }
 }
+
+#[cfg(test)]
+mod contract_tests;

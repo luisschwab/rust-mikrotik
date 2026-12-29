@@ -72,6 +72,23 @@ fn resumed_v6_ipv6_rows_require_activation_after_captured_missing_parent() {
 
 #[test]
 fn ppp_profile_unset_witness_is_advertised_by_captured_routeros_grammar() {
+    assert_ppp_unset(
+        MenuFamily::PppProfile,
+        "ppp,profile,unset,value-name",
+        include_str!("../../../tests/fixtures/chr-ppp-profile-unset-grammar.json"),
+    );
+}
+
+#[test]
+fn ppp_secret_unset_witness_is_advertised_by_captured_routeros_grammar() {
+    assert_ppp_unset(
+        MenuFamily::PppSecret,
+        "ppp,secret,unset,value-name",
+        include_str!("../../../tests/fixtures/chr-ppp-secret-unset-grammar.json"),
+    );
+}
+
+fn assert_ppp_unset(family: MenuFamily, path: &str, json: &str) {
     #[derive(Deserialize)]
     struct Capture {
         router_os_version: String,
@@ -79,14 +96,11 @@ fn ppp_profile_unset_witness_is_advertised_by_captured_routeros_grammar() {
         path: String,
         rows: Vec<ConsoleSyntax>,
     }
-    let capture: Capture = serde_json::from_str(include_str!(
-        "../../../tests/fixtures/chr-ppp-profile-unset-grammar.json"
-    ))
-    .unwrap();
+    let capture: Capture = serde_json::from_str(json).unwrap();
     assert_eq!(capture.router_os_version, "7.24.5");
     assert_eq!(capture.command, "/console/inspect");
-    assert_eq!(capture.path, "ppp,profile,unset,value-name");
-    let (field, _) = MenuFamily::PppProfile.unset_value();
+    assert_eq!(capture.path, path);
+    let (field, _) = family.unset_value();
     assert!(capture.rows.iter().any(|entry| {
         entry.kind.as_deref() == Some("syntax")
             && entry.symbol_type.as_deref() == Some("explanation")
@@ -391,4 +405,20 @@ fn later_supporting_set_success_does_not_hide_a_retained_failure() {
     assert!(retained_failures("6.49.22", Some(&prior)).is_empty());
     prior.target_failures.clear();
     assert!(!plans("7.24.5", Some(&prior), &families)[0].1.contains("set"));
+}
+
+#[test]
+fn row_updates_have_unique_arguments_and_leave_selection_to_the_engine() {
+    for family in MenuFamily::ALL {
+        if family.settings_values().is_some() || !family.operations().contains(&"set") {
+            continue;
+        }
+        let changes = family.changes();
+        assert!(!changes.is_empty(), "{family:?}");
+        let mut keys = BTreeSet::new();
+        for (key, _) in changes {
+            assert!(!matches!(key, "" | ".id" | "numbers"), "{family:?}: {key}");
+            assert!(keys.insert(key), "{family:?}: duplicate {key}");
+        }
+    }
 }

@@ -138,3 +138,78 @@ pub(super) async fn route(
         duration: CONVERGENCE,
     })?
 }
+
+#[cfg(test)]
+mod tests {
+    use serde::Deserialize;
+
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[derive(Deserialize)]
+    struct Capture {
+        router_os_version: String,
+        side: String,
+        rows: Vec<Row>,
+    }
+
+    #[tokio::test]
+    async fn established_peers_must_learn_the_remote_prefix_and_advertise_the_local_one() {
+        let peers: Vec<Capture> = serde_json::from_str(include_str!(
+            "../../../../../mikrotik-types/tests/fixtures/chr-bgp-peers.json"
+        ))
+        .unwrap();
+        let advertisements: Vec<Capture> = serde_json::from_str(include_str!(
+            "../../../../../mikrotik-types/tests/fixtures/chr-bgp-advertisements.json"
+        ))
+        .unwrap();
+        for (version, session, route_path) in [
+            ("6.49.22", "/routing/bgp/peer/print", "/ip/route/print"),
+            ("7.24.5", "/routing/bgp/session/print", "/routing/route/print"),
+        ] {
+            let selected = |c: &&Capture| c.router_os_version == version && c.side == "client";
+            let peer = &peers.iter().find(selected).unwrap().rows;
+            let advertised = &advertisements.iter().find(selected).unwrap().rows;
+            let mut script = vec![
+                Exchange::rows(session, peer),
+                Exchange::reply(
+                    route_path,
+                    &[&["!re", "=active=true", "=bgp=true", "=dst-address=198.51.100.0/24"]],
+                ),
+                Exchange::reply(
+                    route_path,
+                    &[&["!re", "=active=true", "=bgp=true", "=dst-address=198.51.101.0/24"]],
+                ),
+            ];
+            if version.starts_with('7') {
+                script.push(Exchange::rows(session, peer));
+            }
+            script.push(Exchange::rows("/routing/bgp/advertisements/print", advertised));
+            if version.starts_with('6') {
+                for field in ["prefix", "nexthop", "origin", "peer"] {
+                    script.push(Exchange::returning(
+                        "/routing/bgp/advertisements/get",
+                        &advertised[0][field],
+                    ));
+                }
+            }
+            let router = Router::start(script).await;
+            let mut commands = Vec::new();
+            let mut report = SchemaAuditReport::default();
+            collect(&router.client().await, version, 0, &mut report, &mut commands)
+                .await
+                .unwrap();
+            assert_eq!(commands[1].command, route_path);
+            assert_eq!(commands[2].assertions, 3);
+            let requests = router.requests().await;
+            assert_eq!(requests[1][0], requests[2][0]);
+            if version.starts_with('6') {
+                assert_eq!(commands[3].verified_properties.len(), 4);
+                assert!(requests[3].contains(&"=peer=audit-live-peer".into()));
+            } else {
+                assert_eq!(requests[4].len(), 1);
+            }
+        }
+    }
+}

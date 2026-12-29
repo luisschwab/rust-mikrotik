@@ -140,3 +140,49 @@ pub(super) fn network_error(source: io::Error) -> Error {
         source,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn shutdown_releases_each_incomplete_response() {
+        timeout(Duration::from_secs(5), async {
+            let upstream = Upstream::start().await.unwrap();
+            let mut peers = Vec::new();
+            for _ in 0..2 {
+                let mut peer = TcpStream::connect((Ipv4Addr::LOCALHOST, upstream.port()))
+                    .await
+                    .unwrap();
+                peer.write_all(b"GET / HTTP/1.1\r\nHost: localhost\r\n").await.unwrap();
+                peer.write_all(b"\r\n").await.unwrap();
+                let mut response = Vec::new();
+                while !response.ends_with(BODY) {
+                    response.push(peer.read_u8().await.unwrap());
+                    assert!(response.len() < 1024);
+                }
+                assert!(response.starts_with(b"HTTP/1.1 200 OK\r\nContent-Length: 1000000\r\n"));
+                assert!(response.ends_with(&[b"\r\n\r\n".as_slice(), BODY].concat()));
+                peers.push(peer);
+            }
+            upstream.finish().await.unwrap();
+            for mut peer in peers {
+                assert_eq!(peer.read(&mut [0]).await.unwrap(), 0);
+            }
+        })
+        .await
+        .unwrap();
+    }
+
+    #[tokio::test]
+    async fn oversized_headers_are_rejected_without_echoing_request_data() {
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).await.unwrap();
+        let mut peer = TcpStream::connect(listener.local_addr().unwrap()).await.unwrap();
+        let (stream, _) = listener.accept().await.unwrap();
+        peer.write_all(&[b'x'; 8193]).await.unwrap();
+        let error = serve(stream).await.unwrap_err();
+        assert!(
+            matches!(error, Error::Config(message) if message == "owned upstream request headers exceeded their bound")
+        );
+    }
+}

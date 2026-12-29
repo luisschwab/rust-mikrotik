@@ -35,7 +35,12 @@ pub use report::SchemaFieldObservation;
 pub use report::SchemaObservation;
 pub use report::SchemaTargetFailure;
 
+#[cfg(test)]
+mod guest_tests;
 mod recording;
+#[cfg(test)]
+#[path = "../../../mikrotik-qemu-runner/tests/support/router.rs"]
+mod test_router;
 pub(crate) use recording::SchemaAuditRecorder;
 
 pub mod scenario;

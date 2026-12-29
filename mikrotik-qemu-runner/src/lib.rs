@@ -252,4 +252,7 @@ impl Drop for RuntimeSocketDir {
 }
 
 #[cfg(test)]
+#[path = "../tests/support/router.rs"]
+mod test_router;
+#[cfg(test)]
 mod tests;

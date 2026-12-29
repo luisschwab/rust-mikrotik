@@ -82,3 +82,49 @@ pub(super) async fn configure(client: &Client, server: &Client, version: &str) -
     .await?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn lease_fixture_leaves_management_settings_alone_on_both_versions() {
+        for version in ["6.49.18", "7.24.8"] {
+            let client = Router::start(vec![
+                Exchange::reply("/system/identity/set", &[]),
+                Exchange::reply("/ip/dhcp-client/add", &[]),
+            ])
+            .await;
+            let mut script = vec![
+                Exchange::reply("/ip/address/add", &[]),
+                Exchange::reply("/ip/pool/add", &[]),
+                Exchange::reply("/ip/dhcp-server/network/add", &[]),
+                Exchange::reply("/ip/dhcp-server/add", &[]),
+            ];
+            if version.starts_with('7') {
+                script.push(Exchange::reply("/ip/dhcp-server/set", &[]));
+            }
+            let server = Router::start(script).await;
+            configure(&client.client().await, &server.client().await, version)
+                .await
+                .unwrap();
+            let requests = client.requests().await;
+            for arg in [
+                "=interface=ether2",
+                "=add-default-route=no",
+                "=use-peer-dns=no",
+                "=use-peer-ntp=no",
+            ] {
+                assert!(requests[1].contains(&arg.to_owned()));
+            }
+            let requests = server.requests().await;
+            assert!(requests[3].contains(&format!("=lease-script={LEASE_SCRIPT}")));
+            if let Some(update) = requests.get(4) {
+                assert!(update.contains(&format!("=numbers={SERVER}")));
+                assert!(update.contains(&"=address-lists=auditCaptureBound,auditCapturePeer".into()));
+            }
+        }
+    }
+}

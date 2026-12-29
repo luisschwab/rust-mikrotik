@@ -250,3 +250,191 @@ async fn ethernet_mac(client: &Client, version: &str, report: &mut SchemaAuditRe
 fn mismatch(command: &str) -> Error {
     Error::Io(io::Error::other(format!("{command}: owned PPPoE postcondition failed")))
 }
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeMap;
+
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn captured_sessions_match_both_peers_monitor_and_scalar_getters() {
+        let captures: BTreeMap<String, BTreeMap<String, Vec<Row>>> = serde_json::from_str(include_str!(
+            "../../../../../mikrotik-types/tests/fixtures/chr-pppoe-live.json"
+        ))
+        .unwrap();
+        for (version, rows) in [("6.49.22", &captures["v6"]), ("7.24.5", &captures["v7"])] {
+            let (client, server) = transcript(rows);
+            let client = Router::start(client).await;
+            let server = Router::start(server).await;
+            let mut commands = [Vec::new(), Vec::new()];
+            let mut report = SchemaAuditReport::default();
+            let session = collect(
+                &client.client().await,
+                &server.client().await,
+                version,
+                &mut report,
+                &mut commands,
+            )
+            .await
+            .unwrap();
+            assert_eq!(session.address, Some(CLIENT_ADDRESS));
+            assert!(report.decode_failures.is_empty());
+            let getters: Vec<_> = commands
+                .iter()
+                .flatten()
+                .filter(|e| e.command.ends_with("/get"))
+                .collect();
+            assert_eq!(getters.len(), 3);
+            for getter in getters {
+                assert_eq!(getter.verified_properties.len(), 8, "{}", getter.command);
+            }
+            assert!(client.requests().await[2].contains(&"=once=".to_owned()));
+            assert_eq!(server.requests().await.len(), 19);
+        }
+    }
+
+    fn transcript(rows: &BTreeMap<String, Vec<Row>>) -> (Vec<Exchange>, Vec<Exchange>) {
+        let client_path = "/interface/pppoe-client/print";
+        let server_path = "/interface/pppoe-server/print";
+        let active = "/ppp/active/print";
+        let monitor = "/interface/pppoe-client/monitor";
+        let mut client = vec![
+            Exchange::reply(
+                "/interface/ethernet/print",
+                &[&["!re", "=name=ether2", "=mac-address=02:52:00:00:00:02"]],
+            ),
+            Exchange::rows(client_path, &rows[client_path]),
+            Exchange::rows(monitor, &rows[monitor]),
+        ];
+        let mut server = vec![
+            Exchange::reply(
+                "/interface/ethernet/print",
+                &[&["!re", "=name=ether2", "=mac-address=02:52:00:01:00:02"]],
+            ),
+            Exchange::rows(active, &rows[active]),
+            Exchange::rows(server_path, &rows[server_path]),
+        ];
+        for key in [
+            "name",
+            "interface",
+            "user",
+            "service-name",
+            "max-mtu",
+            "max-mru",
+            "running",
+            "disabled",
+        ] {
+            client.push(Exchange::returning(
+                "/interface/pppoe-client/get",
+                &rows[client_path][0][key],
+            ));
+        }
+        for key in [
+            "name",
+            "user",
+            "service",
+            "remote-address",
+            "mtu",
+            "mru",
+            "running",
+            "dynamic",
+        ] {
+            server.push(Exchange::returning(
+                "/interface/pppoe-server/get",
+                &rows[server_path][0][key],
+            ));
+        }
+        for key in [
+            "name",
+            "service",
+            "address",
+            "caller-id",
+            "session-id",
+            "radius",
+            "limit-bytes-in",
+            "limit-bytes-out",
+        ] {
+            server.push(Exchange::returning("/ppp/active/get", &rows[active][0][key]));
+        }
+
+        (client, server)
+    }
+
+    #[tokio::test]
+    async fn removal_needs_a_new_session_before_the_disable_and_enable_cycle() {
+        let mut captures: BTreeMap<String, BTreeMap<String, Vec<Row>>> = serde_json::from_str(include_str!(
+            "../../../../../mikrotik-types/tests/fixtures/chr-pppoe-live.json"
+        ))
+        .unwrap();
+        let mut rows = captures.remove("v7").unwrap();
+        let active = "/ppp/active/print";
+        let original: PppActive = mikrotik_types::deserialize(&rows[active][0]).unwrap();
+        let number = original.id.as_ref().unwrap().as_str();
+        for stale in [true, false] {
+            let mut replacement = rows[active][0].clone();
+            replacement.insert(".id".into(), "*A".into());
+            if !stale {
+                replacement.insert("session-id".into(), "0x81000001".into());
+            }
+            rows.insert(active.into(), vec![replacement.clone()]);
+            let (mut client, mut server) = transcript(&rows);
+            server.insert(0, Exchange::reply("/ppp/active/remove", &[]));
+            if !stale {
+                client.extend([
+                    Exchange::reply("/interface/pppoe-client/disable", &[]),
+                    Exchange::reply(
+                        "/interface/pppoe-client/print",
+                        &[&["!re", "=name=audit-pppoe-client", "=disabled=true", "=running=false"]],
+                    ),
+                    Exchange::reply("/interface/pppoe-client/enable", &[]),
+                ]);
+                server.extend([
+                    Exchange::reply(active, &[]),
+                    Exchange::reply("/interface/pppoe-server/print", &[]),
+                ]);
+                replacement.insert(".id".into(), "*B".into());
+                replacement.insert("session-id".into(), "0x81000002".into());
+                rows.insert(active.into(), vec![replacement]);
+                let (restored, redial) = transcript(&rows);
+                client.extend(restored);
+                server.extend(redial);
+            }
+            let client = Router::start(client).await;
+            let server = Router::start(server).await;
+            let mut commands = [Vec::new(), Vec::new()];
+            let outcome = super::super::controls::exercise(
+                &client.client().await,
+                &server.client().await,
+                "7.24.5",
+                original.clone(),
+                &mut SchemaAuditReport::default(),
+                &mut commands,
+            )
+            .await;
+            assert_eq!(outcome.is_err(), stale, "{outcome:?}");
+            let mutations: Vec<_> = commands
+                .iter()
+                .flatten()
+                .filter(|c| matches!(c.exercise, CommandExercise::ProbedMutation { .. }))
+                .map(|c| c.command.as_str())
+                .collect();
+            if stale {
+                assert!(mutations.is_empty());
+            } else {
+                assert_eq!(
+                    mutations,
+                    [
+                        "/interface/pppoe-client/disable",
+                        "/interface/pppoe-client/enable",
+                        "/ppp/active/remove"
+                    ]
+                );
+            }
+            assert!(server.requests().await[0].contains(&format!("=numbers={number}")));
+            assert!(!client.requests().await.is_empty());
+        }
+    }
+}

@@ -290,6 +290,8 @@ mod tests {
     use serde::Deserialize;
 
     use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
 
     #[derive(Deserialize)]
     struct Capture {
@@ -328,5 +330,45 @@ mod tests {
             assert!(!matching_totals(&packets, &totals));
             assert!(!matching_totals(&packets, &[]));
         }
+    }
+
+    #[tokio::test]
+    async fn capture_credit_requires_running_and_stopped_readbacks() {
+        let captures: Vec<CaptureSettings> = serde_json::from_str(include_str!(
+            "../../../../../mikrotik-types/tests/fixtures/chr-sniffer-settings.json"
+        ))
+        .unwrap();
+        let settings = "/tool/sniffer/print";
+        for stopped in [true, false] {
+            let router = Router::start(vec![
+                Exchange::reply("/tool/sniffer/set", &[]),
+                Exchange::rows(settings, &captures[0].rows),
+                Exchange::reply("/tool/sniffer/start", &[]),
+                Exchange::reply(settings, &[&["!re", "=running=true"]]),
+                Exchange::reply("/tool/sniffer/stop", &[]),
+                Exchange::reply(
+                    settings,
+                    &[&["!re", if stopped { "=running=false" } else { "=running=true" }]],
+                ),
+            ])
+            .await;
+            let client = router.client().await;
+            let mut report = SchemaAuditReport::default();
+            let mut commands = Vec::new();
+            start_capture(&client, "6.49.22", CaptureProfile::Tcp, &mut report, &mut commands)
+                .await
+                .unwrap();
+            let result = stop_capture(&client, "6.49.22", &mut report, &mut commands).await;
+            assert_eq!(result.is_ok(), stopped);
+            assert_eq!(commands.iter().any(|c| c.command == "/tool/sniffer/stop"), stopped);
+            let requests = router.requests().await;
+            assert!(requests[0].contains(&"=filter-port=2000".into()));
+            assert!(requests[0].contains(&"=only-headers=yes".into()));
+        }
+    }
+
+    #[derive(Deserialize)]
+    struct CaptureSettings {
+        rows: Vec<Row>,
     }
 }

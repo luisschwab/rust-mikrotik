@@ -78,3 +78,45 @@ pub(super) async fn configure(client: &Client, version: &str, index: usize) -> R
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    #[tokio::test]
+    async fn peers_advertise_their_own_prefix_and_target_the_opposite_as() {
+        for (index, version, advertise, peer) in [
+            (0, "6.49.18", "/routing/bgp/network/add", "/routing/bgp/peer/add"),
+            (
+                1,
+                "7.24.8",
+                "/ip/firewall/address-list/add",
+                "/routing/bgp/connection/add",
+            ),
+        ] {
+            let router = Router::start(vec![
+                Exchange::reply("/routing/bgp/instance/add", &[]),
+                Exchange::reply("/ip/route/add", &[]),
+                Exchange::reply(advertise, &[]),
+                Exchange::reply(peer, &[]),
+            ])
+            .await;
+            configure(&router.client().await, version, index).await.unwrap();
+            let requests = router.requests().await;
+            if index == 0 {
+                assert!(requests[1].contains(&"=type=blackhole".into()));
+                assert!(requests[2].contains(&"=network=198.51.100.0/24".into()));
+                assert!(requests[3].contains(&"=remote-address=192.0.2.2".into()));
+                assert!(requests[3].contains(&"=remote-as=65002".into()));
+            } else {
+                assert!(requests[1].contains(&"=blackhole=yes".into()));
+                assert!(requests[2].contains(&"=address=198.51.101.0/24".into()));
+                assert!(requests[3].contains(&"=remote.address=192.0.2.1".into()));
+                assert!(requests[3].contains(&"=remote.as=65001".into()));
+                assert!(requests[3].contains(&format!("=output.network={NETWORKS}")));
+            }
+        }
+    }
+}

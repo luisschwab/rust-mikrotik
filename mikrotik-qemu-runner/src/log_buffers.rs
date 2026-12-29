@@ -258,3 +258,104 @@ async fn cleanup(
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_router::Exchange;
+    use crate::test_router::Router;
+
+    #[tokio::test]
+    async fn targeted_clear_rejects_a_changed_independent_buffer() {
+        let print = "/log/print";
+        let buffer_rows = |start: usize| {
+            MARKERS
+                .iter()
+                .enumerate()
+                .map(|(index, marker)| {
+                    Row::from([
+                        (".id".into(), format!("*{}", start + index)),
+                        ("message".into(), (*marker).into()),
+                        ("topics".into(), "script,info".into()),
+                    ])
+                })
+                .collect::<Vec<_>>()
+        };
+        let first = buffer_rows(1);
+        let peer = buffer_rows(3);
+        for intact in [true, false] {
+            let router = Router::start(vec![
+                Exchange::returning("/system/logging/action/add", "*A"),
+                Exchange::returning("/system/logging/add", "*1"),
+                Exchange::returning("/system/logging/action/add", "*B"),
+                Exchange::returning("/system/logging/add", "*2"),
+                Exchange::reply(
+                    "/system/logging/action/print",
+                    &[
+                        &[
+                            "!re",
+                            "=.id=*A",
+                            "=name=auditMemoryfirst",
+                            "=target=memory",
+                            "=memory-lines=32",
+                        ],
+                        &[
+                            "!re",
+                            "=.id=*B",
+                            "=name=auditMemorypeer",
+                            "=target=memory",
+                            "=memory-lines=32",
+                        ],
+                    ],
+                ),
+                Exchange::reply("/log/info", &[]),
+                Exchange::reply("/log/info", &[]),
+                Exchange::rows(print, &first),
+                Exchange::rows(print, &peer),
+                Exchange::reply("/system/logging/action/clear", &[]),
+                Exchange::reply(print, &[]),
+                Exchange::rows(print, if intact { &peer } else { &peer[..1] }),
+            ])
+            .await;
+            let mut actions = Vec::new();
+            let mut rules = Vec::new();
+            let result = exercise(&router.client().await, "fixture", &mut actions, &mut rules).await;
+            assert_eq!(result.is_ok(), intact, "{result:?}");
+            assert_eq!(actions, ["*A", "*B"]);
+            assert_eq!(rules, ["*1", "*2"]);
+            let requests = router.requests().await;
+            assert!(requests[7].contains(&format!("?buffer={}", NAMES[0])));
+            assert!(requests[8].contains(&format!("?buffer={}", NAMES[1])));
+            assert_eq!(requests[7], requests[10]);
+            assert_eq!(requests[8], requests[11]);
+        }
+    }
+
+    #[tokio::test]
+    async fn cleanup_attempts_every_rule_before_actions_and_retains_independent_errors() {
+        let rule = "/system/logging/remove";
+        let action = "/system/logging/action/remove";
+        let router = Router::start(vec![
+            Exchange::reply(rule, &[&["!trap", "=message=busy"]]),
+            Exchange::reply(rule, &[]),
+            Exchange::reply(action, &[]),
+            Exchange::reply("/system/logging/action/print", &[]),
+            Exchange::reply("/system/logging/print", &[&["!re", "=.id=*1"]]),
+        ])
+        .await;
+        let error = cleanup(
+            &router.client().await,
+            "fixture",
+            &["*A".into()],
+            &["*1".into(), "*2".into()],
+            &[],
+            &[],
+        )
+        .await
+        .unwrap_err();
+        assert!(matches!(error,Error::FixtureFailures{failures,..} if failures.len()==2));
+        let requests = router.requests().await;
+        assert_eq!(requests[1], [rule, "=numbers=*2"]);
+        assert_eq!(requests[2], [action, "=numbers=*A"]);
+    }
+}

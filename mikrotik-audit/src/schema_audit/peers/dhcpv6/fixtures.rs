@@ -88,3 +88,58 @@ fn seed(command: &str) -> CommandCoverage {
     entry.exercise = CommandExercise::Bootstrap { calls: 1 };
     entry
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::schema_audit::test_router::Exchange;
+    use crate::schema_audit::test_router::Router;
+
+    const REJECTION: &[&[&str]] = &[&["!trap", "=message=unknown parameter"]];
+
+    #[tokio::test]
+    async fn legacy_pool_retry_retains_the_rejected_argument_in_evidence() {
+        let client = Router::start(vec![Exchange::reply("/ipv6/dhcp-client/add", &[])]).await;
+        let server = Router::start(vec![
+            Exchange::reply("/ipv6/pool/add", &[]),
+            Exchange::reply("/ipv6/dhcp-server/add", REJECTION),
+            Exchange::reply("/ipv6/dhcp-server/add", &[]),
+        ])
+        .await;
+        let mut commands = [Vec::new(), Vec::new()];
+        configure(&client.client().await, &server.client().await, "6.49.18", &mut commands)
+            .await
+            .unwrap();
+        let requests = server.requests().await;
+        let retry: Vec<_> = requests[1]
+            .iter()
+            .map(|word| word.replace("=prefix-pool=", "=address-pool="))
+            .collect();
+        assert!(retry.contains(&format!("=address-pool={SOURCE_POOL}")));
+        assert_eq!(requests[2], retry);
+        assert_eq!(commands[1][1].argument_failures[0].argument, "prefix-pool");
+        assert_eq!(commands[1][1].bootstrap_calls, 1);
+        assert_eq!(commands[0].len(), 1);
+        let requests = client.requests().await;
+        assert!(requests[0].contains(&"=request=prefix".into()));
+        assert!(requests[0].contains(&"=add-default-route=no".into()));
+    }
+
+    #[tokio::test]
+    async fn modern_server_rejection_preserves_only_the_accepted_pool() {
+        let server = Router::start(vec![
+            Exchange::reply("/ipv6/pool/add", &[]),
+            Exchange::reply("/ipv6/dhcp-server/add", REJECTION),
+        ])
+        .await;
+        let mut commands = [Vec::new(), Vec::new()];
+        let connection = server.client().await;
+        let error = configure(&connection, &connection, "7.24.8", &mut commands)
+            .await
+            .unwrap_err();
+        assert!(matches!(error, Error::Client(ClientError::Trap { .. })));
+        assert!(commands[0].is_empty());
+        assert_eq!(commands[1].len(), 1);
+        assert_eq!(server.requests().await.len(), 2);
+    }
+}

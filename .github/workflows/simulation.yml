@@ -79,7 +79,12 @@ jobs:
             - name: Install CHR Runtime Tools
               run: |
                   sudo apt update
-                  sudo apt install -y qemu-system-x86 qemu-utils
+                  sudo apt install -y acl qemu-system-x86 qemu-utils
+                  if [[ -c /dev/kvm ]]; then
+                      sudo setfacl -m "u:$(id -u):rw" /dev/kvm
+                  else
+                      echo "::warning::KVM unavailable, QEMU will use software emulation"
+                  fi
 
             - name: Setup Rust Cache
               uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2

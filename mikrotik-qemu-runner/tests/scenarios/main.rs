@@ -8,6 +8,7 @@ use std::net::SocketAddr;
 use std::num::NonZeroUsize;
 use std::path::Path;
 use std::sync::Once;
+use std::thread::available_parallelism;
 use std::time::Duration;
 
 use mikrotik_client::Error as ClientError;
@@ -535,7 +536,10 @@ fn version_stress_config() -> Result<ScenarioConfig> {
 /// Limit resident guests independently of the manifest's startup concurrency.
 const STRESS_GUEST_LIMIT: usize = 16;
 
-fn stress_batches(mut config: ScenarioConfig) -> Vec<ScenarioConfig> {
+fn stress_batches(mut config: ScenarioConfig, cpus: NonZeroUsize) -> Vec<ScenarioConfig> {
+    // Booting the whole topology at once can starve API login on smaller runners.
+    config.max_parallel_boots = config.max_parallel_boots.min(cpus);
+
     // Only routers without isolated ports can participate in the linked topology.
     // Keep those together, even if the catalog is reordered.
     config
@@ -570,7 +574,10 @@ fn stress_batches_preserve_every_router_and_keep_links_together() {
     let config = version_stress_config().unwrap();
     let mut reordered = config.clone();
     reordered.devices.reverse();
-    let batches = stress_batches(reordered);
+    let cpus = NonZeroUsize::new(4).unwrap();
+    let batches = stress_batches(reordered, cpus);
+    assert_eq!(batches[0].devices.len(), STRESS_GUEST_LIMIT);
+    assert!(batches.iter().all(|batch| batch.max_parallel_boots == cpus));
     assert_eq!(batches[0].links, config.links);
     assert!(
         batches
@@ -591,10 +598,18 @@ fn stress_batches_preserve_every_router_and_keep_links_together() {
     assert_eq!(actual, expected);
 }
 
+#[test]
+fn stress_batches_respect_manifest_limit_on_larger_hosts() {
+    let config = version_stress_config().unwrap();
+    let limit = config.max_parallel_boots;
+    let batches = stress_batches(config, NonZeroUsize::new(32).unwrap());
+    assert!(batches.iter().all(|batch| batch.max_parallel_boots == limit));
+}
+
 #[tokio::test]
 #[ignore = "Boots the complete CHR catalog in bounded batches"]
 async fn version_stress_test_scenario() -> Result<()> {
-    for batch in stress_batches(version_stress_config()?) {
+    for batch in stress_batches(version_stress_config()?, available_parallelism()?) {
         run_version_stress(&batch).await?;
     }
     Ok(())
@@ -602,6 +617,12 @@ async fn version_stress_test_scenario() -> Result<()> {
 
 async fn run_version_stress(config: &ScenarioConfig) -> Result<()> {
     INIT_TRACING.call_once(|| init_tracing(Level::INFO).unwrap());
+    info_with_label!(
+        config.name,
+        "Starting {} guests with up to {} parallel boots",
+        config.devices.len(),
+        config.max_parallel_boots
+    );
     let scenario = Box::pin(Scenario::spawn(config)).await?;
     scenario
         .try_for_each_device(|guest| async {

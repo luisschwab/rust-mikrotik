@@ -170,8 +170,9 @@ impl MikrotikD {
 
         info_with_label!(
             router_name,
-            "Starting with {} on API localhost:{}",
+            "Starting with {} ({}) on API localhost:{}",
             context.qemu_system,
+            context.target.accelerator_name(),
             router.api_port
         );
         let mut command = context.sh.cmd(context.qemu_system).args(&args).to_command();
@@ -318,7 +319,8 @@ impl MikrotikD {
 
         let client = Client::connect(config).await.map_err(|error| {
             Error::Tool(format!(
-                "router {router_name} did not accept API login on localhost:{api_port}: {error}"
+                "router {router_name} did not accept API login on localhost:{api_port} after {} seconds: {error}",
+                start.elapsed().as_secs()
             ))
         })?;
 

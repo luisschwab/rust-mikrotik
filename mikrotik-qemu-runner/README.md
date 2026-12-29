@@ -28,9 +28,10 @@ Run `just scenario version_stress_test_scenario` from the workspace root.
 The test runs up to 16 guests at a time, locally and in CI. The first batch
 keeps the linked routers together. Each batch shuts down before the next starts.
 
-Within a batch, `max_parallel_boots = 16` limits concurrent image preparation,
+Within a batch, the test uses the smaller of `max_parallel_boots = 16` and the
+number of CPUs available to the process. This limits concurrent image preparation,
 disk setup, isolated device-mode activation, boots through API login, bootstrap
-sequences, and API checks. Lowering it reduces concurrency within each stage.
+sequences, and API checks. A four-CPU runner boots up to four guests at once.
 The checks on each router still run in order.
 
 Commands on each router run in manifest order. Leave `max_parallel_boots` at its

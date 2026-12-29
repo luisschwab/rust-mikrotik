@@ -20,6 +20,7 @@ use crate::Result;
 use crate::owned_calls::assertion;
 use crate::owned_calls::call_binary as call;
 use crate::owned_calls::finish;
+use crate::owned_calls::read_files as files;
 
 /// Private file basename; only a newly created file with this name is changed.
 const BASENAME: &str = "audit-binary-contract";
@@ -239,12 +240,6 @@ async fn cleanup(guest: &MikrotikD, client: &Client, before: &[File]) -> Result<
         ));
     }
     Ok(())
-}
-
-/// Strict typed binary printing retains contents rather than losing non-UTF-8 values.
-async fn files(client: &Client) -> Result<Vec<File>> {
-    let result = call(client, "/file/print", &[]).await?;
-    Ok(Client::decode_binary_rows("/file/print", &result.rows)?)
 }
 
 /// Distinct offsets, requested sizes, and EOF truncation prove argument behavior.

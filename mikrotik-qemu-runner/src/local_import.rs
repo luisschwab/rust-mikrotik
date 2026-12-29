@@ -8,7 +8,6 @@ use std::collections::BTreeSet;
 use mikrotik_client::Client;
 use mikrotik_client::Error as ClientError;
 use mikrotik_types::api::interface::Bridge;
-use mikrotik_types::api::service::File;
 use mikrotik_types::primitives::InterfaceName;
 use tokio::time::sleep;
 use tokio::time::timeout;
@@ -18,8 +17,10 @@ use crate::MikrotikD;
 use crate::Result;
 use crate::owned_calls::assertion;
 use crate::owned_calls::call;
+use crate::owned_calls::call_binary;
 use crate::owned_calls::finish;
 use crate::owned_calls::read;
+use crate::owned_calls::read_files;
 
 /// Names are reserved only within a fixture-owned disposable guest.
 const FILE: &str = "audit-import-contract.txt";
@@ -39,7 +40,7 @@ pub struct LocalImportAudit {
 pub async fn audit_local_import(guest: &MikrotikD) -> Result<LocalImportAudit> {
     let client = guest.client().await?;
     let (before, _) = read::<Bridge>(&client, "/interface/bridge/print").await?;
-    let (files, _) = read::<File>(&client, "/file/print").await?;
+    let files = read_files(&client).await?;
     if before
         .iter()
         .any(|row| NAMES.contains(&row.name.as_ref().map(InterfaceName::as_str).unwrap_or_default()))
@@ -57,14 +58,13 @@ async fn exercise(client: &Client, router: &str, before: &[Bridge]) -> Result<Lo
     match call(client, "/file/add", &[("name", Some(FILE)), ("type", Some("file"))]).await {
         Ok(_) => {}
         Err(Error::Client(ClientError::UnsupportedCommand { command, .. })) if command == "/file/add" => {
-            call(client, "/file/print", &[("file", Some("audit-import-contract"))]).await?;
+            call_binary(client, "/file/print", &[("file", Some(b"audit-import-contract"))]).await?;
         }
         Err(error) => return Err(error),
     }
     timeout(Duration::from_secs(10), async {
-        while !read::<File>(client, "/file/print")
+        while !read_files(client)
             .await?
-            .0
             .iter()
             .any(|row| row.name.as_deref() == Some(FILE))
         {
@@ -168,7 +168,7 @@ async fn cleanup(client: &Client, router: &str, before: &[Bridge]) -> Result<()>
             .to_string();
         call(client, "/interface/bridge/remove", &[("numbers", Some(&id))]).await?;
     }
-    let (files, _) = read::<File>(client, "/file/print").await?;
+    let files = read_files(client).await?;
     if let Some(file) = files.iter().find(|row| row.name.as_deref() == Some(FILE)) {
         let id = file
             .id
@@ -178,9 +178,8 @@ async fn cleanup(client: &Client, router: &str, before: &[Bridge]) -> Result<()>
         call(client, "/file/remove", &[("numbers", Some(&id))]).await?;
     }
     if read::<Bridge>(client, "/interface/bridge/print").await?.0 != before
-        || read::<File>(client, "/file/print")
+        || read_files(client)
             .await?
-            .0
             .iter()
             .any(|row| row.name.as_deref() == Some(FILE))
     {
@@ -191,4 +190,25 @@ async fn cleanup(client: &Client, router: &str, before: &[Bridge]) -> Result<()>
         ));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::cleanup;
+    use crate::test_router::Exchange;
+    use crate::test_router::Router;
+
+    #[tokio::test]
+    async fn cleanup_leaves_unrelated_binary_files_untouched() {
+        let bridges = || Exchange::reply("/interface/bridge/print", &[]);
+        let inventory = || {
+            Exchange::binary_row(
+                "/file/print",
+                &[b"=.id=*8", b"=name=unrelated.bin", b"=contents=\xff\0"],
+            )
+        };
+        let router = Router::start(vec![bridges(), inventory(), bridges(), inventory()]).await;
+        cleanup(&router.client().await, "R15", &[]).await.unwrap();
+        assert_eq!(router.requests().await.len(), 4);
+    }
 }

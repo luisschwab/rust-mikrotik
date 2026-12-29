@@ -10,6 +10,7 @@ use mikrotik_client::BinaryCallResult;
 use mikrotik_client::Client;
 use mikrotik_client::Error as ClientError;
 use mikrotik_client::RawCallResult;
+use mikrotik_types::api::service::File;
 use serde::de::DeserializeOwned;
 use tokio::time::timeout;
 
@@ -35,6 +36,12 @@ pub(super) async fn call_binary(
     attributes: &[(&str, Option<&[u8]>)],
 ) -> Result<BinaryCallResult> {
     bounded(command, DEADLINE, client.call_binary(command, attributes)).await
+}
+
+/// Strict typed binary printing retains contents rather than losing non-UTF-8 values.
+pub(super) async fn read_files(client: &Client) -> Result<Vec<File>> {
+    let result = call_binary(client, "/file/print", &[]).await?;
+    Ok(Client::decode_binary_rows("/file/print", &result.rows)?)
 }
 
 /// Keep the exact command and the fixture-specific deadline on timeout.

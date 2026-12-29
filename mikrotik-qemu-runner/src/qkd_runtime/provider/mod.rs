@@ -22,6 +22,7 @@ use crate::owned_calls::assertion;
 use crate::owned_calls::call;
 use crate::owned_calls::finish;
 use crate::owned_calls::read;
+use crate::owned_calls::read_files;
 
 /// Reserved identity is checked absent before creating the owned provider.
 const NAME: &str = "audit-owned-qkd-provider";
@@ -58,7 +59,7 @@ pub async fn audit_qkd_provider_tls_observed(
     let client = guest.client().await?;
     let before = read_provider(&client, observer).await?.0;
     let certs = read::<Certificate>(&client, "/certificate/print").await?.0;
-    let files = read::<File>(&client, "/file/print").await?.0;
+    let files = read_files(&client).await?;
     if before.iter().any(|row| row.name.as_deref() == Some(NAME))
         || certs.iter().any(certificates::owned)
         || files.iter().any(certificates::owned_file)

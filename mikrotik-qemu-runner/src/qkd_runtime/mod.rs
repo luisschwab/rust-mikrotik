@@ -17,6 +17,7 @@ use crate::owned_calls::assertion;
 use crate::owned_calls::call;
 use crate::owned_calls::finish;
 use crate::owned_calls::read;
+use crate::owned_calls::read_files;
 
 mod certificates;
 mod host;
@@ -62,7 +63,7 @@ pub async fn audit_qkd_tls(guest: &MikrotikD) -> Result<QkdTlsAudit> {
     let client = guest.client().await?;
     let baseline = settings::read(&client, guest.name()).await?;
     let certificates = read::<Certificate>(&client, "/certificate/print").await?.0;
-    let files = read::<File>(&client, "/file/print").await?.0;
+    let files = read_files(&client).await?;
     if baseline.enabled != Some(false)
         || baseline.cache_state != Some(0)
         || baseline.total_keys_received.is_none()

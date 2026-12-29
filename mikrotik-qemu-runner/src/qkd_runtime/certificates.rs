@@ -15,7 +15,9 @@ use crate::Error;
 use crate::Result;
 use crate::owned_calls::assertion;
 use crate::owned_calls::call;
+use crate::owned_calls::call_binary;
 use crate::owned_calls::read;
+use crate::owned_calls::read_files;
 
 /// Collision checks precede any fixture mutation.
 pub(super) fn owned(row: &Certificate) -> bool {
@@ -135,11 +137,11 @@ async fn import(
     {
         Ok(_) => {}
         Err(Error::Client(ClientError::UnsupportedCommand { command, .. })) if command == "/file/add" => {
-            call(client, "/file/print", &[("file", Some(&stem))]).await?;
+            call_binary(client, "/file/print", &[("file", Some(stem.as_bytes()))]).await?;
         }
         Err(error) => return Err(error),
     }
-    let (files, _) = read::<File>(client, "/file/print").await?;
+    let files = read_files(client).await?;
     let mut matched = files.iter().filter(|row| row.name.as_deref() == Some(&filename));
     let file = matched
         .next()
@@ -188,7 +190,7 @@ async fn import(
 
 /// Remove only collision-checked reserved uploads by their freshly read native IDs.
 async fn remove_files(client: &Client, router: &str) -> Result<()> {
-    let (files, _) = read::<File>(client, "/file/print").await?;
+    let files = read_files(client).await?;
     for file in files.iter().filter(|row| owned_file(row)) {
         let id = file
             .id
@@ -227,7 +229,7 @@ pub(super) async fn cleanup(client: &Client, router: &str, before: &[Certificate
     for row in after.iter_mut().chain(expected.iter_mut()) {
         row.expires_after = None;
     }
-    if after != expected || read::<File>(client, "/file/print").await?.0 != files {
+    if after != expected || read_files(client).await? != files {
         return Err(assertion(
             router,
             "/certificate/remove",

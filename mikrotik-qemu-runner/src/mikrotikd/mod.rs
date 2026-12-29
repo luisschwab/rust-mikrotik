@@ -14,7 +14,6 @@ pub use config::TrafficGenerationActivation;
 mod command;
 use core::net::Ipv4Addr;
 use core::net::SocketAddr;
-use core::slice;
 use core::time::Duration;
 use std::fs;
 use std::path::Path;
@@ -42,6 +41,7 @@ use crate::QEMU_ARGS_SUFFIX;
 use crate::QEMU_LOG_SUFFIX;
 use crate::Result;
 use crate::SERIAL_LOG_SUFFIX;
+use crate::ScenarioConfig;
 use crate::StartContext;
 use crate::qemu::QemuVm;
 use crate::qemu::append_accelerator_args;
@@ -82,10 +82,9 @@ impl MikrotikD {
             socket_dir_guard,
             ..
         } = spawn_mikrotikds(
-            &config.name,
-            config.allow_software_emulation,
-            slice::from_ref(config),
-            &[],
+            &ScenarioConfig::new(&config.name)
+                .with_software_emulation(config.allow_software_emulation)
+                .with_device(config),
         )
         .await?;
         let mut device = devices

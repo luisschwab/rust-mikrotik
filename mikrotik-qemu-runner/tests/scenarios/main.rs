@@ -2,6 +2,7 @@
 
 //! Live scenario tests for bundled QEMU runner scenario files.
 
+use core::mem;
 use std::collections::BTreeSet;
 use std::net::SocketAddr;
 use std::num::NonZeroUsize;
@@ -17,6 +18,9 @@ use mikrotik_client::commands::routing::Routing;
 use mikrotik_client::commands::system::System;
 use mikrotik_common::info_with_label;
 use mikrotik_common::logging::init_tracing;
+use mikrotik_qemu_runner::Error;
+use mikrotik_qemu_runner::MikrotikD;
+use mikrotik_qemu_runner::MikrotikDConfig;
 use mikrotik_qemu_runner::OwnedDiskBus;
 use mikrotik_qemu_runner::ROUTEROS_VERSIONS;
 use mikrotik_qemu_runner::Result;
@@ -37,6 +41,8 @@ use mikrotik_qemu_runner::audit::audit_log_buffers;
 use mikrotik_qemu_runner::audit::audit_loopback_ping;
 use mikrotik_qemu_runner::audit::audit_ppp_server_monitors;
 use mikrotik_qemu_runner::audit::audit_proxy_runtime;
+#[cfg(unix)]
+use mikrotik_qemu_runner::audit::audit_qkd_tls;
 use mikrotik_qemu_runner::audit::audit_root_traps;
 use mikrotik_qemu_runner::audit::audit_script_jobs;
 use mikrotik_qemu_runner::audit::audit_script_traps;
@@ -142,8 +148,8 @@ async fn qkd_tls_catalog_scenario() -> Result<()> {
     INIT_TRACING.call_once(|| init_tracing(Level::INFO).unwrap());
     let config = ScenarioConfig::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("scenarios/qkd-tls.toml"))?;
     for device in &config.devices {
-        let guest = mikrotik_qemu_runner::MikrotikD::spawn(device).await?;
-        let audit = Box::pin(mikrotik_qemu_runner::audit::audit_qkd_tls(&guest)).await?;
+        let guest = MikrotikD::spawn(device).await?;
+        let audit = Box::pin(audit_qkd_tls(&guest)).await?;
         assert_eq!(audit.fields.len(), 5);
     }
     Ok(())
@@ -522,44 +528,139 @@ async fn config_stress_scenario() -> Result<()> {
     spawn_scenario("config-stress.toml").await
 }
 
+fn version_stress_config() -> Result<ScenarioConfig> {
+    ScenarioConfig::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("scenarios/version-stress-test.toml"))
+}
+
+/// Limit resident guests independently of the manifest's startup concurrency.
+const STRESS_GUEST_LIMIT: usize = 16;
+
+fn stress_batches(mut config: ScenarioConfig) -> Vec<ScenarioConfig> {
+    // Only routers without isolated ports can participate in the linked topology.
+    // Keep those together, even if the catalog is reordered.
+    config
+        .devices
+        .sort_by_key(|device| device.isolated_ethernet_ports() > 0);
+    let devices = mem::take(&mut config.devices);
+    assert!(
+        devices
+            .iter()
+            .filter(|device| device.isolated_ethernet_ports() == 0)
+            .count()
+            <= STRESS_GUEST_LIMIT,
+        "linked topology exceeds the stress scenario guest limit"
+    );
+    devices
+        .chunks(STRESS_GUEST_LIMIT)
+        .enumerate()
+        .map(|(index, devices)| {
+            let mut batch = config.clone();
+            batch.name = format!("{}-{}", config.name, index + 1);
+            batch.devices = devices.to_vec();
+            if index > 0 {
+                batch.links.clear();
+            }
+            batch
+        })
+        .collect()
+}
+
+#[test]
+fn stress_batches_preserve_every_router_and_keep_links_together() {
+    let config = version_stress_config().unwrap();
+    let mut reordered = config.clone();
+    reordered.devices.reverse();
+    let batches = stress_batches(reordered);
+    assert_eq!(batches[0].links, config.links);
+    assert!(
+        batches
+            .iter()
+            .skip(1)
+            .all(|batch| batch.links.is_empty()
+                && batch.devices.iter().all(|device| device.isolated_ethernet_ports() > 0))
+    );
+    assert!(
+        batches
+            .iter()
+            .all(|batch| (1..=STRESS_GUEST_LIMIT).contains(&batch.devices.len()))
+    );
+    let mut actual = batches.into_iter().flat_map(|batch| batch.devices).collect::<Vec<_>>();
+    actual.sort_by_key(|device| device.name.clone());
+    let mut expected = config.devices;
+    expected.sort_by_key(|device| device.name.clone());
+    assert_eq!(actual, expected);
+}
+
 #[tokio::test]
-#[ignore = "Boots every cataloged RouterOS version in QEMU"]
+#[ignore = "Boots the complete CHR catalog in bounded batches"]
 async fn version_stress_test_scenario() -> Result<()> {
-    INIT_TRACING.call_once(|| init_tracing(Level::INFO).unwrap());
-    let config =
-        ScenarioConfig::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("scenarios/version-stress-test.toml"))?;
-    let scenario = Box::pin(Scenario::spawn(&config)).await?;
-    for guest in scenario.devices() {
-        Box::pin(audit_binary_files(guest)).await?;
-        Box::pin(audit_binary_script_environment(guest)).await?;
-        Box::pin(audit_root_traps(guest)).await?;
-        Box::pin(audit_script_jobs(guest)).await?;
-        Box::pin(audit_script_traps(guest)).await?;
-        Box::pin(audit_virtual_mac_noops(guest)).await?;
-        Box::pin(audit_interface_queues(guest)).await?;
-        Box::pin(audit_ppp_server_monitors(guest)).await?;
-        Box::pin(audit_local_resolution(guest)).await?;
-        Box::pin(audit_local_import(guest)).await?;
-        #[cfg(unix)]
-        if config.devices.iter().any(|device| {
-            device.name == guest.name()
-                && device
-                    .bootstrap
-                    .iter()
-                    .any(|command| command.command == "/ip/ipsec/key/qkd/set")
-        }) {
-            Box::pin(mikrotik_qemu_runner::audit::audit_qkd_tls(guest)).await?;
-        }
-        Box::pin(audit_local_logging(guest)).await?;
-        Box::pin(audit_local_settings(guest)).await?;
-        Box::pin(audit_log_buffers(guest)).await?;
-        Box::pin(audit_proxy_runtime(guest)).await?;
-        Box::pin(audit_loopback_ping(guest)).await?;
-        Box::pin(audit_history_replay(guest)).await?;
-        let audit = Box::pin(audit_interface_notifications(guest)).await?;
-        assert!(audit.rows() >= 3);
-        assert_eq!(audit.responses().len(), 2);
+    for batch in stress_batches(version_stress_config()?) {
+        run_version_stress(&batch).await?;
     }
+    Ok(())
+}
+
+async fn run_version_stress(config: &ScenarioConfig) -> Result<()> {
+    INIT_TRACING.call_once(|| init_tracing(Level::INFO).unwrap());
+    let scenario = Box::pin(Scenario::spawn(config)).await?;
+    scenario
+        .try_for_each_device(|guest| async {
+            let device = config
+                .devices
+                .iter()
+                .find(|device| device.name == guest.name())
+                .expect("every booted router belongs to the scenario");
+            check_stress_guest(guest, device)
+                .await
+                .map_err(|error| Error::FixtureFailures {
+                    router: guest.name().to_owned(),
+                    failures: vec![error],
+                })?;
+            info_with_label!(guest.name(), "Completed version stress checks");
+            Ok(())
+        })
+        .await
+}
+
+/// Run state-changing fixtures in order so each one finishes cleanup before the next starts.
+async fn check_stress_guest(guest: &MikrotikD, device: &MikrotikDConfig) -> Result<()> {
+    info_with_label!(
+        guest.name(),
+        "Starting version stress checks on RouterOS {}",
+        device.version.as_str()
+    );
+    Box::pin(audit_binary_files(guest)).await?;
+    Box::pin(audit_binary_script_environment(guest)).await?;
+    Box::pin(audit_root_traps(guest)).await?;
+    Box::pin(audit_script_jobs(guest)).await?;
+    Box::pin(audit_script_traps(guest)).await?;
+    Box::pin(audit_virtual_mac_noops(guest)).await?;
+    Box::pin(audit_interface_queues(guest)).await?;
+    Box::pin(audit_ppp_server_monitors(guest)).await?;
+    Box::pin(audit_local_resolution(guest)).await?;
+    Box::pin(audit_local_import(guest)).await?;
+    #[cfg(unix)]
+    if device
+        .bootstrap
+        .iter()
+        .any(|command| command.command == "/ip/ipsec/key/qkd/set")
+    {
+        Box::pin(audit_qkd_tls(guest)).await?;
+    }
+    Box::pin(audit_local_logging(guest)).await?;
+    Box::pin(audit_local_settings(guest)).await?;
+    Box::pin(audit_log_buffers(guest)).await?;
+    Box::pin(audit_proxy_runtime(guest)).await?;
+    Box::pin(audit_loopback_ping(guest)).await?;
+    Box::pin(audit_history_replay(guest)).await?;
+    let audit = Box::pin(audit_interface_notifications(guest)).await?;
+    assert!(audit.rows() >= 3, "{}: missing interface notifications", guest.name());
+    assert_eq!(
+        audit.responses().len(),
+        2,
+        "{}: unexpected response count",
+        guest.name()
+    );
     Ok(())
 }
 

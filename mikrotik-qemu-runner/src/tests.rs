@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+use core::num::NonZeroUsize;
 use core::time::Duration;
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -33,6 +34,8 @@ use super::*;
 use crate::catalog::ChrArch as RuntimeArch;
 use crate::chr::IMAGES_DIR;
 use crate::qemu::RuntimeTarget;
+use crate::test_router::Exchange;
+use crate::test_router::Router;
 
 #[test]
 fn bootstrap_assertions_receive_scalar_completion_data() {
@@ -295,9 +298,42 @@ fn scenario_validation_rejects_unknown_self_and_empty_link_endpoints() {
 }
 
 #[tokio::test]
+async fn parallel_bootstrap_keeps_command_order_and_evidence_local_to_each_router() {
+    let first = Router::start(vec![
+        Exchange::reply("/system/identity/set", &[]),
+        Exchange::reply("/disk/print", &[&["!re", "=.id=*1", "=free=1234"]]),
+    ])
+    .await;
+    let second = Router::start(vec![
+        Exchange::reply("/disk/print", &[&["!re", "=.id=*2", "=mounted=true"]]),
+        Exchange::reply("/system/identity/set", &[]),
+    ])
+    .await;
+    let clients = BTreeMap::from([
+        ("first".into(), first.client().await),
+        ("second".into(), second.client().await),
+    ]);
+    let routers = [
+        MikrotikDConfig::new("first")
+            .with_bootstrap(RouterCommand::new("/system/identity/set").with_attribute("name", "first"))
+            .with_bootstrap(RouterCommand::new("/disk/print")),
+        MikrotikDConfig::new("second")
+            .with_bootstrap(RouterCommand::new("/disk/print"))
+            .with_bootstrap(RouterCommand::new("/system/identity/set").with_attribute("name", "second")),
+    ];
+    let audits = bootstrap(&routers, &clients, NonZeroUsize::new(2).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(first.requests().await[0][1], "=name=first");
+    assert_eq!(second.requests().await[1][1], "=name=second");
+    assert!(audits["first"][0].observed_fields().contains("free"));
+    assert!(audits["second"][0].observed_fields().contains("mounted"));
+}
+
+#[tokio::test]
 async fn link_waiting_and_bootstrap_report_missing_clients_without_qemu() {
     assert!(wait_for_link_interfaces(&[], &BTreeMap::new()).await.is_ok());
-    assert!(bootstrap(&[], &BTreeMap::new()).await.is_ok());
+    assert!(bootstrap(&[], &BTreeMap::new(), NonZeroUsize::MIN).await.is_ok());
 
     let r01 = MikrotikDConfig::new("R01");
     let r02 = MikrotikDConfig::new("R02");
@@ -308,7 +344,7 @@ async fn link_waiting_and_bootstrap_report_missing_clients_without_qemu() {
         Err(Error::Config(message)) if message.contains("R01")
     ));
     assert!(matches!(
-        bootstrap(&[r01], &BTreeMap::new()).await,
+        bootstrap(&[r01], &BTreeMap::new(), NonZeroUsize::MIN).await,
         Err(Error::Config(message)) if message.contains("R01")
     ));
 }

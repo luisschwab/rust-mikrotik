@@ -24,6 +24,18 @@ profiles use legacy BGP peers on v6 and add IPv6, WireGuard, VRFs, routing table
 and BGP connections on v7. Enabled, disabled, static, timed, list-valued, and
 action-specific settings exercise different API response shapes.
 
+Run `just scenario version_stress_test_scenario` from the workspace root.
+The test runs up to 16 guests at a time, locally and in CI. The first batch
+keeps the linked routers together. Each batch shuts down before the next starts.
+
+Within a batch, `max_parallel_boots = 16` limits concurrent image preparation,
+disk setup, isolated device-mode activation, boots through API login, bootstrap
+sequences, and API checks. Lowering it reduces concurrency within each stage.
+The checks on each router still run in order.
+
+Commands on each router run in manifest order. Leave `max_parallel_boots` at its
+default of 1 when a router needs another router's bootstrap to finish first.
+
 Profiles are named command arrays under `[bootstrap_profiles]`. A router's
 `profiles = ["common", "v7"]` expands those arrays in order, before its own
 `bootstrap` commands. Unknown profile names and failed bootstrap commands stop

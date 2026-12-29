@@ -2,6 +2,7 @@
 
 //! TOML scenario manifest loading.
 
+use core::num::NonZeroUsize;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
@@ -52,6 +53,8 @@ struct ScenarioManifest {
     /// Allow software QEMU emulation when hardware acceleration is unavailable.
     #[serde(default = "default_allow_software_emulation")]
     allow_software_emulation: bool,
+    /// Override the sequential default only for independent bootstrap sequences.
+    max_parallel_boots: Option<NonZeroUsize>,
     /// Reusable command lists, expanded in each device's declared profile order.
     #[serde(default)]
     bootstrap_profiles: BTreeMap<String, Vec<CommandManifest>>,
@@ -73,6 +76,9 @@ impl ScenarioManifest {
             .collect::<Result<Vec<_>>>()?;
 
         let mut scenario = ScenarioConfig::new(self.name).with_software_emulation(self.allow_software_emulation);
+        if let Some(limit) = self.max_parallel_boots {
+            scenario = scenario.with_max_parallel_boots(limit);
+        }
         for device in &devices {
             scenario = scenario.with_device(device);
         }
@@ -346,6 +352,15 @@ mod tests {
     use std::process;
 
     use super::*;
+
+    #[test]
+    fn boot_limit_defaults_to_one_and_rejects_zero() {
+        let manifest = "name = 'parallel'";
+        assert_eq!(ScenarioConfig::parse(manifest).unwrap().max_parallel_boots.get(), 1);
+        assert!(ScenarioConfig::parse(&format!("{manifest}\nmax_parallel_boots = 0")).is_err());
+        let configured = ScenarioConfig::parse(&format!("{manifest}\nmax_parallel_boots = 3")).unwrap();
+        assert_eq!(configured.max_parallel_boots.get(), 3);
+    }
 
     #[test]
     fn parses_scenario_manifest_into_scenario_conf() {

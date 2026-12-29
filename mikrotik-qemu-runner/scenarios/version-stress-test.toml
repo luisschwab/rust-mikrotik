@@ -1,5 +1,6 @@
 name = "stress-test"
 allow_software_emulation = true
+max_parallel_boots = 16
 
 # These profiles seed collected API menus on EVERY catalog version. Keep names
 # separate from the linked topology below; the schema audit also boots each

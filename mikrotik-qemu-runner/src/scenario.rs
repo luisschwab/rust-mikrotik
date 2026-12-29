@@ -3,6 +3,7 @@
 //! Scenario configuration and lifecycle.
 
 use core::fmt;
+use core::num::NonZeroUsize;
 use core::str::FromStr;
 use std::path::Path;
 use std::path::PathBuf;
@@ -16,6 +17,7 @@ use crate::MikrotikD;
 use crate::MikrotikDConfig;
 use crate::Result;
 use crate::RuntimeSocketDir;
+use crate::launch::bounded;
 use crate::manifest;
 use crate::spawn_mikrotikds;
 
@@ -111,7 +113,9 @@ pub struct ScenarioConfig {
     pub name: String,
     /// Allow software QEMU emulation when hardware acceleration is unavailable.
     pub allow_software_emulation: bool,
-    /// Devices in deterministic startup order.
+    /// Concurrency limit for startup stages and [`Scenario::try_for_each_device`].
+    pub max_parallel_boots: NonZeroUsize,
+    /// Devices in deterministic configuration order.
     pub devices: Vec<MikrotikDConfig>,
     /// Point-to-point Ethernet links.
     pub links: Vec<EthernetLink>,
@@ -124,6 +128,7 @@ impl ScenarioConfig {
         Self {
             name: name.into(),
             allow_software_emulation: DEFAULT_ALLOW_SOFTWARE_EMULATION,
+            max_parallel_boots: NonZeroUsize::MIN,
             devices: Vec::new(),
             links: Vec::new(),
         }
@@ -151,6 +156,13 @@ impl ScenarioConfig {
     #[must_use]
     pub const fn with_software_emulation(mut self, allow: bool) -> Self {
         self.allow_software_emulation = allow;
+        self
+    }
+
+    /// Limit concurrent startup and per-device work without limiting the number of running guests.
+    #[must_use]
+    pub const fn with_max_parallel_boots(mut self, limit: NonZeroUsize) -> Self {
+        self.max_parallel_boots = limit;
         self
     }
 
@@ -182,6 +194,8 @@ pub struct Scenario {
     name: String,
     /// Per-run artifact directory.
     run_dir: PathBuf,
+    /// Reuse the configured concurrency budget for post-bootstrap operations.
+    max_parallel_boots: NonZeroUsize,
     /// Running devices in configuration order.
     devices: Vec<MikrotikD>,
     /// Runtime socket directory removed after devices are dropped.
@@ -197,16 +211,11 @@ impl Scenario {
     /// unavailable, image preparation fails, QEMU cannot start, bootstrap
     /// fails, or an API does not become ready.
     pub async fn spawn(config: &ScenarioConfig) -> Result<Self> {
-        let spawned = spawn_mikrotikds(
-            &config.name,
-            config.allow_software_emulation,
-            &config.devices,
-            &config.links,
-        )
-        .await?;
+        let spawned = spawn_mikrotikds(config).await?;
         Ok(Self {
             name: config.name.clone(),
             run_dir: spawned.run_dir,
+            max_parallel_boots: config.max_parallel_boots,
             devices: spawned.devices,
             _socket_dir_guard: spawned.socket_dir_guard,
         })
@@ -222,6 +231,23 @@ impl Scenario {
     #[must_use]
     pub fn devices(&self) -> &[MikrotikD] {
         &self.devices
+    }
+
+    /// Run one independent operation per device, up to the scenario's [`ScenarioConfig::max_parallel_boots`].
+    ///
+    /// Devices start in configuration order. A free slot is reused as soon as an operation finishes.
+    /// Keep dependent commands together in the same operation.
+    ///
+    /// # Errors
+    ///
+    /// Returns the first observed error and drops the other in-flight operations. The scenario
+    /// retains ownership of all guests. Operations must be safe to cancel.
+    pub async fn try_for_each_device<'a, F>(&'a self, operation: impl FnMut(&'a MikrotikD) -> F) -> Result<()>
+    where
+        F: Future<Output = Result<()>>,
+    {
+        bounded(self.devices.iter().map(operation), self.max_parallel_boots).await?;
+        Ok(())
     }
 
     /// Find a live device by name.
@@ -325,8 +351,8 @@ mod tests {
         assert_eq!(default.devices.len(), 1);
     }
 
-    #[test]
-    fn empty_live_scenario_accessors_and_shutdown_are_noops() {
+    #[tokio::test]
+    async fn empty_live_scenario_accessors_and_shutdown_are_noops() {
         let socket_dir = std::env::temp_dir().join(format!("mikrotik-qemu-scenario-test-{}", process::id()));
         if socket_dir.exists() {
             fs::remove_dir_all(&socket_dir).unwrap();
@@ -336,11 +362,16 @@ mod tests {
             let mut scenario = Scenario {
                 name: "empty".to_owned(),
                 run_dir: PathBuf::from("run"),
+                max_parallel_boots: NonZeroUsize::MIN,
                 devices: Vec::new(),
                 _socket_dir_guard: RuntimeSocketDir(socket_dir.clone()),
             };
             assert_eq!(scenario.name(), "empty");
             assert!(scenario.devices().is_empty());
+            scenario
+                .try_for_each_device(|_| async { panic!("no guests to check") })
+                .await
+                .unwrap();
             assert!(scenario.device("missing").is_none());
             assert!(scenario.device_mut("missing").is_none());
             assert!(scenario.targets().is_empty());

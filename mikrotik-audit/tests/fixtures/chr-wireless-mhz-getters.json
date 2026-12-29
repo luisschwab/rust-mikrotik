@@ -1,0 +1,44 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/get",
+    "property": "frequency",
+    "printed": "2412",
+    "scalar": "2412000"
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/get",
+    "property": "width",
+    "printed": "20",
+    "scalar": "20000"
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/get",
+    "property": "frequency",
+    "printed": "2412.5",
+    "scalar": "2412500"
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/get",
+    "property": "width",
+    "printed": "20",
+    "scalar": "20000"
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/get",
+    "property": "frequency",
+    "printed": "2412.001",
+    "scalar": "2412001"
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/wireless/channels/get",
+    "property": "width",
+    "printed": "20",
+    "scalar": "20000"
+  }
+]

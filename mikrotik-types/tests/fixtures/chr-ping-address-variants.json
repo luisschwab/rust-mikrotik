@@ -1,0 +1,235 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "ipv6-loopback",
+    "rows": [
+      {
+        "avg-rtt": "1ms618us",
+        "host": "::1",
+        "max-rtt": "1ms618us",
+        "min-rtt": "1ms618us",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "size": "56",
+        "status": "echo reply",
+        "time": "1ms618us",
+        "ttl": "64"
+      },
+      {
+        "avg-rtt": "1ms123us",
+        "host": "::1",
+        "max-rtt": "1ms618us",
+        "min-rtt": "628us",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "size": "56",
+        "status": "echo reply",
+        "time": "628us",
+        "ttl": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "ipv6-no-route",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "no route to host"
+      },
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "no route to host"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "mac-own",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "timeout"
+      },
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "mac-unreachable",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "timeout"
+      },
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ping",
+    "case": "ipv6-loopback",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "could not make socket"
+      },
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "could not make socket"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ping",
+    "case": "ipv6-no-route",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "could not make socket"
+      },
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "could not make socket"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ping",
+    "case": "mac-own",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "timeout"
+      },
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ping",
+    "case": "mac-unreachable",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "timeout"
+      },
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "timeout"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "ipv6-scoped-own",
+    "rows": [
+      {
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "invalid interface or local address"
+      },
+      {
+        "avg-rtt": "7ms536us",
+        "host": "fe80::91",
+        "max-rtt": "7ms536us",
+        "min-rtt": "7ms536us",
+        "packet-loss": "50",
+        "received": "1",
+        "sent": "2",
+        "seq": "1",
+        "size": "56",
+        "status": "echo reply",
+        "time": "7ms536us",
+        "ttl": "64"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ping",
+    "case": "ipv6-isolated-unreachable",
+    "rows": [
+      {
+        "host": "2001:db8:ffff:91::2",
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "1",
+        "seq": "0",
+        "status": "timeout"
+      },
+      {
+        "host": "2001:db8:ffff:91::2",
+        "packet-loss": "100",
+        "received": "0",
+        "sent": "2",
+        "seq": "1",
+        "status": "timeout"
+      }
+    ]
+  }
+]

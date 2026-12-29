@@ -1,0 +1,32 @@
+[
+  {
+    "command": "/interface/pppoe-client/get",
+    "printed": "auto",
+    "property": "max-mtu",
+    "scalar": "0"
+  },
+  {
+    "command": "/interface/pppoe-client/get",
+    "printed": "auto",
+    "property": "max-mru",
+    "scalar": "0"
+  },
+  {
+    "command": "/ppp/active/get",
+    "printed": "0x81000000",
+    "property": "session-id",
+    "scalar": "2164260864"
+  },
+  {
+    "command": "/ppp/active/get",
+    "printed": "0x81000001",
+    "property": "session-id",
+    "scalar": "2164260865"
+  },
+  {
+    "command": "/ppp/active/get",
+    "printed": "0x81000002",
+    "property": "session-id",
+    "scalar": "2164260866"
+  }
+]

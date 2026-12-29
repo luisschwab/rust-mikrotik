@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Topology-specific projection of a collected device.
 
 use core::net::IpAddr;
@@ -39,12 +41,6 @@ impl Deref for GraphSnapshot {
     }
 }
 
-impl From<&Self> for GraphSnapshot {
-    fn from(snapshot: &Self) -> Self {
-        snapshot.clone()
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use std::net::IpAddr;
@@ -53,6 +49,7 @@ mod tests {
     use mikrotik_types::device::SystemSnapshot;
 
     use super::*;
+    use crate::graph::build_graph;
 
     fn snapshot_with_identity(identity: Option<&str>) -> GraphSnapshot {
         GraphSnapshot {
@@ -83,8 +80,11 @@ mod tests {
     }
 
     #[test]
-    fn graph_snapshot_clones_from_a_reference() {
+    fn building_a_graph_transfers_endpoint_storage_to_the_node() {
         let snapshot = snapshot_with_identity(Some("core"));
-        assert_eq!(GraphSnapshot::from(&snapshot), snapshot);
+        let name = snapshot.system.identity.name.as_ref().unwrap().as_ptr();
+        let graph = build_graph(vec![snapshot], []);
+        let stored = graph.nodes[0].snapshot.as_ref().unwrap();
+        assert_eq!(stored.system.identity.name.as_ref().unwrap().as_ptr(), name);
     }
 }

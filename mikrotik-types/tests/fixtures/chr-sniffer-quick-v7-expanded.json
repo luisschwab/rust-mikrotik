@@ -1,0 +1,22 @@
+{
+  ".section": "0",
+  "cpu": "0",
+  "dir": "<-",
+  "dscp": "0",
+  "dst-address": "192.0.2.2:2000 (btserv)",
+  "dst-mac": "02:52:00:01:00:02",
+  "ecn": "0",
+  "fragment-offset": "0",
+  "identification": "654",
+  "interface": "ether2",
+  "ip-header-size": "20",
+  "ip-packet-size": "102",
+  "num": "1",
+  "protocol": "ip:tcp",
+  "size": "116",
+  "src-address": "192.0.2.1:47124",
+  "src-mac": "02:52:00:00:00:02",
+  "tcp-flags": "psh,ack",
+  "time": "0.016",
+  "ttl": "64"
+}

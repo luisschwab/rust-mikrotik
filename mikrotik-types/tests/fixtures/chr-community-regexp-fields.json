@@ -1,0 +1,85 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/community-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "audit-community",
+        "communities": "64512:100",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/community-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "audit-community",
+        "regexp": "64512.*",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/community-large-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "audit-large-community",
+        "communities": "64512:1:100",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/community-large-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "audit-large-community",
+        "regexp": "64512.*",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/community-ext-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "audit-extended-community",
+        "communities": "rt:64512:100",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/community-ext-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "audit-extended-community",
+        "regexp": "64512.*",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/ntp/key/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "key-id": "4300",
+        "key-val": "audit-public-fixture-key"
+      }
+    ]
+  }
+]

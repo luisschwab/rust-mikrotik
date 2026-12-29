@@ -1,0 +1,34 @@
+[
+  {
+    ".id": "*2020B000",
+    "afi": "ip",
+    "belongs-to": "bgp-output-192.0.2.2",
+    "bgp-net": "true",
+    "contribution": "candidate",
+    "debug.fwp-ptr": "0x20142240",
+    "distance": "255",
+    "dst-address": "198.51.100.0/24",
+    "nexthop-id": "*20142240",
+    "routing-table": "main"
+  },
+  {
+    ".id": "*2018B000",
+    "active": "true",
+    "afi": "ip",
+    "belongs-to": "bgp-IP-192.0.2.1",
+    "bgp": "true",
+    "bgp.as-path": "65001",
+    "bgp.origin": "igp",
+    "bgp.session": "audit-live-peer-1",
+    "contribution": "active",
+    "debug.fwp-ptr": "0x202822A0",
+    "distance": "20",
+    "dst-address": "198.51.100.0/24",
+    "gateway": "192.0.2.1",
+    "immediate-gw": "192.0.2.1%ether2",
+    "nexthop-id": "*202822A0",
+    "routing-table": "main",
+    "scope": "40",
+    "target-scope": "10"
+  }
+]

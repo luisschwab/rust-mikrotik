@@ -1,0 +1,23 @@
+[
+  {
+    ".id": "*2800001",
+    "instance": "audit-live-bgp",
+    "keepalive-time": "1m",
+    "last-started": "2026-10-06 15:35:25",
+    "last-stopped": "2026-10-06 15:35:26",
+    "local.address": "192.0.2.1",
+    "local.afi": "ip",
+    "local.as": "65001",
+    "local.capabilities": "mp,rr,enhe,gr,as4",
+    "local.cluster-id": "192.0.2.1",
+    "local.id": "192.0.2.1",
+    "name": "audit-live-peer-1",
+    "output.network": "audit-bgp-originate",
+    "prefix-count": "0",
+    "remote.address": "192.0.2.2",
+    "remote.afi": "ip",
+    "remote.as": "65002",
+    "remote.capabilities": "mp,rr,enhe,gr,as4",
+    "remote.id": "192.0.2.2"
+  }
+]

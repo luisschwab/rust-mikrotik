@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Graphviz rendering and artifact I/O errors.
 
 use core::error;

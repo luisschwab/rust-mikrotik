@@ -1,0 +1,239 @@
+[
+  {
+    "command": "/ip/firewall/filter/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "action": "add-src-to-address-list",
+        "address-list": "audit-field-learned",
+        "address-list-timeout": "1m",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-matchers",
+        "connection-nat-state": "dstnat",
+        "content": "audit",
+        "disabled": "true",
+        "dscp": "8",
+        "dst-address-list": "audit-field-dst",
+        "dst-address-type": "unicast",
+        "dynamic": "false",
+        "hotspot": "auth",
+        "in-interface": "ether1",
+        "invalid": "false",
+        "ipsec-policy": "in,none",
+        "layer7-protocol": "audit-field-l7",
+        "limit": "10,20:packet",
+        "packet-mark": "no-mark",
+        "packets": "0",
+        "priority": "!7",
+        "protocol": "tcp",
+        "psd": "21,3s,3,1",
+        "src-address-type": "unicast",
+        "src-port": "1000-1003"
+      },
+      {
+        ".id": "*2",
+        "action": "accept",
+        "bytes": "0",
+        "chain": "input",
+        "comment": "audit-field-icmp",
+        "disabled": "true",
+        "dynamic": "false",
+        "icmp-options": "8:0",
+        "invalid": "false",
+        "packets": "0",
+        "protocol": "icmp"
+      },
+      {
+        ".id": "*3",
+        "action": "accept",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-interface-list",
+        "disabled": "true",
+        "dynamic": "false",
+        "in-interface-list": "audit-field-ingress",
+        "invalid": "false",
+        "packets": "0"
+      },
+      {
+        ".id": "*4",
+        "action": "accept",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-orphan",
+        "disabled": "true",
+        "dynamic": "false",
+        "in-interface": "*2",
+        "invalid": "false",
+        "packets": "0"
+      }
+    ]
+  },
+  {
+    "command": "/ip/firewall/mangle/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "action": "change-dscp",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-dscp",
+        "disabled": "true",
+        "dynamic": "false",
+        "invalid": "false",
+        "new-dscp": "8",
+        "packets": "0",
+        "protocol": "tcp"
+      },
+      {
+        ".id": "*2",
+        "action": "set-priority",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-priority",
+        "disabled": "true",
+        "dynamic": "false",
+        "invalid": "false",
+        "new-priority": "3",
+        "packets": "0",
+        "protocol": "tcp"
+      },
+      {
+        ".id": "*3",
+        "action": "mark-routing",
+        "bytes": "0",
+        "chain": "prerouting",
+        "comment": "audit-field-routing",
+        "disabled": "true",
+        "dynamic": "false",
+        "invalid": "false",
+        "new-routing-mark": "main",
+        "packets": "0",
+        "protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "command": "/ip/firewall/filter/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "action": "add-src-to-address-list",
+        "address-list": "audit-field-learned",
+        "address-list-timeout": "1m",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-matchers",
+        "connection-nat-state": "dstnat",
+        "content": "audit",
+        "disabled": "true",
+        "dscp": "8",
+        "dst-address-list": "audit-field-dst",
+        "dst-address-type": "unicast",
+        "dynamic": "false",
+        "hotspot": "auth",
+        "in-interface": "ether1",
+        "invalid": "false",
+        "ipsec-policy": "in,none",
+        "layer7-protocol": "audit-field-l7",
+        "limit": "10,20:packet",
+        "packet-mark": "no-mark",
+        "packets": "0",
+        "priority": "!7",
+        "protocol": "tcp",
+        "psd": "21,3s,3,1",
+        "src-address-type": "unicast",
+        "src-port": "1000-1003"
+      },
+      {
+        ".id": "*2",
+        "action": "accept",
+        "bytes": "0",
+        "chain": "input",
+        "comment": "audit-field-icmp",
+        "disabled": "true",
+        "dynamic": "false",
+        "icmp-options": "8:0",
+        "invalid": "false",
+        "packets": "0",
+        "protocol": "icmp"
+      },
+      {
+        ".id": "*3",
+        "action": "accept",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-interface-list",
+        "disabled": "true",
+        "dynamic": "false",
+        "in-interface-list": "audit-field-ingress",
+        "invalid": "false",
+        "packets": "0"
+      },
+      {
+        ".id": "*4",
+        "action": "accept",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-orphan",
+        "disabled": "true",
+        "dynamic": "false",
+        "in-interface": "*3",
+        "invalid": "false",
+        "packets": "0"
+      }
+    ]
+  },
+  {
+    "command": "/ip/firewall/mangle/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "action": "change-dscp",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-dscp",
+        "disabled": "true",
+        "dynamic": "false",
+        "invalid": "false",
+        "new-dscp": "8",
+        "packets": "0",
+        "passthrough": "true",
+        "protocol": "tcp"
+      },
+      {
+        ".id": "*2",
+        "action": "set-priority",
+        "bytes": "0",
+        "chain": "forward",
+        "comment": "audit-field-priority",
+        "disabled": "true",
+        "dynamic": "false",
+        "invalid": "false",
+        "new-priority": "3",
+        "packets": "0",
+        "passthrough": "true",
+        "protocol": "tcp"
+      },
+      {
+        ".id": "*3",
+        "action": "mark-routing",
+        "bytes": "0",
+        "chain": "prerouting",
+        "comment": "audit-field-routing",
+        "disabled": "true",
+        "dynamic": "false",
+        "invalid": "false",
+        "new-routing-mark": "main",
+        "packets": "0",
+        "passthrough": "true",
+        "protocol": "tcp"
+      }
+    ]
+  }
+]

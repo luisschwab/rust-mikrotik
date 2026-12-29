@@ -1,0 +1,30 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "ca-cert": "audit-scep-ca-signed",
+        "days-valid": "7",
+        "disabled": "true",
+        "next-ca-cert": "none",
+        "path": "/scep/audit",
+        "request-lifetime": "15m"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "ca-cert": "audit-scep-ca-signed",
+        "days-valid": "7",
+        "disabled": "true",
+        "next-ca-cert": "none",
+        "path": "/scep/audit",
+        "request-lifetime": "15m"
+      }
+    ]
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "permission denied"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown command"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "operation not permitted"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "permission denied"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown command"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "operation not permitted"
+      }
+    ],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "permission denied"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "operation not permitted"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "permission denied"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "operation not permitted"
+      }
+    ],
+    "version": "6.49.22"
+  }
+]

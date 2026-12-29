@@ -1,0 +1,48 @@
+[
+  {
+    "version": "6.49.22",
+    "command": "/file/get",
+    "sentences_hex": [
+      [
+        "21646f6e65",
+        "3d7265743d00fffe410aff5a"
+      ]
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/file/read",
+    "sentences_hex": [
+      [
+        "2174726170",
+        "3d6d6573736167653d6e6f207375636820636f6d6d616e64"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/file/get",
+    "sentences_hex": [
+      [
+        "21646f6e65",
+        "3d7265743d00fffe410aff5a"
+      ]
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/file/read",
+    "sentences_hex": [
+      [
+        "217265",
+        "3d646174613d00fffe410aff5a"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ]
+  }
+]

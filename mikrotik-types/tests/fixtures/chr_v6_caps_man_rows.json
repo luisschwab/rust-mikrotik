@@ -1,0 +1,103 @@
+{
+  "/caps-man/channel/print": [
+    {
+      ".id": "*1",
+      "band": "2ghz-b/g/n",
+      "comment": "audit",
+      "control-channel-width": "20mhz",
+      "frequency": "2412",
+      "name": "audit-cap-channel"
+    }
+  ],
+  "/caps-man/datapath/print": [
+    {
+      ".id": "*1",
+      "bridge": "audit-cap-bridge",
+      "comment": "audit",
+      "local-forwarding": "true",
+      "name": "audit-cap-datapath"
+    }
+  ],
+  "/caps-man/security/print": [
+    {
+      ".id": "*1",
+      "authentication-types": "wpa2-psk",
+      "comment": "audit",
+      "encryption": "aes-ccm",
+      "name": "audit-cap-security"
+    }
+  ],
+  "/caps-man/rates/print": [
+    {
+      ".id": "*1",
+      "comment": "audit",
+      "name": "audit-cap-rates"
+    }
+  ],
+  "/caps-man/configuration/print": [
+    {
+      ".id": "*1",
+      "channel": "audit-cap-channel",
+      "comment": "audit",
+      "datapath": "audit-cap-datapath",
+      "mode": "ap",
+      "name": "audit-cap-config",
+      "rates": "audit-cap-rates",
+      "security": "audit-cap-security",
+      "ssid": "audit-cap"
+    }
+  ],
+  "/caps-man/access-list/print": [
+    {
+      ".id": "*1",
+      "action": "accept",
+      "comment": "audit",
+      "mac-address": "02:00:00:00:00:31"
+    },
+    {
+      ".id": "*2",
+      "action": "reject",
+      "comment": "audit-secondary",
+      "disabled": "true",
+      "mac-address": "02:00:00:00:00:32"
+    }
+  ],
+  "/caps-man/provisioning/print": [
+    {
+      ".id": "*1",
+      "action": "create-disabled",
+      "comment": "audit",
+      "disabled": "false",
+      "master-configuration": "audit-cap-config",
+      "name-format": "cap",
+      "radio-mac": "00:00:00:00:00:00"
+    },
+    {
+      ".id": "*2",
+      "action": "create-disabled",
+      "comment": "audit-secondary",
+      "disabled": "true",
+      "master-configuration": "audit-cap-config",
+      "name-format": "cap",
+      "radio-mac": "00:00:00:00:00:00"
+    }
+  ],
+  "/caps-man/manager/interface/print": [
+    {
+      ".id": "*1",
+      "default": "true",
+      "disabled": "false",
+      "dynamic": "false",
+      "forbid": "false",
+      "interface": "all"
+    },
+    {
+      ".id": "*2",
+      "comment": "audit",
+      "disabled": "false",
+      "dynamic": "false",
+      "forbid": "false",
+      "interface": "audit-cap-bridge"
+    }
+  ]
+}

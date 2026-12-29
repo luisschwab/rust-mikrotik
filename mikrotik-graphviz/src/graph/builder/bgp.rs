@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use core::net::IpAddr;
 use std::collections::HashMap;
 
@@ -5,6 +7,7 @@ use mikrotik_types::api::routing::BgpConnection;
 use mikrotik_types::api::routing::BgpPeer;
 use mikrotik_types::api::routing::BgpSession;
 use mikrotik_types::device::TopologyNodeKey;
+use mikrotik_types::primitives::BgpSessionName;
 use mikrotik_types::primitives::interface::InterfaceName;
 use mikrotik_types::primitives::ip::DiscoveryProtocol;
 use mikrotik_types::topology::InferredDevice;
@@ -30,7 +33,7 @@ pub(super) fn bgp_session_edges(
             let remote_address = session.remote_address?;
             let (remote_key, remote_interface) = bgp_remote_endpoint(
                 remote_address,
-                session.name.as_deref(),
+                session.name.as_ref().map(BgpSessionName::as_str),
                 session.remote_as,
                 target_keys,
                 address_interfaces,

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Collection target and credential types.
 //!
 //! This module contains local observer configuration models rather than
@@ -6,6 +8,7 @@
 //! collector implementation.
 
 use alloc::string::String;
+use core::error::Error;
 use core::fmt;
 use core::net::IpAddr;
 use core::net::SocketAddr;
@@ -13,16 +16,18 @@ use core::net::SocketAddr;
 use serde::Deserialize;
 use serde::Serialize;
 
-/// Errors raised while constructing observer domain types.
+/// Errors raised while parsing device addresses.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ObserverError {
+pub enum TargetError {
     /// A device address was empty or whitespace-only.
     EmptyAddress,
     /// A device address was not an IP socket address.
     InvalidAddress,
 }
 
-impl fmt::Display for ObserverError {
+impl Error for TargetError {}
+
+impl fmt::Display for TargetError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::EmptyAddress => f.write_str("device address is empty"),
@@ -39,6 +44,16 @@ pub struct Credentials {
     /// `RouterOS` password, if the account has one.
     #[serde(skip_serializing)]
     pub password: Option<String>,
+}
+
+impl Credentials {
+    /// Build credentials without exposing the password in diagnostics.
+    pub fn new(username: impl Into<String>, password: Option<String>) -> Self {
+        Self {
+            username: username.into(),
+            password,
+        }
+    }
 }
 
 impl fmt::Debug for Credentials {
@@ -60,34 +75,31 @@ pub struct DeviceTarget {
 }
 
 impl DeviceTarget {
-    /// Build a device target from address, username, and optional password.
+    /// Build a target from an already validated socket address.
+    #[must_use]
+    pub const fn new(address: SocketAddr, credentials: Credentials) -> Self {
+        Self { address, credentials }
+    }
+
+    /// Parse an IP address or socket address. Bare addresses use the API port.
     ///
     /// # Errors
     ///
-    /// Returns [`ObserverError::EmptyAddress`] if the address is empty after
-    /// trimming whitespace.
-    pub fn new(
-        address: impl Into<String>,
-        username: impl Into<String>,
-        password: Option<String>,
-    ) -> Result<Self, ObserverError> {
-        let address = parse_device_socket_addr(&address.into())?;
-
-        Ok(Self {
-            address,
-            credentials: Credentials {
-                username: username.into(),
-                password,
-            },
-        })
+    /// Returns a [`TargetError`] for empty or invalid addresses.
+    pub fn parse(address: &str, credentials: Credentials) -> Result<Self, TargetError> {
+        Ok(Self::new(parse_device_socket_addr(address)?, credentials))
     }
 }
 
-/// Parse a device target address, defaulting to the `RouterOS` API port.
-fn parse_device_socket_addr(address: &str) -> Result<SocketAddr, ObserverError> {
+/// Parse a device address, defaulting to the plaintext API port.
+///
+/// # Errors
+///
+/// Returns a [`TargetError`] if the input is empty or malformed.
+pub fn parse_device_socket_addr(address: &str) -> Result<SocketAddr, TargetError> {
     let address = address.trim();
     if address.is_empty() {
-        return Err(ObserverError::EmptyAddress);
+        return Err(TargetError::EmptyAddress);
     }
     if let Ok(address) = address.parse() {
         return Ok(address);
@@ -97,20 +109,20 @@ fn parse_device_socket_addr(address: &str) -> Result<SocketAddr, ObserverError> 
     }
     if let Some(rest) = address.strip_prefix('[') {
         let Some((host, rest)) = rest.split_once(']') else {
-            return Err(ObserverError::InvalidAddress);
+            return Err(TargetError::InvalidAddress);
         };
         let Some(port) = rest.strip_prefix(':') else {
-            return Err(ObserverError::InvalidAddress);
+            return Err(TargetError::InvalidAddress);
         };
-        let ip = host.parse().map_err(|_| ObserverError::InvalidAddress)?;
-        let port = port.parse().map_err(|_| ObserverError::InvalidAddress)?;
+        let ip = host.parse().map_err(|_| TargetError::InvalidAddress)?;
+        let port = port.parse().map_err(|_| TargetError::InvalidAddress)?;
         return Ok(SocketAddr::new(ip, port));
     }
     let Some((host, port)) = address.rsplit_once(':') else {
-        return Err(ObserverError::InvalidAddress);
+        return Err(TargetError::InvalidAddress);
     };
-    let ip = host.parse().map_err(|_| ObserverError::InvalidAddress)?;
-    let port = port.parse().map_err(|_| ObserverError::InvalidAddress)?;
+    let ip = host.parse().map_err(|_| TargetError::InvalidAddress)?;
+    let port = port.parse().map_err(|_| TargetError::InvalidAddress)?;
     Ok(SocketAddr::new(ip, port))
 }
 
@@ -123,21 +135,21 @@ mod tests {
 
     #[test]
     fn device_target_defaults_routeros_api_port() {
-        let target = DeviceTarget::new("192.0.2.1", "admin", None).unwrap();
+        let target = DeviceTarget::parse("192.0.2.1", Credentials::new("admin", None)).unwrap();
 
         assert_eq!(target.address.to_string(), "192.0.2.1:8728");
     }
 
     #[test]
     fn device_target_rejects_hostnames() {
-        let error = DeviceTarget::new("router.example:8728", "admin", None).unwrap_err();
+        let error = DeviceTarget::parse("router.example:8728", Credentials::new("admin", None)).unwrap_err();
 
-        assert_eq!(error, ObserverError::InvalidAddress);
+        assert_eq!(error, TargetError::InvalidAddress);
     }
 
     #[test]
     fn device_target_parses_ipv6_with_default_port() {
-        let target = DeviceTarget::new("2001:db8::1", "admin", None).unwrap();
+        let target = DeviceTarget::parse("2001:db8::1", Credentials::new("admin", None)).unwrap();
 
         assert_eq!(target.address.to_string(), "[2001:db8::1]:8728");
     }
@@ -171,21 +183,21 @@ mod tests {
 
     #[test]
     fn explicit_ipv4_and_bracketed_ipv6_ports_are_preserved() {
-        let ipv4 = DeviceTarget::new(" 192.0.2.1:9000 ", "admin", None).unwrap();
+        let ipv4 = DeviceTarget::parse(" 192.0.2.1:9000 ", Credentials::new("admin", None)).unwrap();
         assert_eq!(ipv4.address.to_string(), "192.0.2.1:9000");
 
-        let ipv6 = DeviceTarget::new("[2001:db8::1]:9001", "admin", None).unwrap();
+        let ipv6 = DeviceTarget::parse("[2001:db8::1]:9001", Credentials::new("admin", None)).unwrap();
         assert_eq!(ipv6.address.to_string(), "[2001:db8::1]:9001");
 
-        let unbracketed_ipv6 = DeviceTarget::new("2001:db8::1:10000", "admin", None).unwrap();
+        let unbracketed_ipv6 = DeviceTarget::parse("2001:db8::1:10000", Credentials::new("admin", None)).unwrap();
         assert_eq!(unbracketed_ipv6.address.to_string(), "[2001:db8::1]:10000");
     }
 
     #[test]
     fn invalid_addresses_cover_empty_bracket_host_and_port_failures() {
         assert_eq!(
-            DeviceTarget::new("   ", "admin", None),
-            Err(ObserverError::EmptyAddress)
+            DeviceTarget::parse("   ", Credentials::new("admin", None)),
+            Err(TargetError::EmptyAddress)
         );
         for address in [
             "[2001:db8::1",
@@ -196,17 +208,17 @@ mod tests {
             "bad:8728",
         ] {
             assert_eq!(
-                DeviceTarget::new(address, "admin", None),
-                Err(ObserverError::InvalidAddress)
+                DeviceTarget::parse(address, Credentials::new("admin", None)),
+                Err(TargetError::InvalidAddress)
             );
         }
     }
 
     #[test]
-    fn observer_errors_explain_address_failures() {
-        assert_eq!(format!("{}", ObserverError::EmptyAddress), "device address is empty");
+    fn target_errors_explain_address_failures() {
+        assert_eq!(format!("{}", TargetError::EmptyAddress), "device address is empty");
         assert_eq!(
-            format!("{}", ObserverError::InvalidAddress),
+            format!("{}", TargetError::InvalidAddress),
             "device address must be an IP address or IP:port"
         );
     }

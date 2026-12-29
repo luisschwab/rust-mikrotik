@@ -1,0 +1,284 @@
+[
+  {
+    "router_os_version": "7.20.8",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bits": "2048",
+      "fingerprint": "SHA256:fhFqHFDMzrTu3gECefSJb3cJDR2i3kI41hnzv8sx2o0=",
+      "key-owner": "",
+      "key-type": "rsa",
+      "user": "audit-key-primary"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "fingerprint": "SHA256:ejhDftRLn3Z3CxclzufCzU6itB83ojKqFafSNPvmvHY=",
+      "key-owner": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "fingerprint": "SHA256:ejhDftRLn3Z3CxclzufCzU6itB83ojKqFafSNPvmvHY=",
+      "key-owner": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bits": "2048",
+      "key-owner": "",
+      "key-type": "rsa",
+      "user": "audit-key-primary"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "key-owner": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "7.20.8",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "key-owner": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "DSA": "false",
+      "RSA": "true",
+      "bits": "2048",
+      "key-owner": "",
+      "user": "audit-key-primary"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "DSA": "false",
+      "RSA": "true",
+      "bits": "2048",
+      "key-owner": "",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "DSA": "false",
+      "RSA": "true",
+      "bits": "2048",
+      "key-owner": "",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "DSA": "false",
+      "RSA": "true",
+      "bits": "2048",
+      "key-owner": "",
+      "user": "audit-key-primary"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "DSA": "false",
+      "RSA": "true",
+      "bits": "2048",
+      "key-owner": "",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "DSA": "false",
+      "RSA": "true",
+      "bits": "2048",
+      "key-owner": "",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bits": "2048",
+      "fingerprint": "SHA256:/UDXdnSUrcNUhdB+ny3AuMyTTO6Zq5IXNbRgUXzmUeA=",
+      "info": "",
+      "key-type": "rsa",
+      "user": "audit-key-primary"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "fingerprint": "SHA256:NWujZzPDJrbrXyt+pNUZrpTRL3ousGc0q69Ydd6BNL8=",
+      "info": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/user/ssh-keys/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "fingerprint": "SHA256:NWujZzPDJrbrXyt+pNUZrpTRL3ousGc0q69Ydd6BNL8=",
+      "info": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bits": "2048",
+      "info": "",
+      "key-type": "rsa",
+      "user": "audit-key-primary"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "info": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/user/ssh-keys/private/print",
+    "fixture": "owned:UserKeys",
+    "model": "mikrotik_types::api::user::SshPrivateKey",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bits": "2048",
+      "info": "",
+      "key-type": "rsa",
+      "user": "audit-key-peer"
+    }
+  }
+]

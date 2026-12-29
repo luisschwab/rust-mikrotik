@@ -1,0 +1,48 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/console/inspect",
+    "path": "certificate,unset,value-name",
+    "rows": [
+      {
+        "type": "syntax",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "nested": "0",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "nested": "1",
+        "text": "active | inactive"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/console/inspect",
+    "path": "ip,kid-control,device,unset,value-name",
+    "rows": [
+      {
+        "type": "syntax",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "nested": "0",
+        "text": ""
+      },
+      {
+        "type": "syntax",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "nested": "1",
+        "text": "all | dynamic | static"
+      }
+    ]
+  }
+]

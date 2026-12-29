@@ -1,0 +1,222 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureModeFlags",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/get",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "input does not match any value of value-name"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/enable",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureModeFlags",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/get",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "input does not match any value of value-name"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/disable",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureModeFlags",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/ipsec/mode-config/get",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "input does not match any value of value-name"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureModeFlags",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/get",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "input does not match any value of value-name"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/enable",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureModeFlags",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/get",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "input does not match any value of value-name"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/disable",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "request-only",
+        "responder": "false",
+        "use-responder-dns": "exclusively",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureModeFlags",
+        "responder": "false",
+        "use-responder-dns": "exclusively"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/ip/ipsec/mode-config/get",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "input does not match any value of value-name"
+      }
+    ]
+  }
+]

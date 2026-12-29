@@ -1,0 +1,24 @@
+[
+  {
+    "as_string": null,
+    "command": "/ipv6/nd/get",
+    "completion": {
+      "ret": "64:ff9b::/96;2001:db8:64::/64"
+    },
+    "printed": "64:ff9b::/96,2001:db8:64::/64",
+    "property": "pref64",
+    "router_os_version": "7.24.5",
+    "rows": []
+  },
+  {
+    "as_string": "yes",
+    "command": "/ipv6/nd/get",
+    "completion": {
+      "ret": "64:ff9b::/96,2001:db8:64::/64"
+    },
+    "printed": "64:ff9b::/96,2001:db8:64::/64",
+    "property": "pref64",
+    "router_os_version": "7.24.5",
+    "rows": []
+  }
+]

@@ -1,0 +1,353 @@
+[
+  {
+    "router_os_version": "7.20.7",
+    "before": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "before": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.20",
+    "before": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      }
+    ],
+    "moved": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      }
+    ],
+    "restored": [
+      {
+        ".id": "*FFFFFF",
+        "default": "true",
+        "disabled": "false",
+        "dst-address": "::/0",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "::/0",
+        "template": "true"
+      },
+      {
+        ".id": "*1000000",
+        "comment": "audit-batch-ip-ipsec-policy-0",
+        "disabled": "true",
+        "dst-address": "198.19.210.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.210.0/24",
+        "template": "true"
+      },
+      {
+        ".id": "*1000001",
+        "comment": "audit-batch-ip-ipsec-policy-1",
+        "disabled": "true",
+        "dst-address": "198.19.211.0/24",
+        "dynamic": "false",
+        "group": "default",
+        "proposal": "default",
+        "protocol": "all",
+        "src-address": "198.18.211.0/24",
+        "template": "true"
+      }
+    ]
+  }
+]

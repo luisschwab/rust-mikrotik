@@ -1,0 +1,252 @@
+{
+  "/dude/print": [
+    {
+      "data-directory": "dude",
+      "enabled": "false",
+      "status": "stopped"
+    }
+  ],
+  "/interface/bridge/port-controller/print": [
+    {
+      "bridge": "none",
+      "switch": "none"
+    }
+  ],
+  "/interface/bridge/port-extender/print": [
+    {
+      "switch": "none"
+    }
+  ],
+  "/interface/wireless/align/print": [
+    {
+      "active-mode": "true",
+      "audio-max": "-20",
+      "audio-min": "-100",
+      "audio-monitor": "00:00:00:00:00:00",
+      "filter-mac": "00:00:00:00:00:00",
+      "frame-size": "300",
+      "frames-per-second": "25",
+      "receive-all": "false",
+      "ssid-all": "false"
+    }
+  ],
+  "/interface/wireless/cap/print": [
+    {
+      "bridge": "none",
+      "certificate": "none",
+      "enabled": "false",
+      "lock-to-caps-man": "false",
+      "static-virtual": "false"
+    }
+  ],
+  "/interface/wireless/sniffer/print": [
+    {
+      "channel-time": "200ms",
+      "file-limit": "10",
+      "memory-limit": "10",
+      "multiple-channels": "false",
+      "only-headers": "false",
+      "receive-errors": "false",
+      "streaming-enabled": "false",
+      "streaming-max-rate": "0",
+      "streaming-server": "0.0.0.0"
+    }
+  ],
+  "/interface/wireless/snooper/print": [
+    {
+      "channel-time": "200ms",
+      "multiple-channels": "true",
+      "receive-errors": "false"
+    }
+  ],
+  "/ip/accounting/print": [
+    {
+      "account-local-traffic": "false",
+      "enabled": "false",
+      "threshold": "256"
+    }
+  ],
+  "/ip/accounting/uncounted/print": [
+    {
+      "bytes": "0",
+      "packets": "4"
+    }
+  ],
+  "/ip/accounting/web-access/print": [
+    {
+      "accessible-via-web": "false",
+      "address": "0.0.0.0/0"
+    }
+  ],
+  "/ip/route/cache/print": [
+    {
+      "cache-size": "6",
+      "max-cache-size": "65536"
+    }
+  ],
+  "/ip/route/nexthop/print": [
+    {
+      ".id": "*81A8F74",
+      "address": "10.64.1.2",
+      "check-gateway": "none",
+      "gw-state": "reachable",
+      "scope": "10"
+    },
+    {
+      ".id": "*81AA2F4",
+      "address": "192.0.2.2",
+      "check-gateway": "icmp",
+      "gw-check-ok": "true",
+      "gw-state": "reachable",
+      "scope": "10"
+    }
+  ],
+  "/mpls/print": [
+    {
+      "allow-fast-path": "true",
+      "dynamic-label-range": "16-1048575",
+      "propagate-ttl": "yes"
+    }
+  ],
+  "/port/firmware/print": [
+    {
+      "directory": "firmware",
+      "ignore-directip-modem": "false"
+    }
+  ],
+  "/routing/bfd/interface/print": [
+    {
+      ".id": "*1",
+      "default": "true",
+      "disabled": "false",
+      "interface": "all",
+      "interval": "0.2",
+      "invalid": "false",
+      "min-rx": "0.2",
+      "multiplier": "5"
+    }
+  ],
+  "/routing/mme/print": [
+    {
+      "bidirectional-timeout": "2",
+      "gateway-class": "none",
+      "gateway-keepalive": "1m",
+      "gateway-selection": "no-gateway",
+      "origination-interval": "5s",
+      "preferred-gateway": "0.0.0.0",
+      "timeout": "1m",
+      "ttl": "50"
+    }
+  ],
+  "/routing/rip/print": [
+    {
+      "distribute-default": "never",
+      "garbage-timer": "2m",
+      "metric-bgp": "1",
+      "metric-connected": "1",
+      "metric-default": "1",
+      "metric-ospf": "1",
+      "metric-static": "1",
+      "redistribute-bgp": "false",
+      "redistribute-connected": "false",
+      "redistribute-ospf": "false",
+      "redistribute-static": "false",
+      "routing-table": "main",
+      "timeout-timer": "3m",
+      "update-timer": "30s"
+    }
+  ],
+  "/system/console/screen/print": [
+    {
+      "blank-interval": "10min",
+      "line-count": "25"
+    }
+  ],
+  "/system/hardware/print": [
+    {
+      "multi-cpu": "true"
+    }
+  ],
+  "/system/resource/pci/print": [
+    {
+      ".id": "*1",
+      "category": "SMBus",
+      "device": "00:1f.3",
+      "device-id": "0x2930",
+      "io": "0x700-0x73F",
+      "irq": "10",
+      "name": "82801I (ICH9 Family) SMBus Controller (rev: 2)",
+      "vendor": "Intel Corporation",
+      "vendor-id": "0x8086"
+    },
+    {
+      ".id": "*2",
+      "category": "SATA controller",
+      "device": "00:1f.2",
+      "device-id": "0x2922",
+      "io": "0xC0E0-0xC0FF",
+      "irq": "10",
+      "memory": "0xFEBD3000-0xFEBD3FFF",
+      "name": "82801IR/IO/IH (ICH9R/DO/DH) 6 port SATA AHCI Controller (rev: 2)",
+      "vendor": "Intel Corporation",
+      "vendor-id": "0x8086"
+    },
+    {
+      ".id": "*3",
+      "category": "ISA bridge",
+      "device": "00:1f.0",
+      "device-id": "0x2918",
+      "irq": "0",
+      "name": "82801IB (ICH9) LPC Interface Controller (rev: 2)",
+      "vendor": "Intel Corporation",
+      "vendor-id": "0x8086"
+    },
+    {
+      ".id": "*4",
+      "category": "SCSI storage controller",
+      "device": "00:03.0",
+      "device-id": "0x1001",
+      "irq": "11",
+      "memory": "0xFE004000-0xFE007FFF",
+      "name": "Virtio block device (rev: 0)",
+      "vendor": "Qumranet, Inc.",
+      "vendor-id": "0x1af4"
+    },
+    {
+      ".id": "*5",
+      "category": "Ethernet controller",
+      "device": "00:02.0",
+      "device-id": "0x1000",
+      "io": "0xC0C0-0xC0DF",
+      "irq": "11",
+      "memory": "0xFEBD1000-0xFEBD1FFF,0xFE000000-0xFE003FFF",
+      "name": "Virtio network device (rev: 0)",
+      "vendor": "Qumranet, Inc.",
+      "vendor-id": "0x1af4"
+    },
+    {
+      ".id": "*6",
+      "category": "VGA compatible controller",
+      "device": "00:01.0",
+      "device-id": "0x1111",
+      "irq": "0",
+      "memory": "0xFD000000-0xFDFFFFFF,0xFEBD0000-0xFEBD0FFF",
+      "name": "unknown device (rev: 2)",
+      "vendor": "Technical Corp.",
+      "vendor-id": "0x1234"
+    },
+    {
+      ".id": "*7",
+      "category": "Host bridge",
+      "device": "00:00.0",
+      "device-id": "0x29c0",
+      "irq": "0",
+      "name": "82G33/G31/P35/P31 Express DRAM Controller (rev: 0)",
+      "vendor": "Intel Corporation",
+      "vendor-id": "0x8086"
+    }
+  ],
+  "/system/routerboard/bios/print": [
+    {}
+  ]
+}

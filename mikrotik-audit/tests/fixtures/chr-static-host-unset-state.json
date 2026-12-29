@@ -1,0 +1,26 @@
+[
+  {
+    ".id": "*2",
+    "bridge": "audit-fdb-clear-bridge",
+    "disabled": "true",
+    "dynamic": "false",
+    "external": "false",
+    "interface": "audit-fdb-clear-tunnel",
+    "invalid": "true",
+    "local": "false",
+    "mac-address": "02:54:00:00:90:32",
+    "vid": "4089"
+  },
+  {
+    ".id": "*1",
+    "bridge": "audit-fdb-clear-bridge",
+    "disabled": "true",
+    "dynamic": "false",
+    "external": "false",
+    "interface": "audit-fdb-clear-tunnel",
+    "invalid": "true",
+    "local": "false",
+    "mac-address": "02:54:00:00:90:31",
+    "vid": "4091"
+  }
+]

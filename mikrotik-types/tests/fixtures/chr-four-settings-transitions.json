@@ -1,0 +1,847 @@
+[
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "",
+        "location": "",
+        "engine-id-suffix": "",
+        "engine-id": "80003a8c04",
+        "src-address": "::",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/get",
+    "rows": [],
+    "completion": {
+      "ret": ""
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "audit-contact-first",
+        "location": "",
+        "engine-id-suffix": "",
+        "engine-id": "80003a8c04",
+        "src-address": "::",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "audit-contact-peer",
+        "location": "",
+        "engine-id-suffix": "",
+        "engine-id": "80003a8c04",
+        "src-address": "::",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "",
+        "location": "",
+        "engine-id-suffix": "",
+        "engine-id": "80003a8c04",
+        "src-address": "0.0.0.0",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3799",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/get",
+    "rows": [],
+    "completion": {
+      "ret": "3799"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3798",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3797",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3799",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "300"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/get",
+    "rows": [],
+    "completion": {
+      "ret": "300"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "301"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "302"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "300"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "server": "0.0.0.0",
+        "port": "25",
+        "tls": "no",
+        "vrf": "main",
+        "from": "<>",
+        "user": "",
+        "password": "",
+        "certificate-verification": "no"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/get",
+    "rows": [],
+    "completion": {
+      "ret": "<>"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "server": "0.0.0.0",
+        "port": "25",
+        "tls": "no",
+        "vrf": "main",
+        "from": "audit-first@example.invalid",
+        "user": "",
+        "password": "",
+        "certificate-verification": "no"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "server": "0.0.0.0",
+        "port": "25",
+        "tls": "no",
+        "vrf": "main",
+        "from": "audit-peer@example.invalid",
+        "user": "",
+        "password": "",
+        "certificate-verification": "no"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "server": "0.0.0.0",
+        "port": "25",
+        "tls": "no",
+        "vrf": "main",
+        "from": "<>",
+        "user": "",
+        "password": "",
+        "certificate-verification": "no"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "",
+        "location": "",
+        "engine-id-suffix": "auditEngineSuffix",
+        "engine-id": "80003a8c046175646974456e67696e65537566666978",
+        "src-address": "0.0.0.0",
+        "trap-target": "192.0.2.90,2001:db8::90",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception",
+        "vrf": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "server": "0.0.0.0",
+        "port": "25",
+        "tls": "no",
+        "vrf": "main",
+        "from": "<>",
+        "user": "audit-user@example.invalid",
+        "password": "audit-public-test-password",
+        "certificate-verification": "no"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "",
+        "location": "",
+        "engine-id": "",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/get",
+    "rows": [],
+    "completion": {
+      "ret": ""
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "audit-contact-first",
+        "location": "",
+        "engine-id": "",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "audit-contact-peer",
+        "location": "",
+        "engine-id": "",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "audit-contact-peer",
+        "location": "",
+        "engine-id": "",
+        "trap-target": "",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3799"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/get",
+    "rows": [],
+    "completion": {
+      "ret": "3799"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3798"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3797"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/radius/incoming/print",
+    "rows": [
+      {
+        "accept": "false",
+        "port": "3797"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "300"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/get",
+    "rows": [],
+    "completion": {
+      "ret": "300"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "301"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "302"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/graphing/print",
+    "rows": [
+      {
+        "store-every": "5min",
+        "page-refresh": "302"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "address": "0.0.0.0",
+        "port": "25",
+        "start-tls": "no",
+        "from": "<>",
+        "user": "",
+        "password": ""
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/get",
+    "rows": [],
+    "completion": {
+      "ret": "<>"
+    },
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "address": "0.0.0.0",
+        "port": "25",
+        "start-tls": "no",
+        "from": "audit-first@example.invalid",
+        "user": "",
+        "password": ""
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "address": "0.0.0.0",
+        "port": "25",
+        "start-tls": "no",
+        "from": "audit-peer@example.invalid",
+        "user": "",
+        "password": ""
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "address": "0.0.0.0",
+        "port": "25",
+        "start-tls": "no",
+        "from": "audit-peer@example.invalid",
+        "user": "",
+        "password": ""
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/snmp/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "contact": "audit-contact-peer",
+        "location": "",
+        "engine-id": "auditEngineSuffix",
+        "trap-target": "192.0.2.90,192.0.2.91",
+        "trap-community": "public",
+        "trap-version": "1",
+        "trap-generators": "temp-exception"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/tool/e-mail/print",
+    "rows": [
+      {
+        "address": "0.0.0.0",
+        "port": "25",
+        "start-tls": "no",
+        "from": "audit-peer@example.invalid",
+        "user": "audit-user@example.invalid",
+        "password": "audit-public-test-password"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  }
+]

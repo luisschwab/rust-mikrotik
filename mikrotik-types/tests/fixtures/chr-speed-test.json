@@ -1,0 +1,790 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".section": "0",
+        "loss": "100% (1/1)",
+        "status": "ping",
+        "time-remaining": "30s"
+      },
+      {
+        ".section": "1",
+        "jitter-min-avg-max": "1us / 587us / 6.29ms",
+        "loss": "0% (0/19)",
+        "ping-min-avg-max": "189us / 705us / 6.53ms",
+        "status": "ping",
+        "time-remaining": "29s"
+      },
+      {
+        ".section": "2",
+        "jitter-min-avg-max": "1us / 294us / 6.29ms",
+        "loss": "0% (0/38)",
+        "ping-min-avg-max": "189us / 479us / 6.53ms",
+        "status": "ping",
+        "time-remaining": "28s"
+      },
+      {
+        ".section": "3",
+        "jitter-min-avg-max": "0s / 221us / 6.29ms",
+        "loss": "1.72% (1/58)",
+        "ping-min-avg-max": "189us / 418us / 6.53ms",
+        "status": "ping",
+        "time-remaining": "27s"
+      },
+      {
+        ".section": "4",
+        "jitter-min-avg-max": "0s / 257us / 6.29ms",
+        "loss": "0% (0/77)",
+        "ping-min-avg-max": "189us / 561us / 6.53ms",
+        "status": "ping",
+        "time-remaining": "26s"
+      },
+      {
+        ".section": "5",
+        "jitter-min-avg-max": "0s / 276us / 6.29ms",
+        "loss": "0% (0/96)",
+        "ping-min-avg-max": "189us / 658us / 6.53ms",
+        "status": "ping",
+        "time-remaining": "25s"
+      },
+      {
+        ".section": "6",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp download",
+        "time-remaining": "24s"
+      },
+      {
+        ".section": "7",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp download",
+        "time-remaining": "23s"
+      },
+      {
+        ".section": "8",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp download",
+        "tcp-download": "1.83Mbps",
+        "time-remaining": "22s"
+      },
+      {
+        ".section": "9",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp download",
+        "tcp-download": "1.31Mbps",
+        "time-remaining": "21s"
+      },
+      {
+        ".section": "10",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp download",
+        "tcp-download": "1.14Mbps local-cpu-load:5%",
+        "time-remaining": "20s"
+      },
+      {
+        ".section": "11",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp download",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "time-remaining": "19s"
+      },
+      {
+        ".section": "12",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp upload",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "time-remaining": "18s"
+      },
+      {
+        ".section": "13",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp upload",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "time-remaining": "17s"
+      },
+      {
+        ".section": "14",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp upload",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "time-remaining": "15s"
+      },
+      {
+        ".section": "15",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp upload",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "time-remaining": "14s"
+      },
+      {
+        ".section": "16",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp upload",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "tcp-upload": "1.57Mbps",
+        "time-remaining": "13s"
+      },
+      {
+        ".section": "17",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "tcp upload",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "tcp-upload": "1.57Mbps",
+        "time-remaining": "12s"
+      },
+      {
+        ".section": "18",
+        "jitter-min-avg-max": "0s / 270us / 6.29ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "189us / 667us / 6.53ms",
+        "status": "udp download",
+        "tcp-download": "1.05Mbps local-cpu-load:4%",
+        "tcp-upload": "1.57Mbps",
+        "time-remaining": "11s"
+      }
+    ],
+    "case": "loopback-partial"
+  },
+  {
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".section": "0",
+        "loss": "100% (1/1)",
+        "status": "ping",
+        "time-remaining": "30s"
+      },
+      {
+        ".section": "1",
+        "jitter-min-avg-max": "6us / 379us / 4.15ms",
+        "loss": "5% (1/20)",
+        "ping-min-avg-max": "194us / 791us / 4.35ms",
+        "status": "ping",
+        "time-remaining": "29s"
+      },
+      {
+        ".section": "2",
+        "jitter-min-avg-max": "4us / 330us / 4.15ms",
+        "loss": "0% (0/38)",
+        "ping-min-avg-max": "194us / 685us / 4.35ms",
+        "status": "ping",
+        "time-remaining": "28s"
+      },
+      {
+        ".section": "3",
+        "jitter-min-avg-max": "4us / 349us / 4.15ms",
+        "loss": "0% (0/58)",
+        "ping-min-avg-max": "194us / 609us / 4.35ms",
+        "status": "ping",
+        "time-remaining": "27s"
+      },
+      {
+        ".section": "4",
+        "jitter-min-avg-max": "1us / 312us / 4.15ms",
+        "loss": "0% (0/76)",
+        "ping-min-avg-max": "194us / 567us / 4.35ms",
+        "status": "ping",
+        "time-remaining": "26s"
+      },
+      {
+        ".section": "5",
+        "jitter-min-avg-max": "1us / 449us / 7.57ms",
+        "loss": "0% (0/95)",
+        "ping-min-avg-max": "194us / 622us / 8.04ms",
+        "status": "ping",
+        "time-remaining": "25s"
+      },
+      {
+        ".section": "6",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp download",
+        "time-remaining": "24s"
+      },
+      {
+        ".section": "7",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp download",
+        "time-remaining": "23s"
+      },
+      {
+        ".section": "8",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp download",
+        "tcp-download": "1.52Gbps",
+        "time-remaining": "22s"
+      },
+      {
+        ".section": "9",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp download",
+        "tcp-download": "2.57Gbps",
+        "time-remaining": "21s"
+      },
+      {
+        ".section": "10",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp download",
+        "tcp-download": "3.06Gbps local-cpu-load:100%",
+        "time-remaining": "20s"
+      },
+      {
+        ".section": "11",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp download",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "time-remaining": "19s"
+      },
+      {
+        ".section": "12",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "time-remaining": "18s"
+      },
+      {
+        ".section": "13",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "time-remaining": "17s"
+      },
+      {
+        ".section": "14",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "3.67Gbps",
+        "time-remaining": "16s"
+      },
+      {
+        ".section": "15",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "3.71Gbps",
+        "time-remaining": "15s"
+      },
+      {
+        ".section": "16",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.09Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "14s"
+      },
+      {
+        ".section": "17",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "tcp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "13s"
+      },
+      {
+        ".section": "18",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp download",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "12s"
+      },
+      {
+        ".section": "19",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp download",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "11s"
+      },
+      {
+        ".section": "20",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp download",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "10s",
+        "udp-download": "8.55Gbps"
+      },
+      {
+        ".section": "21",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp download",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "9s",
+        "udp-download": "8.98Gbps"
+      },
+      {
+        ".section": "22",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp download",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "8s",
+        "udp-download": "8.22Gbps local-cpu-load:34% remote-cpu-load:34%"
+      },
+      {
+        ".section": "23",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp download",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "7s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%"
+      },
+      {
+        ".section": "24",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "6s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%"
+      },
+      {
+        ".section": "25",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "5s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%"
+      },
+      {
+        ".section": "26",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "4s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%",
+        "udp-upload": "6.66Gbps"
+      },
+      {
+        ".section": "27",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "3s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%",
+        "udp-upload": "6.42Gbps"
+      },
+      {
+        ".section": "28",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "2s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%",
+        "udp-upload": "6.29Gbps local-cpu-load:34% remote-cpu-load:34%"
+      },
+      {
+        ".section": "29",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "udp upload",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "1s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%",
+        "udp-upload": "6.21Gbps local-cpu-load:33% remote-cpu-load:33%"
+      },
+      {
+        ".section": "30",
+        "jitter-min-avg-max": "1us / 442us / 7.57ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "186us / 613us / 8.04ms",
+        "status": "done",
+        "tcp-download": "3.38Gbps local-cpu-load:100%",
+        "tcp-upload": "4.30Gbps local-cpu-load:100% remote-cpu-load:100%",
+        "time-remaining": "0s",
+        "udp-download": "7.90Gbps local-cpu-load:34% remote-cpu-load:34%",
+        "udp-upload": "6.21Gbps local-cpu-load:33% remote-cpu-load:33%"
+      }
+    ],
+    "case": "loopback-complete"
+  },
+  {
+    "router_os_version": "7.24.5",
+    "case": "peer-complete",
+    "rows": [
+      {
+        ".section": "0",
+        "jitter-min-avg-max": "5.48ms / 5.48ms / 5.48ms",
+        "loss": "0% (0/2)",
+        "ping-min-avg-max": "660us / 3.40ms / 6.14ms",
+        "status": "ping",
+        "time-remaining": "30s"
+      },
+      {
+        ".section": "1",
+        "jitter-min-avg-max": "22us / 7.00ms / 32.6ms",
+        "loss": "0% (0/20)",
+        "ping-min-avg-max": "480us / 6.05ms / 33.5ms",
+        "status": "ping",
+        "time-remaining": "29s"
+      },
+      {
+        ".section": "2",
+        "jitter-min-avg-max": "14us / 3.85ms / 32.6ms",
+        "loss": "0% (0/38)",
+        "ping-min-avg-max": "480us / 3.86ms / 33.5ms",
+        "status": "ping",
+        "time-remaining": "28s"
+      },
+      {
+        ".section": "3",
+        "jitter-min-avg-max": "8us / 2.64ms / 32.6ms",
+        "loss": "1.72% (1/58)",
+        "ping-min-avg-max": "480us / 3.21ms / 33.5ms",
+        "status": "ping",
+        "time-remaining": "27s"
+      },
+      {
+        ".section": "4",
+        "jitter-min-avg-max": "8us / 3.23ms / 40.8ms",
+        "loss": "1.32% (1/76)",
+        "ping-min-avg-max": "480us / 3.45ms / 42ms",
+        "status": "ping",
+        "time-remaining": "26s"
+      },
+      {
+        ".section": "5",
+        "jitter-min-avg-max": "8us / 2.68ms / 40.8ms",
+        "loss": "1.05% (1/95)",
+        "ping-min-avg-max": "480us / 3.13ms / 42ms",
+        "status": "ping",
+        "time-remaining": "25s"
+      },
+      {
+        ".section": "6",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp download",
+        "time-remaining": "24s"
+      },
+      {
+        ".section": "7",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp download",
+        "time-remaining": "23s"
+      },
+      {
+        ".section": "8",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp download",
+        "tcp-download": "2.77Mbps",
+        "time-remaining": "22s"
+      },
+      {
+        ".section": "9",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp download",
+        "tcp-download": "1.87Mbps",
+        "time-remaining": "21s"
+      },
+      {
+        ".section": "10",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp download",
+        "tcp-download": "1.58Mbps local-cpu-load:1%",
+        "time-remaining": "20s"
+      },
+      {
+        ".section": "11",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp download",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "time-remaining": "19s"
+      },
+      {
+        ".section": "12",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "time-remaining": "18s"
+      },
+      {
+        ".section": "13",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "time-remaining": "17s"
+      },
+      {
+        ".section": "14",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "2.84Mbps",
+        "time-remaining": "16s"
+      },
+      {
+        ".section": "15",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.91Mbps",
+        "time-remaining": "15s"
+      },
+      {
+        ".section": "16",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.60Mbps local-cpu-load:2% remote-cpu-load:3%",
+        "time-remaining": "14s"
+      },
+      {
+        ".section": "17",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "tcp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "13s"
+      },
+      {
+        ".section": "18",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp download",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "12s"
+      },
+      {
+        ".section": "19",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp download",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "11s"
+      },
+      {
+        ".section": "20",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp download",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "10s",
+        "udp-download": "2.61Mbps"
+      },
+      {
+        ".section": "21",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp download",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "9s",
+        "udp-download": "1.80Mbps"
+      },
+      {
+        ".section": "22",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp download",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "8s",
+        "udp-download": "1.52Mbps local-cpu-load:3% remote-cpu-load:6%"
+      },
+      {
+        ".section": "23",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp download",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "7s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%"
+      },
+      {
+        ".section": "24",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "6s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%"
+      },
+      {
+        ".section": "25",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "5s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%"
+      },
+      {
+        ".section": "26",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "4s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%",
+        "udp-upload": "883Kbps"
+      },
+      {
+        ".section": "27",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "3s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%",
+        "udp-upload": "924Kbps"
+      },
+      {
+        ".section": "28",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "2s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%",
+        "udp-upload": "938Kbps local-cpu-load:3% remote-cpu-load:2%"
+      },
+      {
+        ".section": "29",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "udp upload",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "1s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%",
+        "udp-upload": "945Kbps local-cpu-load:2% remote-cpu-load:2%"
+      },
+      {
+        ".section": "30",
+        "jitter-min-avg-max": "8us / 2.54ms / 40.8ms",
+        "loss": "0% (0/100)",
+        "ping-min-avg-max": "480us / 3.01ms / 42ms",
+        "status": "done",
+        "tcp-download": "1.43Mbps local-cpu-load:1%",
+        "tcp-upload": "1.45Mbps local-cpu-load:3% remote-cpu-load:2%",
+        "time-remaining": "0s",
+        "udp-download": "1.38Mbps local-cpu-load:3% remote-cpu-load:6%",
+        "udp-upload": "945Kbps local-cpu-load:2% remote-cpu-load:2%"
+      }
+    ]
+  }
+]

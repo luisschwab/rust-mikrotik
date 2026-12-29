@@ -1,0 +1,248 @@
+[
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/route/vrf/print",
+    "fixture": "menu:/ip/route/vrf",
+    "model": "mikrotik_types::api::ip::legacy_routing::IpRouteVrfV6",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-ip-route-vrf-0",
+      "disabled": "true",
+      "interfaces": "ether2",
+      "route-distinguisher": "64514:210",
+      "routing-mark": "audit-batch-ip-route-vrf-0"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/route/vrf/print",
+    "fixture": "menu:/ip/route/vrf",
+    "model": "mikrotik_types::api::ip::legacy_routing::IpRouteVrfV6",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "comment": "audit-batch-ip-route-vrf-1",
+      "disabled": "true",
+      "interfaces": "ether3",
+      "route-distinguisher": "64514:211",
+      "routing-mark": "audit-batch-ip-route-vrf-1"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/route/vrf/print",
+    "fixture": "menu:/ip/route/vrf",
+    "model": "mikrotik_types::api::ip::legacy_routing::IpRouteVrfV6",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-batch-ip-route-vrf-0",
+      "disabled": "true",
+      "export-route-targets": "64514:4091",
+      "interfaces": "ether2",
+      "route-distinguisher": "64514:210",
+      "routing-mark": "audit-batch-ip-route-vrf-0"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4090",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-interface-vpls-bgp-vpls-0",
+      "pw-mtu": "1500",
+      "pw-type": "vpls",
+      "route-distinguisher": "64514:230",
+      "site-id": "1",
+      "use-control-word": "true"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4091",
+      "disabled": "true",
+      "inactive": "true",
+      "name": "audit-batch-interface-vpls-bgp-vpls-1",
+      "pw-mtu": "1500",
+      "pw-type": "vpls",
+      "route-distinguisher": "64514:231",
+      "site-id": "2",
+      "use-control-word": "true"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4090",
+      "disabled": "true",
+      "export-route-targets": "64514:4091",
+      "inactive": "true",
+      "name": "audit-batch-interface-vpls-bgp-vpls-0",
+      "pw-mtu": "1500",
+      "pw-type": "vpls",
+      "route-distinguisher": "64514:230",
+      "site-id": "1",
+      "use-control-word": "true"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/cisco-bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/cisco-bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyCiscoBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4090",
+      "disabled": "true",
+      "inactive": "true",
+      "l2router-id": "192.0.2.150",
+      "name": "audit-batch-interface-vpls-cisco-bgp-vpls-0",
+      "pw-mtu": "1500",
+      "route-distinguisher": "64514:250",
+      "use-control-word": "true",
+      "vpls-id": "64514:270"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/cisco-bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/cisco-bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyCiscoBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4091",
+      "disabled": "true",
+      "inactive": "true",
+      "l2router-id": "192.0.2.151",
+      "name": "audit-batch-interface-vpls-cisco-bgp-vpls-1",
+      "pw-mtu": "1500",
+      "route-distinguisher": "64514:251",
+      "use-control-word": "true",
+      "vpls-id": "64514:271"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/cisco-bgp-vpls/print",
+    "fixture": "menu:/interface/vpls/cisco-bgp-vpls",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyCiscoBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4090",
+      "disabled": "true",
+      "export-route-targets": "64514:4091",
+      "inactive": "true",
+      "l2router-id": "192.0.2.150",
+      "name": "audit-batch-interface-vpls-cisco-bgp-vpls-0",
+      "pw-mtu": "1500",
+      "route-distinguisher": "64514:250",
+      "use-control-word": "true",
+      "vpls-id": "64514:270"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/bgp-vpls/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4090",
+      "disabled": "true",
+      "export-route-targets": "64514:4091",
+      "inactive": "true",
+      "name": "audit-legacy-vpn-bgp",
+      "pw-mtu": "1500",
+      "pw-type": "vpls",
+      "route-distinguisher": "64514:330",
+      "site-id": "31",
+      "use-control-word": "true"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/interface/vpls/cisco-bgp-vpls/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::interface::legacy_vpls::LegacyCiscoBgpVpls",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "bridge": "none",
+      "bridge-cost": "50",
+      "bridge-horizon": "4091",
+      "disabled": "true",
+      "export-route-targets": "64514:4091",
+      "inactive": "true",
+      "l2router-id": "192.0.2.160",
+      "name": "audit-legacy-vpn-cisco",
+      "pw-mtu": "1500",
+      "route-distinguisher": "64514:350",
+      "use-control-word": "true",
+      "vpls-id": "64514:370"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/route/vrf/print",
+    "fixture": "full-profile",
+    "model": "mikrotik_types::api::ip::legacy_routing::IpRouteVrfV6",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "comment": "audit-legacy-vpn-vrf",
+      "disabled": "true",
+      "export-route-targets": "64514:4091",
+      "interfaces": "ether2",
+      "route-distinguisher": "64514:310",
+      "routing-mark": "audit-legacy-vpn-vrf"
+    }
+  }
+]

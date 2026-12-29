@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! QEMU host probing and argument construction.
 
 use core::net::SocketAddr;
@@ -5,8 +7,11 @@ use std::fs::OpenOptions;
 use std::path::Path;
 use std::path::PathBuf;
 use std::process::Child;
+use std::process::Command;
+use std::process::ExitStatus;
 
 use mikrotik_common::error_with_label;
+use mikrotik_types::target::Credentials;
 use mikrotik_types::target::DeviceTarget;
 use xshell::Shell;
 use xshell::cmd;
@@ -20,6 +25,17 @@ use crate::catalog::guest_arch;
 use crate::error::Error;
 use crate::error::Result;
 
+/// Host process state of an owned CHR virtual machine.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GuestProcessState {
+    /// The QEMU process has not exited.
+    Running,
+    /// QEMU exited; the status distinguishes a clean shutdown from a crash.
+    Exited(ExitStatus),
+    /// The runner already stopped and reaped this process.
+    Stopped,
+}
+
 /// Owned running QEMU VM device.
 #[derive(Debug)]
 pub(crate) struct QemuVm {
@@ -27,6 +43,8 @@ pub(crate) struct QemuVm {
     name: String,
     /// Host socket forwarded to the `RouterOS` API service.
     api_socket: SocketAddr,
+    /// Host socket forwarded to the `RouterOS` HTTP/REST service.
+    http_socket: SocketAddr,
     /// Client target for this VM.
     target: DeviceTarget,
     /// Per-run artifact directory.
@@ -35,19 +53,24 @@ pub(crate) struct QemuVm {
     socket_dir_guard: Option<RuntimeSocketDir>,
     /// Owned QEMU child process.
     child: Option<Child>,
+    /// Original launch command, retained only for isolated guests that can be
+    /// restarted without disturbing another VM's link sockets.
+    launch_command: Option<Command>,
 }
 
 impl QemuVm {
     /// Build a running QEMU VM wrapper.
-    pub(crate) fn new(name: String, api_port: u16, run_dir: PathBuf, child: Child) -> Result<Self> {
-        Ok(Self {
+    pub(crate) fn new(name: String, api_port: u16, http_port: u16, run_dir: PathBuf, child: Child) -> Self {
+        Self {
             name,
             api_socket: SocketAddr::from(([127, 0, 0, 1], api_port)),
-            target: target_for_port(api_port)?,
+            http_socket: SocketAddr::from(([127, 0, 0, 1], http_port)),
+            target: target_for_port(api_port),
             run_dir,
             socket_dir_guard: None,
             child: Some(child),
-        })
+            launch_command: None,
+        }
     }
 
     /// Attach a runtime socket directory guard to this VM.
@@ -55,9 +78,40 @@ impl QemuVm {
         self.socket_dir_guard = Some(socket_dir_guard);
     }
 
+    /// Retain the original isolated-guest command, including its overlay and ports.
+    pub(crate) fn set_launch_command(&mut self, command: Command) {
+        self.launch_command = Some(command);
+    }
+
+    /// Stop and reap the owned process, then start the same isolated guest.
+    /// Device-mode confirmation requires a host power cycle, rather than a
+    /// `RouterOS` reboot command. Validate support before stopping the guest.
+    pub(crate) fn power_cycle(&mut self) -> Result<()> {
+        let mut command = self.launch_command.take().ok_or_else(|| {
+            Error::Tool(format!(
+                "{} cannot power cycle: only isolated guests support relaunch",
+                self.name
+            ))
+        })?;
+        self.shutdown();
+        let child = command.spawn();
+        self.launch_command = Some(command);
+        self.child = Some(child.map_err(|source| Error::Io {
+            operation: "relaunch isolated QEMU guest",
+            path: None,
+            source,
+        })?);
+        Ok(())
+    }
+
     /// Return the forwarded API socket.
     pub(crate) const fn api_socket(&self) -> SocketAddr {
         self.api_socket
+    }
+
+    /// Return the forwarded HTTP/REST socket.
+    pub(crate) const fn http_socket(&self) -> SocketAddr {
+        self.http_socket
     }
 
     /// Return the client target.
@@ -68,6 +122,21 @@ impl QemuVm {
     /// Return the per-run artifact directory.
     pub(crate) fn run_dir(&self) -> &Path {
         &self.run_dir
+    }
+
+    /// Poll the owned process without sending a signal or waiting for it to exit.
+    pub(crate) fn process_state(&mut self) -> Result<GuestProcessState> {
+        let Some(child) = self.child.as_mut() else {
+            return Ok(GuestProcessState::Stopped);
+        };
+        child
+            .try_wait()
+            .map(|status| status.map_or(GuestProcessState::Running, GuestProcessState::Exited))
+            .map_err(|source| Error::Io {
+                operation: "poll QEMU process state",
+                path: None,
+                source,
+            })
     }
 
     /// Stop and reap the QEMU process.
@@ -92,13 +161,11 @@ impl Drop for QemuVm {
 }
 
 /// Build a crawler target for a forwarded localhost API port.
-pub(crate) fn target_for_port(api_port: u16) -> Result<DeviceTarget> {
+pub(crate) fn target_for_port(api_port: u16) -> DeviceTarget {
     DeviceTarget::new(
-        format!("127.0.0.1:{api_port}"),
-        DEFAULT_USERNAME,
-        Some(DEFAULT_PASSWORD.to_owned()),
+        SocketAddr::from(([127, 0, 0, 1], api_port)),
+        Credentials::new(DEFAULT_USERNAME, Some(DEFAULT_PASSWORD.to_owned())),
     )
-    .map_err(|error| Error::Tool(format!("build target for API localhost:{api_port}: {error}")))
 }
 
 /// Runtime execution profile selected for one router.
@@ -357,7 +424,7 @@ mod tests {
 
     #[test]
     fn target_for_port_uses_localhost_and_default_credentials() {
-        let target = target_for_port(18_728).unwrap();
+        let target = target_for_port(18_728);
         assert_eq!(target.address.to_string(), "127.0.0.1:18728");
         assert_eq!(target.credentials.username, DEFAULT_USERNAME);
         assert_eq!(target.credentials.password.as_deref(), Some(DEFAULT_PASSWORD));
@@ -499,16 +566,73 @@ mod tests {
     }
 
     #[test]
+    fn process_state_preserves_clean_and_failed_exit_statuses() {
+        for code in [0, 7] {
+            let mut child = Command::new("sh")
+                .args(["-c", &format!("exit {code}")])
+                .spawn()
+                .unwrap();
+            let status = child.wait().unwrap();
+            let mut vm = QemuVm::new("audit".to_owned(), 18_728, 18_080, PathBuf::from("run"), child);
+            assert_eq!(vm.process_state().unwrap(), GuestProcessState::Exited(status));
+            assert_eq!(status.success(), code == 0);
+            assert_eq!(vm.process_state().unwrap(), GuestProcessState::Exited(status));
+        }
+    }
+
+    #[test]
+    fn isolated_power_cycle_reaps_the_old_child_and_preserves_runtime_identity() {
+        let mut command = Command::new("sleep");
+        command.arg("60");
+        let child = command.spawn().unwrap();
+        let original_pid = child.id();
+        let mut vm = QemuVm::new("audit".to_owned(), 18_728, 18_080, PathBuf::from("run"), child);
+        vm.set_launch_command(command);
+        let target = vm.target().clone();
+        vm.power_cycle().unwrap();
+        assert_ne!(vm.child.as_ref().unwrap().id(), original_pid);
+        assert_eq!(vm.process_state().unwrap(), GuestProcessState::Running);
+        assert_eq!(vm.target(), &target);
+        assert_eq!(vm.run_dir(), Path::new("run"));
+        vm.shutdown();
+        assert_eq!(vm.process_state().unwrap(), GuestProcessState::Stopped);
+    }
+
+    #[test]
+    fn unsupported_power_cycle_leaves_the_running_guest_alive() {
+        let child = Command::new("sleep").arg("60").spawn().unwrap();
+        let pid = child.id();
+        let mut vm = QemuVm::new("audit".to_owned(), 18_728, 18_080, PathBuf::from("run"), child);
+        let error = vm.power_cycle().unwrap_err();
+        assert!(error.to_string().contains("only isolated guests"));
+        assert_eq!(vm.child.as_ref().unwrap().id(), pid);
+        assert_eq!(vm.process_state().unwrap(), GuestProcessState::Running);
+        vm.shutdown();
+    }
+
+    #[test]
+    fn failed_power_cycle_relaunch_keeps_no_unowned_process() {
+        let child = Command::new("sleep").arg("60").spawn().unwrap();
+        let mut vm = QemuVm::new("audit".to_owned(), 18_728, 18_080, PathBuf::from("run"), child);
+        vm.set_launch_command(Command::new("/nonexistent/chr-power-cycle-test"));
+        assert!(vm.power_cycle().is_err());
+        assert_eq!(vm.process_state().unwrap(), GuestProcessState::Stopped);
+        vm.shutdown();
+    }
+
+    #[test]
     fn qemu_vm_accessors_and_shutdown_manage_the_child_process() {
         let child = Command::new("sh").args(["-c", "sleep 60"]).spawn().unwrap();
         let socket_dir = std::env::temp_dir().join(format!("mikrotik-qemu-vm-test-{}", child.id()));
         fs::create_dir(&socket_dir).unwrap();
-        let mut vm = QemuVm::new("R01".to_owned(), 18_728, PathBuf::from("run"), child).unwrap();
+        let mut vm = QemuVm::new("R01".to_owned(), 18_728, 18_080, PathBuf::from("run"), child);
         vm.set_socket_dir_guard(RuntimeSocketDir(socket_dir.clone()));
         assert_eq!(vm.api_socket().to_string(), "127.0.0.1:18728");
         assert_eq!(vm.target().address, vm.api_socket());
         assert_eq!(vm.run_dir(), Path::new("run"));
+        assert_eq!(vm.process_state().unwrap(), GuestProcessState::Running);
         vm.shutdown();
+        assert_eq!(vm.process_state().unwrap(), GuestProcessState::Stopped);
         vm.shutdown();
         drop(vm);
         assert!(!socket_dir.exists());

@@ -1,10 +1,12 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Lightweight high-frequency operational telemetry collection.
 
 use core::net::SocketAddr;
 use core::time::Duration;
 use std::sync::Arc;
 
-use mikrotik_client::builder::Protocol;
+use mikrotik_client::Protocol;
 use mikrotik_types::api::interface::Interface;
 use mikrotik_types::api::system::Health;
 use mikrotik_types::api::system::Resource;

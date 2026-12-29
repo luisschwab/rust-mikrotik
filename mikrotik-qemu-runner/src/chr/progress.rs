@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! CHR download progress reporting for interactive terminals and CI logs.
 
 use core::time::Duration;

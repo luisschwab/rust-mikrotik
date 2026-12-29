@@ -1,0 +1,230 @@
+[
+  {
+    "command": "/ip/dhcp-client/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "add-default-route": "yes",
+        "address": "10.64.1.100/24",
+        "default-route-distance": "1",
+        "dhcp-options": "hostname,clientid",
+        "dhcp-server": "10.64.1.2",
+        "disabled": "false",
+        "dynamic": "false",
+        "expires-after": "23h59m54s",
+        "gateway": "10.64.1.2",
+        "interface": "ether1",
+        "invalid": "false",
+        "primary-dns": "10.64.1.3",
+        "status": "bound",
+        "use-peer-dns": "true",
+        "use-peer-ntp": "true"
+      },
+      {
+        ".id": "*2",
+        "add-default-route": "no",
+        "address": "198.51.100.20/24",
+        "dhcp-options": "hostname,clientid",
+        "dhcp-server": "192.0.2.2",
+        "disabled": "false",
+        "dynamic": "false",
+        "expires-after": "2m",
+        "gateway": "198.51.100.1",
+        "interface": "ether2",
+        "invalid": "false",
+        "primary-dns": "198.51.100.1",
+        "primary-ntp": "198.51.100.1",
+        "secondary-dns": "198.51.100.2",
+        "secondary-ntp": "198.51.100.2",
+        "status": "bound",
+        "use-peer-dns": "false",
+        "use-peer-ntp": "false"
+      }
+    ],
+    "side": "client"
+  },
+  {
+    "command": "/ip/dhcp-server/lease/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-address": "198.51.100.20",
+        "active-client-id": "1:2:52:0:0:0:2",
+        "active-mac-address": "02:52:00:00:00:02",
+        "active-server": "audit-live-dhcp",
+        "address": "198.51.100.20",
+        "blocked": "false",
+        "client-id": "1:2:52:0:0:0:2",
+        "disabled": "false",
+        "dynamic": "true",
+        "expires-after": "2m",
+        "host-name": "audit-dhcp-client",
+        "last-seen": "0s",
+        "mac-address": "02:52:00:00:00:02",
+        "radius": "false",
+        "server": "audit-live-dhcp",
+        "status": "bound"
+      }
+    ],
+    "side": "server"
+  },
+  {
+    "command": "/ip/dhcp-server/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "address-pool": "audit-live-dhcp-pool",
+        "authoritative": "yes",
+        "disabled": "false",
+        "dynamic": "false",
+        "interface": "ether2",
+        "invalid": "false",
+        "lease-time": "2m",
+        "name": "audit-live-dhcp",
+        "use-radius": "no"
+      }
+    ],
+    "side": "server"
+  },
+  {
+    "command": "/ip/dhcp-server/network/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.51.100.0/24",
+        "dns-server": "198.51.100.1,198.51.100.2",
+        "domain": "audit.invalid",
+        "dynamic": "false",
+        "gateway": "198.51.100.1",
+        "ntp-server": "198.51.100.1,198.51.100.2",
+        "wins-server": "198.51.100.3"
+      }
+    ],
+    "side": "server"
+  },
+  {
+    "command": "/ip/dhcp-client/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "add-default-route": "yes",
+        "address": "10.64.1.100/24",
+        "allow-reconfigure": "false",
+        "check-gateway": "none",
+        "default-route-distance": "1",
+        "default-route-tables": "default",
+        "dhcp-options": "hostname,clientid",
+        "dhcp-server": "10.64.1.2",
+        "disabled": "false",
+        "dynamic": "false",
+        "expires-after": "23h59m55s",
+        "gateway": "10.64.1.2",
+        "interface": "ether1",
+        "invalid": "false",
+        "name": "client1",
+        "primary-dns": "10.64.1.3",
+        "status": "bound",
+        "use-broadcast": "both",
+        "use-peer-dns": "true",
+        "use-peer-ntp": "true"
+      },
+      {
+        ".id": "*2",
+        "add-default-route": "no",
+        "address": "198.51.100.20/24",
+        "allow-reconfigure": "false",
+        "check-gateway": "none",
+        "default-route-tables": "default",
+        "dhcp-options": "hostname,clientid",
+        "dhcp-server": "192.0.2.2",
+        "disabled": "false",
+        "dynamic": "false",
+        "expires-after": "2m",
+        "gateway": "198.51.100.1",
+        "interface": "ether2",
+        "invalid": "false",
+        "name": "client2",
+        "primary-dns": "198.51.100.1",
+        "primary-ntp": "198.51.100.1",
+        "secondary-dns": "198.51.100.2",
+        "secondary-ntp": "198.51.100.2",
+        "status": "bound",
+        "use-broadcast": "both",
+        "use-peer-dns": "false",
+        "use-peer-ntp": "false"
+      }
+    ],
+    "side": "client"
+  },
+  {
+    "command": "/ip/dhcp-server/lease/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "active-address": "198.51.100.20",
+        "active-client-id": "1:2:52:0:0:0:2",
+        "active-mac-address": "02:52:00:00:00:02",
+        "active-server": "audit-live-dhcp",
+        "address": "198.51.100.20",
+        "age": "1s",
+        "blocked": "false",
+        "client-id": "1:2:52:0:0:0:2",
+        "disabled": "false",
+        "dynamic": "true",
+        "expires-after": "2m",
+        "host-name": "audit-dhcp-client",
+        "last-seen": "0s",
+        "mac-address": "02:52:00:00:00:02",
+        "radius": "false",
+        "server": "audit-live-dhcp",
+        "status": "bound"
+      }
+    ],
+    "side": "server"
+  },
+  {
+    "command": "/ip/dhcp-server/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "add-dns-entries-suffix": "lan",
+        "address-pool": "audit-live-dhcp-pool",
+        "disabled": "false",
+        "dynamic": "false",
+        "dynamic-lease-identifiers": "client-mac,client-id",
+        "interface": "ether2",
+        "invalid": "false",
+        "lease-time": "2m",
+        "name": "audit-live-dhcp",
+        "support-broadband-tr101": "false",
+        "use-radius": "no",
+        "use-reconfigure": "false"
+      }
+    ],
+    "side": "server"
+  },
+  {
+    "command": "/ip/dhcp-server/network/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.51.100.0/24",
+        "dns-server": "198.51.100.1,198.51.100.2",
+        "domain": "audit.invalid",
+        "dynamic": "false",
+        "gateway": "198.51.100.1",
+        "ntp-server": "198.51.100.1,198.51.100.2",
+        "wins-server": "198.51.100.3"
+      }
+    ],
+    "side": "server"
+  }
+]

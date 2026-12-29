@@ -1,0 +1,98 @@
+[
+  {
+    "get_completion": {
+      "ret": "0"
+    },
+    "get_rows": [],
+    "offset": "+00:00",
+    "print": [
+      {
+        "dst-delta": "+00:00",
+        "dst-end": "jan/01/1970 00:00:00",
+        "dst-start": "jan/01/1970 00:00:00",
+        "time-zone": "+00:00"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "get_completion": {
+      "ret": "3600"
+    },
+    "get_rows": [],
+    "offset": "+01:00",
+    "print": [
+      {
+        "dst-delta": "+00:00",
+        "dst-end": "jan/01/1970 00:00:00",
+        "dst-start": "jan/01/1970 00:00:00",
+        "time-zone": "+01:00"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "get_completion": {
+      "ret": "4294960096"
+    },
+    "get_rows": [],
+    "offset": "-02:00",
+    "print": [
+      {
+        "dst-delta": "+00:00",
+        "dst-end": "jan/01/1970 00:00:00",
+        "dst-start": "jan/01/1970 00:00:00",
+        "time-zone": "-02:00"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "get_completion": {
+      "ret": "0"
+    },
+    "get_rows": [],
+    "offset": "+00:00",
+    "print": [
+      {
+        "dst-delta": "+00:00",
+        "dst-end": "1970-01-01 00:00:00",
+        "dst-start": "1970-01-01 00:00:00",
+        "time-zone": "+00:00"
+      }
+    ],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "get_completion": {
+      "ret": "3600"
+    },
+    "get_rows": [],
+    "offset": "+01:00",
+    "print": [
+      {
+        "dst-delta": "+00:00",
+        "dst-end": "1970-01-01 00:00:00",
+        "dst-start": "1970-01-01 00:00:00",
+        "time-zone": "+01:00"
+      }
+    ],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "get_completion": {
+      "ret": "-7200"
+    },
+    "get_rows": [],
+    "offset": "-02:00",
+    "print": [
+      {
+        "dst-delta": "+00:00",
+        "dst-end": "1970-01-01 00:00:00",
+        "dst-start": "1970-01-01 00:00:00",
+        "time-zone": "-02:00"
+      }
+    ],
+    "router_os_version": "7.24.5"
+  }
+]

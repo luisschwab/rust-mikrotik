@@ -1,0 +1,100 @@
+[
+  {
+    "router_os_version": "6.49.22",
+    "router": "peer-client",
+    "phase": "before",
+    "command": "/system/package/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "build-time": "sep/16/2026 13:05:51",
+        "bundle": "routeros-x86",
+        "disabled": "true",
+        "name": "ipv6",
+        "version": "6.49.22"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "router": "peer-client",
+    "phase": "scheduled",
+    "command": "/system/package/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "build-time": "sep/16/2026 13:05:51",
+        "bundle": "routeros-x86",
+        "disabled": "true",
+        "name": "ipv6",
+        "scheduled": "scheduled for enable",
+        "version": "6.49.22"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "router": "peer-client",
+    "phase": "enabled",
+    "command": "/system/package/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "build-time": "sep/16/2026 13:05:51",
+        "bundle": "routeros-x86",
+        "disabled": "false",
+        "name": "ipv6",
+        "version": "6.49.22"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "router": "peer-server",
+    "phase": "before",
+    "command": "/system/package/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "build-time": "sep/16/2026 13:05:51",
+        "bundle": "routeros-x86",
+        "disabled": "true",
+        "name": "ipv6",
+        "version": "6.49.22"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "router": "peer-server",
+    "phase": "scheduled",
+    "command": "/system/package/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "build-time": "sep/16/2026 13:05:51",
+        "bundle": "routeros-x86",
+        "disabled": "true",
+        "name": "ipv6",
+        "scheduled": "scheduled for enable",
+        "version": "6.49.22"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "router": "peer-server",
+    "phase": "enabled",
+    "command": "/system/package/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "build-time": "sep/16/2026 13:05:51",
+        "bundle": "routeros-x86",
+        "disabled": "false",
+        "name": "ipv6",
+        "version": "6.49.22"
+      }
+    ]
+  }
+]

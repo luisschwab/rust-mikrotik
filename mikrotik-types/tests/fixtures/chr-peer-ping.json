@@ -1,0 +1,168 @@
+[
+  {
+    "command": "/ping",
+    "kind": "mac",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "avg-rtt": "3ms",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "3ms",
+        "min-rtt": "3ms",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "size": "70",
+        "time": "3ms"
+      },
+      {
+        "avg-rtt": "2ms",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "3ms",
+        "min-rtt": "1ms",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "size": "70",
+        "time": "1ms"
+      },
+      {
+        "avg-rtt": "2ms",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "4ms",
+        "min-rtt": "1ms",
+        "packet-loss": "0",
+        "received": "3",
+        "sent": "3",
+        "seq": "2",
+        "size": "70",
+        "time": "4ms"
+      }
+    ]
+  },
+  {
+    "command": "/ping",
+    "kind": "arp",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "avg-rtt": "1ms",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "1ms",
+        "min-rtt": "1ms",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "time": "1ms"
+      },
+      {
+        "avg-rtt": "0ms",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "1ms",
+        "min-rtt": "0ms",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "time": "0ms"
+      },
+      {
+        "avg-rtt": "0ms",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "1ms",
+        "min-rtt": "0ms",
+        "packet-loss": "0",
+        "received": "3",
+        "sent": "3",
+        "seq": "2",
+        "time": "0ms"
+      }
+    ]
+  },
+  {
+    "command": "/ping",
+    "kind": "mac",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "avg-rtt": "2ms658us",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "2ms658us",
+        "min-rtt": "2ms658us",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "size": "70",
+        "time": "2ms658us"
+      },
+      {
+        "avg-rtt": "2ms77us",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "2ms658us",
+        "min-rtt": "1ms496us",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "size": "70",
+        "time": "1ms496us"
+      },
+      {
+        "avg-rtt": "2ms986us",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "4ms806us",
+        "min-rtt": "1ms496us",
+        "packet-loss": "0",
+        "received": "3",
+        "sent": "3",
+        "seq": "2",
+        "size": "70",
+        "time": "4ms806us"
+      }
+    ]
+  },
+  {
+    "command": "/ping",
+    "kind": "arp",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "avg-rtt": "1ms360us",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "1ms360us",
+        "min-rtt": "1ms360us",
+        "packet-loss": "0",
+        "received": "1",
+        "sent": "1",
+        "seq": "0",
+        "time": "1ms360us"
+      },
+      {
+        "avg-rtt": "1ms63us",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "1ms360us",
+        "min-rtt": "766us",
+        "packet-loss": "0",
+        "received": "2",
+        "sent": "2",
+        "seq": "1",
+        "time": "766us"
+      },
+      {
+        "avg-rtt": "1ms262us",
+        "host": "02:52:00:01:00:02",
+        "max-rtt": "1ms660us",
+        "min-rtt": "766us",
+        "packet-loss": "0",
+        "received": "3",
+        "sent": "3",
+        "seq": "2",
+        "time": "1ms660us"
+      }
+    ]
+  }
+]

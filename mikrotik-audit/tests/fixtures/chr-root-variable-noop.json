@@ -1,0 +1,246 @@
+[
+  {
+    "command": "/system/script/environment/print",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*9"
+    },
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/global",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/local",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/execute",
+    "rows": [],
+    "completion": {
+      "ret": "*A"
+    },
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/global",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/local",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/system/script/environment/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditRootVariable",
+        "value": "audit-baseline"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/system/script/environment/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  }
+]

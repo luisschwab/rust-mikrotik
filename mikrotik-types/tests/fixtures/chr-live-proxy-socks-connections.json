@@ -1,0 +1,692 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/print",
+    "rows": [
+      {
+        ".id": "*7",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*8",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "148",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      },
+      {
+        ".id": "*9",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*A",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "148",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "10.64.1.2"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "10.64.1.2"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "HTTP/1.1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "tx-body"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "97"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "70"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "true"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/print",
+    "rows": [
+      {
+        ".id": "*7",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*8",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "148",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      },
+      {
+        ".id": "*9",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*A",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "148",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/remove",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/print",
+    "rows": [
+      {
+        ".id": "*9",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*A",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "148",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": ":61778",
+        "dst-address": "10.64.1.2:61754",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      },
+      {
+        ".id": "*2",
+        "src-address": ":61780",
+        "dst-address": "10.64.1.2:61754",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": ":61778"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "10.64.1.2:61754"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "out"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": ":61778",
+        "dst-address": "10.64.1.2:61754",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      },
+      {
+        ".id": "*2",
+        "src-address": ":61780",
+        "dst-address": "10.64.1.2:61754",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": ":61778",
+        "dst-address": "10.64.1.2:61754",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      },
+      {
+        ".id": "*2",
+        "src-address": ":61780",
+        "dst-address": "10.64.1.2:61754",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/print",
+    "rows": [
+      {
+        ".id": "*6",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*7",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "142",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      },
+      {
+        ".id": "*8",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*9",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "142",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "10.64.1.2"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "10.64.1.2"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "HTTP/1.1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "tx-body"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "97"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "70"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "true"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/print",
+    "rows": [
+      {
+        ".id": "*6",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*7",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "142",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      },
+      {
+        ".id": "*8",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*9",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "142",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/remove",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/print",
+    "rows": [
+      {
+        ".id": "*8",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "tx-body",
+        "tx-bytes": "97",
+        "rx-bytes": "70",
+        "server": "false",
+        "client": "true"
+      },
+      {
+        ".id": "*9",
+        "src-address": "10.64.1.2",
+        "dst-address": "10.64.1.2",
+        "last-protocol": "HTTP/1.1",
+        "state": "rx-body",
+        "tx-bytes": "142",
+        "rx-bytes": "97",
+        "server": "true",
+        "client": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "10.64.1.2:61789",
+        "dst-address": "10.64.1.2:61761",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      },
+      {
+        ".id": "*2",
+        "src-address": "10.64.1.2:61791",
+        "dst-address": "10.64.1.2:61761",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "10.64.1.2:61789"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "10.64.1.2:61761"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/get",
+    "rows": [],
+    "completion": {
+      "ret": "out"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "10.64.1.2:61789",
+        "dst-address": "10.64.1.2:61761",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      },
+      {
+        ".id": "*2",
+        "src-address": "10.64.1.2:61791",
+        "dst-address": "10.64.1.2:61761",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "10.64.1.2:61789",
+        "dst-address": "10.64.1.2:61761",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      },
+      {
+        ".id": "*2",
+        "src-address": "10.64.1.2:61791",
+        "dst-address": "10.64.1.2:61761",
+        "type": "out",
+        "tx": "48",
+        "rx": "97"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

@@ -1,0 +1,1558 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "65000",
+        "value": "0x01020304",
+        "raw-value": "01020304"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "65000",
+        "value": "0x01020304",
+        "raw-value": "01020304"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-relay/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureRelayOption",
+        "code": "65002",
+        "value": "0x090a0b0c",
+        "only-if-mac-available": "false",
+        "raw-value": "090a0b0c"
+      },
+      {
+        ".id": "*FFFFFFF3",
+        "name": "client_mac",
+        "code": "79",
+        "value": "0x0001$(CLIENT_MAC)",
+        "only-if-mac-available": "true",
+        "raw-value": "0001",
+        "default": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-relay/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureRelayOption",
+        "code": "65002",
+        "value": "0x090a0b0c",
+        "only-if-mac-available": "false",
+        "raw-value": "090a0b0c"
+      },
+      {
+        ".id": "*FFFFFFF3",
+        "name": "client_mac",
+        "code": "79",
+        "value": "0x0001$(CLIENT_MAC)",
+        "only-if-mac-available": "true",
+        "raw-value": "0001",
+        "default": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureV6Parent"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureV6Parent"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "2001:db8:4090::99",
+        "interface": "ether2",
+        "disabled": "true",
+        "comment": "auditCaptureNdProxy"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/nd/proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "2001:db8:4090::99",
+        "interface": "ether2",
+        "disabled": "true",
+        "comment": "auditCaptureNdProxy"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/ipsec/identity/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "peer": "auditCapturePeer",
+        "auth-method": "pre-shared-key",
+        "remote-id": "ignore",
+        "secret": "public-fixture-only",
+        "generate-policy": "no",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureIdentity"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/ipsec/identity/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "peer": "auditCapturePeer",
+        "auth-method": "pre-shared-key",
+        "remote-id": "ignore",
+        "secret": "public-fixture-only",
+        "generate-policy": "no",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureIdentity"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/hotspot/ip-binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.4.10",
+        "server": "all",
+        "type": "bypassed",
+        "bypassed": "true",
+        "disabled": "true",
+        "comment": "auditCaptureBinding"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/hotspot/ip-binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.4.10",
+        "server": "all",
+        "type": "bypassed",
+        "bypassed": "true",
+        "disabled": "true",
+        "comment": "auditCaptureBinding"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/smb/shares/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "pub",
+        "directory": "/pub",
+        "read-only": "false",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureShare",
+        "directory": "/pub",
+        "read-only": "true",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/smb/shares/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "pub",
+        "directory": "/pub",
+        "read-only": "false",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureShare",
+        "directory": "/pub",
+        "read-only": "true",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureNum",
+        "range": "64512-64520",
+        "disabled": "true",
+        "comment": "auditCaptureNum"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureNum",
+        "range": "64512-64520",
+        "disabled": "true",
+        "comment": "auditCaptureNum"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureFilter",
+        "rule": "accept",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFilter"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureFilter",
+        "rule": "accept",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFilter"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/select-rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureSelect",
+        "do-take": "1",
+        "disabled": "true",
+        "comment": "auditCaptureSelect"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/filter/select-rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureSelect",
+        "do-take": "1",
+        "disabled": "true",
+        "comment": "auditCaptureSelect"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureIsisParent",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureIsis",
+        "afi": "ip",
+        "system-id": "0000.0000.0002",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsis"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureIsisParent",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureIsis",
+        "afi": "ip",
+        "system-id": "0000.0000.0002",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsis"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/isis/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "auditCaptureIsisParent",
+        "interfaces": "ether2",
+        "levels": "l1",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsisTemplate",
+        ".about": "instance is no active"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/isis/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "auditCaptureIsisParent",
+        "interfaces": "ether2",
+        "levels": "l1",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsisTemplate",
+        ".about": "instance is no active"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/graphing/queue/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "simple-queue": "auditCaptureQueue",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "allow-target": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/graphing/queue/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "simple-queue": "auditCaptureQueue",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "allow-target": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/group/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "read",
+        "policy": "local,telnet,ssh,reboot,read,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!write,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*2",
+        "name": "write",
+        "policy": "local,telnet,ssh,reboot,read,write,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*3",
+        "name": "full",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "skin": "default"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureGroup",
+        "policy": "read,test,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!winbox,!password,!web,!sniff,!sensitive,!romon,!rest-api",
+        "skin": "default"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/group/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "read",
+        "policy": "local,telnet,ssh,reboot,read,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!write,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*2",
+        "name": "write",
+        "policy": "local,telnet,ssh,reboot,read,write,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*3",
+        "name": "full",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "skin": "default"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureGroup",
+        "policy": "!local,!telnet,!ssh,!ftp,!reboot,!read,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!api,!romon,!rest-api",
+        "skin": "default"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "admin",
+        "group": "full",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "",
+        "expired": "true",
+        "disabled": "false",
+        "comment": "system default user"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureUser",
+        "group": "read",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "192.0.2.0/24",
+        "expired": "false",
+        "disabled": "true",
+        "comment": "auditCaptureUser"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "admin",
+        "group": "full",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "",
+        "expired": "true",
+        "disabled": "false",
+        "comment": "system default user"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureUser",
+        "group": "read",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "192.0.2.0/24",
+        "expired": "false",
+        "disabled": "true",
+        "comment": "auditCaptureUser"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "65000",
+        "value": "0x01020304",
+        "raw-value": "01020304"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "65000",
+        "value": "0x01020304",
+        "raw-value": "01020304"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureV6Parent"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureV6Parent"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/hotspot/ip-binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.4.10",
+        "type": "bypassed",
+        "bypassed": "true",
+        "disabled": "true",
+        "comment": "auditCaptureBinding"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/hotspot/ip-binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.4.10",
+        "type": "bypassed",
+        "bypassed": "true",
+        "disabled": "true",
+        "comment": "auditCaptureBinding"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/smb/shares/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "pub",
+        "directory": "/pub",
+        "max-sessions": "10",
+        "inactive": "false",
+        "default": "true",
+        "disabled": "false",
+        "comment": "default share"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/graphing/queue/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "simple-queue": "auditCaptureQueue",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "allow-target": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/graphing/queue/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "simple-queue": "auditCaptureQueue",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "allow-target": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/user/group/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "read",
+        "policy": "local,telnet,ssh,reboot,read,test,winbox,password,web,sniff,sensitive,api,romon,tikapp,!ftp,!write,!policy,!dude",
+        "skin": "default"
+      },
+      {
+        ".id": "*2",
+        "name": "write",
+        "policy": "local,telnet,ssh,reboot,read,write,test,winbox,password,web,sniff,sensitive,api,romon,tikapp,!ftp,!policy,!dude",
+        "skin": "default"
+      },
+      {
+        ".id": "*3",
+        "name": "full",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp,!dude",
+        "skin": "default"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureGroup",
+        "policy": "read,test,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!winbox,!password,!web,!sniff,!sensitive,!romon,!dude,!tikapp",
+        "skin": "default"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/user/group/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "read",
+        "policy": "local,telnet,ssh,reboot,read,test,winbox,password,web,sniff,sensitive,api,romon,tikapp,!ftp,!write,!policy,!dude",
+        "skin": "default"
+      },
+      {
+        ".id": "*2",
+        "name": "write",
+        "policy": "local,telnet,ssh,reboot,read,write,test,winbox,password,web,sniff,sensitive,api,romon,tikapp,!ftp,!policy,!dude",
+        "skin": "default"
+      },
+      {
+        ".id": "*3",
+        "name": "full",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,tikapp,!dude",
+        "skin": "default"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureGroup",
+        "policy": "read,test,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!winbox,!password,!web,!sniff,!sensitive,!romon,!dude,!tikapp",
+        "skin": "default"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/user/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "admin",
+        "group": "full",
+        "address": "",
+        "last-logged-in": "oct/07/2026 11:03:46",
+        "expired": "true",
+        "disabled": "false",
+        "comment": "system default user"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureUser",
+        "group": "read",
+        "address": "192.0.2.0/24",
+        "expired": "false",
+        "disabled": "true",
+        "comment": "auditCaptureUser"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/user/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "admin",
+        "group": "full",
+        "address": "",
+        "last-logged-in": "oct/07/2026 11:03:46",
+        "expired": "true",
+        "disabled": "false",
+        "comment": "system default user"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureUser",
+        "group": "read",
+        "address": "192.0.2.0/24",
+        "expired": "false",
+        "disabled": "true",
+        "comment": "auditCaptureUser"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "65000",
+        "value": "0x01020304",
+        "raw-value": "01020304"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "65000",
+        "value": "0x01020304",
+        "raw-value": "01020304"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*7FFFFFFF",
+        "name": "auditCaptureV6Parent",
+        "code": "65010",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*80000000",
+        "name": "auditCaptureServerOption",
+        "code": "65001",
+        "value": "0x05060708",
+        "raw-value": "05060708"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureV6Parent"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureV6Parent"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/nd/proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "2001:db8:4090::99",
+        "interface": "ether2",
+        "disabled": "true",
+        "comment": "auditCaptureNdProxy"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ipv6/nd/proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "2001:db8:4090::99",
+        "interface": "ether2",
+        "disabled": "true",
+        "comment": "auditCaptureNdProxy"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/ipsec/identity/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "peer": "auditCapturePeer",
+        "auth-method": "pre-shared-key",
+        "remote-id": "ignore",
+        "secret": "public-fixture-only",
+        "generate-policy": "no",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureIdentity"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/ipsec/identity/print",
+    "rows": [
+      {
+        ".id": "*A",
+        "peer": "auditCapturePeer",
+        "auth-method": "pre-shared-key",
+        "remote-id": "ignore",
+        "secret": "public-fixture-only",
+        "generate-policy": "no",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureIdentity"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/hotspot/ip-binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.4.10",
+        "type": "bypassed",
+        "bypassed": "true",
+        "disabled": "true",
+        "comment": "auditCaptureBinding"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/hotspot/ip-binding/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "198.18.4.10",
+        "type": "bypassed",
+        "bypassed": "true",
+        "disabled": "true",
+        "comment": "auditCaptureBinding"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/smb/shares/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "pub",
+        "directory": "pub",
+        "read-only": "false",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureShare",
+        "directory": "pub",
+        "read-only": "true",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/ip/smb/shares/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "pub",
+        "directory": "pub",
+        "read-only": "false",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureShare",
+        "directory": "pub",
+        "read-only": "true",
+        "require-encryption": "false",
+        "valid-users": "",
+        "invalid-users": "",
+        "dynamic": "false",
+        "default": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureNum",
+        "range": "64512-64520",
+        "disabled": "true",
+        "comment": "auditCaptureNum"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureNum",
+        "range": "64512-64520",
+        "disabled": "true",
+        "comment": "auditCaptureNum"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/filter/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureFilter",
+        "rule": "accept",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFilter"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/filter/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureFilter",
+        "rule": "accept",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFilter"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/filter/select-rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureSelect",
+        "do-take": "1",
+        "disabled": "true",
+        "comment": "auditCaptureSelect"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/filter/select-rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "auditCaptureSelect",
+        "do-take": "1",
+        "disabled": "true",
+        "comment": "auditCaptureSelect"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureIsisParent",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureIsis",
+        "afi": "ip",
+        "system-id": "0000.0000.0002",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsis"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureIsisParent",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureIsis",
+        "afi": "ip",
+        "system-id": "0000.0000.0002",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsis"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/isis/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "auditCaptureIsisParent",
+        "interfaces": "ether2",
+        "levels": "l1",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsisTemplate",
+        ".about": "instance is no active"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/routing/isis/interface-template/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "auditCaptureIsisParent",
+        "interfaces": "ether2",
+        "levels": "l1",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureIsisTemplate",
+        ".about": "instance is no active"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/tool/graphing/queue/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "simple-queue": "auditCaptureQueue",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "allow-target": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/tool/graphing/queue/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "simple-queue": "auditCaptureQueue",
+        "allow-address": "192.0.2.0/24",
+        "store-on-disk": "false",
+        "allow-target": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/user/group/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "read",
+        "policy": "local,telnet,ssh,reboot,read,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!write,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*2",
+        "name": "write",
+        "policy": "local,telnet,ssh,reboot,read,write,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*3",
+        "name": "full",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "skin": "default"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureGroup",
+        "policy": "read,test,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!winbox,!password,!web,!sniff,!sensitive,!romon,!rest-api",
+        "skin": "default"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/user/group/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "read",
+        "policy": "local,telnet,ssh,reboot,read,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!write,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*2",
+        "name": "write",
+        "policy": "local,telnet,ssh,reboot,read,write,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!policy",
+        "skin": "default"
+      },
+      {
+        ".id": "*3",
+        "name": "full",
+        "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+        "skin": "default"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureGroup",
+        "policy": "!local,!telnet,!ssh,!ftp,!reboot,!read,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!api,!romon,!rest-api",
+        "skin": "default"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/user/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "admin",
+        "group": "full",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "",
+        "expired": "true",
+        "disabled": "false",
+        "comment": "system default user"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureUser",
+        "group": "read",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "192.0.2.0/24",
+        "expired": "false",
+        "disabled": "true",
+        "comment": "auditCaptureUser"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/user/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "admin",
+        "group": "full",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "",
+        "expired": "true",
+        "disabled": "false",
+        "comment": "system default user"
+      },
+      {
+        ".id": "*2",
+        "name": "auditCaptureUser",
+        "group": "read",
+        "inactivity-timeout": "10m",
+        "inactivity-policy": "none",
+        "address": "192.0.2.0/24",
+        "expired": "false",
+        "disabled": "true",
+        "comment": "auditCaptureUser"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

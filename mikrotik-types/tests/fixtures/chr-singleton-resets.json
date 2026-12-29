@@ -1,0 +1,158 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/identity/print",
+    "case": "configured",
+    "rows": [
+      {
+        "name": "audit-reset-identity"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/identity/print",
+    "case": "default",
+    "rows": [
+      {
+        "name": "CHR"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/dns/print",
+    "case": "configured",
+    "rows": [
+      {
+        "address-list-extra-time": "0s",
+        "allow-remote-requests": "false",
+        "cache-max-ttl": "1w",
+        "cache-size": "2048",
+        "cache-used": "46",
+        "doh-max-concurrent-queries": "50",
+        "doh-max-server-connections": "5",
+        "doh-timeout": "5s",
+        "dynamic-servers": "10.64.1.3",
+        "max-concurrent-queries": "123",
+        "max-concurrent-tcp-sessions": "20",
+        "max-udp-packet-size": "4096",
+        "query-server-timeout": "2s",
+        "query-total-timeout": "10s",
+        "verify-doh-cert": "false",
+        "vrf": "main"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/dns/print",
+    "case": "default",
+    "rows": [
+      {
+        "address-list-extra-time": "0s",
+        "allow-remote-requests": "false",
+        "cache-max-ttl": "1w",
+        "cache-size": "2048",
+        "cache-used": "46",
+        "doh-max-concurrent-queries": "50",
+        "doh-max-server-connections": "5",
+        "doh-timeout": "5s",
+        "dynamic-servers": "10.64.1.3",
+        "max-concurrent-queries": "100",
+        "max-concurrent-tcp-sessions": "20",
+        "max-udp-packet-size": "4096",
+        "query-server-timeout": "2s",
+        "query-total-timeout": "10s",
+        "verify-doh-cert": "false",
+        "vrf": "main"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/proxy/print",
+    "case": "configured",
+    "rows": [
+      {
+        "always-from-cache": "false",
+        "anonymous": "false",
+        "cache-administrator": "webmaster",
+        "cache-hit-dscp": "4",
+        "cache-on-disk": "false",
+        "cache-path": "web-proxy",
+        "enabled": "false",
+        "max-cache-object-size": "2048",
+        "max-cache-size": "unlimited",
+        "max-client-connections": "17",
+        "max-fresh-time": "3d",
+        "max-server-connections": "600",
+        "parent-proxy": "::",
+        "parent-proxy-port": "0",
+        "port": "8080",
+        "serialize-connections": "false",
+        "src-address": "::"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/proxy/print",
+    "case": "default",
+    "rows": [
+      {
+        "always-from-cache": "false",
+        "anonymous": "false",
+        "cache-administrator": "webmaster",
+        "cache-hit-dscp": "4",
+        "cache-on-disk": "false",
+        "cache-path": "web-proxy",
+        "enabled": "false",
+        "max-cache-object-size": "2048",
+        "max-cache-size": "unlimited",
+        "max-client-connections": "600",
+        "max-fresh-time": "3d",
+        "max-server-connections": "600",
+        "parent-proxy": "::",
+        "parent-proxy-port": "0",
+        "port": "8080",
+        "serialize-connections": "false",
+        "src-address": "::"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/note/print",
+    "case": "configured",
+    "rows": [
+      {
+        "note": "audit-reset-note",
+        "show-at-cli-login": "false",
+        "show-at-login": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/system/note/print",
+    "case": "default",
+    "rows": [
+      {
+        "show-at-cli-login": "false",
+        "show-at-login": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/system/note/print",
+    "case": "configured",
+    "rows": [
+      {
+        "note": "audit-reset-note",
+        "show-at-login": "true"
+      }
+    ]
+  }
+]

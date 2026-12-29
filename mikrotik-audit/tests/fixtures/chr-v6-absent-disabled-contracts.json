@@ -1,0 +1,209 @@
+[
+  {
+    "version": "6.49.22",
+    "command": "/caps-man/actual-interface-configuration/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/caps-man/interface/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/bridge/port-controller/port/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/dot1x/client/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/vpls/bgp-vpls/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/vpls/cisco-bgp-vpls/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/wireless/access-list/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/wireless/channels/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/wireless/connect-list/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/wireless/nstreme-dual/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/wireless/wds/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/ospf/virtual-link/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/ups/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/sigwatch/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-generator/port/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/traffic-generator/stream/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/ros/address/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/ros/arp/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/ros/interface/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/ros/lease/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/ros/queue/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/dude/ros/route/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/wireless/get",
+    "property": "disabled",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    }
+  }
+]

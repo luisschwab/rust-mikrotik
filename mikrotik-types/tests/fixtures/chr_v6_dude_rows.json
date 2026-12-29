@@ -1,0 +1,224 @@
+{
+  "/dude/device-type/print": [
+    {
+      ".id": "*27CF",
+      ".nextid": "*27D0",
+      "name": "MikroTik Device"
+    },
+    {
+      ".id": "*27D0",
+      ".nextid": "*27D1",
+      "name": "Bridge"
+    },
+    {
+      ".id": "*27D1",
+      ".nextid": "*27D2",
+      "name": "Router"
+    },
+    {
+      ".id": "*27D2",
+      ".nextid": "*27D3",
+      "name": "Switch"
+    },
+    {
+      ".id": "*27D3",
+      ".nextid": "*27D4",
+      "name": "RouterOS"
+    },
+    {
+      ".id": "*27D4",
+      ".nextid": "*27D5",
+      "name": "Windows Computer"
+    },
+    {
+      ".id": "*27D5",
+      ".nextid": "*27D6",
+      "name": "HP Jet Direct"
+    },
+    {
+      ".id": "*27D6",
+      ".nextid": "*27D7",
+      "name": "FTP Server"
+    },
+    {
+      ".id": "*27D7",
+      ".nextid": "*27D8",
+      "name": "Mail Server"
+    },
+    {
+      ".id": "*27D8",
+      ".nextid": "*27D9",
+      "name": "Web Server"
+    },
+    {
+      ".id": "*27D9",
+      ".nextid": "*27DA",
+      "name": "DNS Server"
+    },
+    {
+      ".id": "*27DA",
+      ".nextid": "*27DB",
+      "name": "POP3 Server"
+    },
+    {
+      ".id": "*27DB",
+      ".nextid": "*27DC",
+      "name": "IMAP4 Server"
+    },
+    {
+      ".id": "*27DC",
+      ".nextid": "*27DD",
+      "name": "News Server"
+    },
+    {
+      ".id": "*27DD",
+      ".nextid": "*27DE",
+      "name": "Time Server"
+    },
+    {
+      ".id": "*27DE",
+      ".nextid": "*27DF",
+      "name": "Printer"
+    },
+    {
+      ".id": "*27DF",
+      ".nextid": "*FFFFFFFF",
+      "name": "Some Device"
+    }
+  ],
+  "/dude/notification/print": [
+    {
+      ".id": "*27E8",
+      "name": "popup"
+    },
+    {
+      ".id": "*27E9",
+      "name": "flash"
+    },
+    {
+      ".id": "*27EA",
+      "name": "beep"
+    },
+    {
+      ".id": "*27EB",
+      "name": "log to events"
+    },
+    {
+      ".id": "*27EC",
+      "name": "log to syslog"
+    }
+  ],
+  "/dude/probe/print": [
+    {
+      ".id": "*27AF",
+      "name": "ping"
+    },
+    {
+      ".id": "*27B0",
+      "name": "rnd 50:50"
+    },
+    {
+      ".id": "*27B1",
+      "name": "tcp echo"
+    },
+    {
+      ".id": "*27B2",
+      "name": "ftp"
+    },
+    {
+      ".id": "*27B3",
+      "name": "ssh"
+    },
+    {
+      ".id": "*27B4",
+      "name": "telnet"
+    },
+    {
+      ".id": "*27B5",
+      "name": "smtp"
+    },
+    {
+      ".id": "*27B6",
+      "name": "time"
+    },
+    {
+      ".id": "*27B7",
+      "name": "gopher"
+    },
+    {
+      ".id": "*27B8",
+      "name": "http"
+    },
+    {
+      ".id": "*27B9",
+      "name": "pop3"
+    },
+    {
+      ".id": "*27BA",
+      "name": "nntp"
+    },
+    {
+      ".id": "*27BB",
+      "name": "imap4"
+    },
+    {
+      ".id": "*27BC",
+      "name": "printer"
+    },
+    {
+      ".id": "*27BD",
+      "name": "routeros management"
+    },
+    {
+      ".id": "*27BE",
+      "name": "dns"
+    },
+    {
+      ".id": "*27BF",
+      "name": "mikrotik"
+    },
+    {
+      ".id": "*27C1",
+      "name": "windows"
+    },
+    {
+      ".id": "*27C3",
+      "name": "hp jetdirect"
+    },
+    {
+      ".id": "*27C5",
+      "name": "switch"
+    },
+    {
+      ".id": "*27C7",
+      "name": "router"
+    },
+    {
+      ".id": "*27C9",
+      "name": "radius"
+    },
+    {
+      ".id": "*27CA",
+      "name": "netbios"
+    },
+    {
+      ".id": "*27CB",
+      "name": "cpu"
+    },
+    {
+      ".id": "*27CC",
+      "name": "memory"
+    },
+    {
+      ".id": "*27CD",
+      "name": "virtual memory"
+    },
+    {
+      ".id": "*27CE",
+      "name": "disk"
+    }
+  ],
+  "/dude/settings/print": [
+    {}
+  ]
+}

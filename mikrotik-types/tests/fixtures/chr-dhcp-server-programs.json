@@ -1,0 +1,74 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "row": {
+      ".id": "*1",
+      "name": "auditCaptureDhcp",
+      "interface": "ether2",
+      "lease-time": "30m",
+      "address-pool": "auditCaptureDhcpPool",
+      "dynamic-lease-identifiers": "client-mac,client-id",
+      "add-dns-entries-suffix": "lan",
+      "use-radius": "no",
+      "use-reconfigure": "false",
+      "lease-script": "",
+      "address-lists": "",
+      "support-broadband-tr101": "false",
+      "dynamic": "false",
+      "invalid": "false",
+      "disabled": "true"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "row": {
+      ".id": "*1",
+      "name": "auditCaptureDhcp",
+      "interface": "ether2",
+      "lease-time": "30m",
+      "address-pool": "auditCaptureDhcpPool",
+      "dynamic-lease-identifiers": "client-mac,client-id",
+      "add-dns-entries-suffix": "lan",
+      "use-radius": "no",
+      "use-reconfigure": "false",
+      "lease-script": ":put \"owned-dhcp-lease-fixture\"",
+      "address-lists": "auditCaptureBound,auditCapturePeer",
+      "support-broadband-tr101": "false",
+      "dynamic": "false",
+      "invalid": "false",
+      "disabled": "true"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "row": {
+      ".id": "*1",
+      "name": "auditCaptureDhcp",
+      "interface": "ether2",
+      "lease-time": "10m",
+      "address-pool": "auditCaptureDhcpPool",
+      "authoritative": "yes",
+      "use-radius": "no",
+      "lease-script": "",
+      "dynamic": "false",
+      "invalid": "false",
+      "disabled": "true"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "row": {
+      ".id": "*1",
+      "name": "auditCaptureDhcp",
+      "interface": "ether2",
+      "lease-time": "10m",
+      "address-pool": "auditCaptureDhcpPool",
+      "authoritative": "yes",
+      "use-radius": "no",
+      "lease-script": ":put \"owned-dhcp-lease-fixture\"",
+      "dynamic": "false",
+      "invalid": "false",
+      "disabled": "true"
+    }
+  }
+]

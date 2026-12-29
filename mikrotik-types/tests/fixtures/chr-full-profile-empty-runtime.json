@@ -1,0 +1,66 @@
+[
+  {
+    "command": "/interface/bridge/mdb/print",
+    "row": {
+      ".id": "*8",
+      "bridge": "audit-bridge",
+      "comment": "audit-static-mdb",
+      "disabled": "true",
+      "dynamic": "false",
+      "group": "239.1.1.1",
+      "interface": "audit-eoip",
+      "invalid": "true",
+      "on-interface": "",
+      "vid": "4090"
+    }
+  },
+  {
+    "command": "/ipv6/dhcp-client/print",
+    "row": {
+      ".id": "*2",
+      "accept-prefix-without-address": "true",
+      "add-default-route": "false",
+      "allow-reconfigure": "false",
+      "check-gateway": "none",
+      "comment": "audit-dhcp6-branch",
+      "default-route-tables": "default",
+      "dhcp-options": "",
+      "dhcp-server-v6": "::",
+      "disabled": "true",
+      "duid": "0x",
+      "interface": "audit-bridge",
+      "pool-name": "audit-dhcp6-branch",
+      "prefix-address-lists": "",
+      "prefix-hint": "::/0",
+      "rapid-commit": "false",
+      "request": "prefix",
+      "status": "stopped",
+      "use-interface-duid": "true",
+      "use-peer-dns": "true",
+      "validate-server-duid": "true"
+    }
+  },
+  {
+    "command": "/routing/nexthop/print",
+    "row": {
+      ".id": "*202823C0",
+      "address": "192.0.2.2",
+      "afi": "ip",
+      "bgp-vpn": "false",
+      "check-gateway": "ping",
+      "gw-check-ok": "false",
+      "immediate-gw.address": "",
+      "immediate-gw.blackhole": "",
+      "immediate-gw.flap-count": "",
+      "immediate-gw.interface-idx": "",
+      "immediate-gw.mpls-label": "",
+      "immediate-gw.mpls-peer-id": "",
+      "immediate-gw.weight": "",
+      "interface-ok": "true",
+      "reachable": "false",
+      "scope": "30",
+      "target-scope": "10",
+      "unresolved": "false"
+    }
+  }
+]

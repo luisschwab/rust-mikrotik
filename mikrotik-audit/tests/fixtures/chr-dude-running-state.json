@@ -1,0 +1,10 @@
+{
+  "router_os_version": "6.49.20",
+  "rows": [
+    {
+      "enabled": "true",
+      "data-directory": "dude",
+      "status": "running"
+    }
+  ]
+}

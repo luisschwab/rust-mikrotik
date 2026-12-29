@@ -1,0 +1,46 @@
+[
+  {
+    "command": "/tool/traffic-generator/raw-packet-template/print",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        ".id": "*1",
+        "compute-checksum-from-offset": "no-checksum",
+        "data": "uninitialized",
+        "data-byte": "0",
+        "dynamic": "true",
+        "header": "52550a400102 025200000000 0800 4500000000000000402f0000 c0000201 c0000202 4500000000000000402f0000 c6336401 c6336402 1388 1389 00000000",
+        "header-length": "62",
+        "ip-header-offset": "14,34",
+        "name": "audit-nested",
+        "port": "audit-tg-port",
+        "random-ranges": "54:16:5000-5003,56:16:5001-5010",
+        "special-footer": "true",
+        "udp-compute-checksum": "false",
+        "udp-header-offset": "54"
+      }
+    ]
+  },
+  {
+    "command": "/tool/traffic-generator/raw-packet-template/print",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        ".id": "*1",
+        "compute-checksum-from-offset": "no-checksum",
+        "data": "uninitialized",
+        "data-byte": "0",
+        "dynamic": "true",
+        "header": "52550a400202 025200010000 0800 4500000000000000402f0000 c0000201 c0000202 4500000000000000402f0000 c6336401 c6336402 1388 1389 00000000",
+        "header-length": "62",
+        "ip-header-offset": "14,34",
+        "name": "audit-nested",
+        "port": "audit-tg-port",
+        "random-ranges": "54:16:5000-5003,56:16:5001-5010",
+        "special-footer": "true",
+        "udp-compute-checksum": "false",
+        "udp-header-offset": "54"
+      }
+    ]
+  }
+]

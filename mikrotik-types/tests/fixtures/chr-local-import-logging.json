@@ -1,0 +1,513 @@
+[
+  {
+    "command": "/log/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "time": "2026-10-07 07:48:06",
+        "topics": "system,error,critical",
+        "message": "router was rebooted without proper shutdown",
+        "extra-info": ""
+      },
+      {
+        ".id": "*1",
+        "time": "2026-10-07 07:48:06",
+        "topics": "interface,info",
+        "message": "lo link up",
+        "extra-info": ""
+      },
+      {
+        ".id": "*2",
+        "time": "2026-10-07 07:48:16",
+        "topics": "dhcp,info",
+        "message": "client1 on ether1 got IP address 10.64.1.100",
+        "extra-info": ""
+      },
+      {
+        ".id": "*3",
+        "time": "2026-10-07 07:48:20",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api",
+        "extra-info": "app=api duser=admin outcome=success src=10.64.1.2 "
+      },
+      {
+        ".id": "*4",
+        "time": "2026-10-07 07:48:20",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api",
+        "extra-info": "app=api duser=admin outcome=success src=10.64.1.2 "
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/log/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "time": "2026-10-07 07:48:06",
+        "topics": "system,error,critical",
+        "message": "router was rebooted without proper shutdown",
+        "extra-info": ""
+      },
+      {
+        ".id": "*1",
+        "time": "2026-10-07 07:48:06",
+        "topics": "interface,info",
+        "message": "lo link up",
+        "extra-info": ""
+      },
+      {
+        ".id": "*2",
+        "time": "2026-10-07 07:48:16",
+        "topics": "dhcp,info",
+        "message": "client1 on ether1 got IP address 10.64.1.100",
+        "extra-info": ""
+      },
+      {
+        ".id": "*3",
+        "time": "2026-10-07 07:48:20",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api",
+        "extra-info": "app=api duser=admin outcome=success src=10.64.1.2 "
+      },
+      {
+        ".id": "*4",
+        "time": "2026-10-07 07:48:20",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api",
+        "extra-info": "app=api duser=admin outcome=success src=10.64.1.2 "
+      },
+      {
+        ".id": "*5",
+        "time": "2026-10-07 07:48:20",
+        "topics": "script,info",
+        "message": "audit-log-first-info",
+        "extra-info": ""
+      },
+      {
+        ".id": "*6",
+        "time": "2026-10-07 07:48:20",
+        "topics": "script,info",
+        "message": "audit-log-second-info",
+        "extra-info": ""
+      },
+      {
+        ".id": "*7",
+        "time": "2026-10-07 07:48:20",
+        "topics": "script,warning",
+        "message": "audit-log-first-warning",
+        "extra-info": ""
+      },
+      {
+        ".id": "*8",
+        "time": "2026-10-07 07:48:20",
+        "topics": "script,warning",
+        "message": "audit-log-second-warning",
+        "extra-info": ""
+      },
+      {
+        ".id": "*9",
+        "time": "2026-10-07 07:48:20",
+        "topics": "script,error",
+        "message": "audit-log-first-error",
+        "extra-info": ""
+      },
+      {
+        ".id": "*A",
+        "time": "2026-10-07 07:48:20",
+        "topics": "script,error",
+        "message": "audit-log-second-error",
+        "extra-info": ""
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/import",
+    "rows": [],
+    "completion": {
+      "ret": "true"
+    },
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/bridge/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "name": "audit-import-first",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "1A:11:F9:11:1E:6A",
+        "protocol-mode": "rstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "vlan-filtering": "false",
+        "dhcp-snooping": "false",
+        "dhcpv6-snooping": "false",
+        "ra-guard": "false",
+        "port-cost-mode": "long",
+        "max-learned-entries": "auto",
+        "mlag-peer-port": "none",
+        "mlag-priority": "128",
+        "mlag-heartbeat": "5s",
+        "managed": "false",
+        "dynamic": "false",
+        "running": "true",
+        "disabled": "false",
+        "comment": "audit-first"
+      },
+      {
+        ".id": "*5",
+        "name": "audit-import-peer",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "F2:7A:A3:C3:26:B8",
+        "protocol-mode": "rstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "vlan-filtering": "false",
+        "dhcp-snooping": "false",
+        "dhcpv6-snooping": "false",
+        "ra-guard": "false",
+        "port-cost-mode": "long",
+        "max-learned-entries": "auto",
+        "mlag-peer-port": "none",
+        "mlag-priority": "128",
+        "mlag-heartbeat": "5s",
+        "managed": "false",
+        "dynamic": "false",
+        "running": "true",
+        "disabled": "false",
+        "comment": "audit-peer"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/interface/bridge/print",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  },
+  {
+    "command": "/log/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "time": "07:48:09",
+        "topics": "system,info",
+        "message": "router rebooted"
+      },
+      {
+        ".id": "*1",
+        "time": "07:48:09",
+        "topics": "interface,info",
+        "message": "ether1 link up"
+      },
+      {
+        ".id": "*2",
+        "time": "07:48:09",
+        "topics": "interface,info",
+        "message": "ether2 link up"
+      },
+      {
+        ".id": "*3",
+        "time": "07:48:15",
+        "topics": "dhcp,info",
+        "message": "dhcp-client on ether1 got IP address 10.64.1.100"
+      },
+      {
+        ".id": "*4",
+        "time": "07:48:22",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api"
+      },
+      {
+        ".id": "*5",
+        "time": "07:48:22",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/log/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "time": "07:48:09",
+        "topics": "system,info",
+        "message": "router rebooted"
+      },
+      {
+        ".id": "*1",
+        "time": "07:48:09",
+        "topics": "interface,info",
+        "message": "ether1 link up"
+      },
+      {
+        ".id": "*2",
+        "time": "07:48:09",
+        "topics": "interface,info",
+        "message": "ether2 link up"
+      },
+      {
+        ".id": "*3",
+        "time": "07:48:15",
+        "topics": "dhcp,info",
+        "message": "dhcp-client on ether1 got IP address 10.64.1.100"
+      },
+      {
+        ".id": "*4",
+        "time": "07:48:22",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api"
+      },
+      {
+        ".id": "*5",
+        "time": "07:48:22",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api"
+      },
+      {
+        ".id": "*6",
+        "time": "07:48:22",
+        "topics": "script,info",
+        "message": "audit-log-first-info"
+      },
+      {
+        ".id": "*7",
+        "time": "07:48:22",
+        "topics": "script,info",
+        "message": "audit-log-second-info"
+      },
+      {
+        ".id": "*8",
+        "time": "07:48:22",
+        "topics": "script,warning",
+        "message": "audit-log-first-warning"
+      },
+      {
+        ".id": "*9",
+        "time": "07:48:22",
+        "topics": "script,warning",
+        "message": "audit-log-second-warning"
+      },
+      {
+        ".id": "*A",
+        "time": "07:48:22",
+        "topics": "script,error",
+        "message": "audit-log-first-error"
+      },
+      {
+        ".id": "*B",
+        "time": "07:48:22",
+        "topics": "script,error",
+        "message": "audit-log-second-error"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/import",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/bridge/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "name": "audit-import-first",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "72:BC:49:2E:F7:B5",
+        "protocol-mode": "rstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "vlan-filtering": "false",
+        "dhcp-snooping": "false",
+        "running": "true",
+        "disabled": "false",
+        "comment": "audit-first"
+      },
+      {
+        ".id": "*4",
+        "name": "audit-import-peer",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "AE:96:CD:FA:5D:35",
+        "protocol-mode": "rstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "vlan-filtering": "false",
+        "dhcp-snooping": "false",
+        "running": "true",
+        "disabled": "false",
+        "comment": "audit-peer"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/interface/bridge/print",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "version": "6.49.22"
+  },
+  {
+    "command": "/log/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "time": "2026-10-07 07:50:22",
+        "topics": "system,error,critical",
+        "message": "router was rebooted without proper shutdown",
+        "extra-info": ""
+      },
+      {
+        ".id": "*1",
+        "time": "2026-10-07 07:50:23",
+        "topics": "interface,info",
+        "message": "lo link up",
+        "extra-info": ""
+      },
+      {
+        ".id": "*2",
+        "time": "2026-10-07 07:50:34",
+        "topics": "dhcp,info",
+        "message": "client1 on ether1 got IP address 10.64.1.100",
+        "extra-info": ""
+      },
+      {
+        ".id": "*3",
+        "time": "2026-10-07 07:50:37",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api",
+        "extra-info": "app=api duser=admin outcome=success src=10.64.1.2 "
+      },
+      {
+        ".id": "*4",
+        "time": "2026-10-07 07:50:37",
+        "topics": "system,info,account",
+        "message": "user admin logged in from 10.64.1.2 via api",
+        "extra-info": "app=api duser=admin outcome=success src=10.64.1.2 "
+      },
+      {
+        ".id": "*5",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,info",
+        "message": "audit-log-first-info",
+        "extra-info": ""
+      },
+      {
+        ".id": "*6",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,info",
+        "message": "audit-log-second-info",
+        "extra-info": ""
+      },
+      {
+        ".id": "*7",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,warning",
+        "message": "audit-log-first-warning",
+        "extra-info": ""
+      },
+      {
+        ".id": "*8",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,warning",
+        "message": "audit-log-second-warning",
+        "extra-info": ""
+      },
+      {
+        ".id": "*9",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,error",
+        "message": "audit-log-first-error",
+        "extra-info": ""
+      },
+      {
+        ".id": "*A",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,error",
+        "message": "audit-log-second-error",
+        "extra-info": ""
+      },
+      {
+        ".id": "*B",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,debug",
+        "message": "audit-debug:: audit-log-first-debug",
+        "extra-info": ""
+      },
+      {
+        ".id": "*C",
+        "time": "2026-10-07 07:50:37",
+        "topics": "script,debug",
+        "message": "audit-debug:: audit-log-second-debug",
+        "extra-info": ""
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "version": "7.24.5"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  ".id": "*1",
+  "cpu": "0",
+  "data": "<redacted>",
+  "direction": "tx",
+  "dst-address": "ff02::1:2",
+  "dst-mac": "33:33:00:01:00:02",
+  "fp": "false",
+  "interface": "ether2",
+  "ip-packet-size": "52",
+  "ip-protocol": "udp",
+  "num": "1",
+  "protocol": "ipv6",
+  "size": "106",
+  "src-address": "fe80::52:ff:fe00:2",
+  "src-mac": "02:52:00:00:00:02",
+  "time": "0.237",
+  "ttl": "1"
+}

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Property-based tests for `mikrotik-proto2`.
 //!
 //! These tests use proptest to verify invariants with randomized inputs:
@@ -7,6 +9,9 @@
 
 #![cfg(feature = "std")]
 
+use mikrotik_proto2::CommandBuilder;
+use mikrotik_proto2::Event;
+use mikrotik_proto2::Tag;
 use mikrotik_proto2::codec;
 use mikrotik_proto2::codec::Decode;
 use mikrotik_proto2::connection::Connection;
@@ -103,20 +108,20 @@ proptest! {
 }
 
 proptest! {
-    /// decode_length never panics on arbitrary bytes.
+    /// `decode_length` never panics on arbitrary bytes.
     /// It may return `Ok(Incomplete)`, `Ok(Complete)`, or `Err`, but never panics.
     #[test]
     fn decode_length_no_panic(data in proptest::collection::vec(any::<u8>(), 0..8)) {
         let _ = codec::decode_length(&data);
     }
 
-    /// decode_sentence never panics on arbitrary bytes.
+    /// `decode_sentence` never panics on arbitrary bytes.
     #[test]
     fn decode_sentence_no_panic(data in proptest::collection::vec(any::<u8>(), 0..4096)) {
         let _ = codec::decode_sentence(&data);
     }
 
-    /// Connection::receive never panics on arbitrary bytes.
+    /// `Connection::receive` never panics on arbitrary bytes.
     /// It may return Err (protocol/decode error) but must not panic.
     #[test]
     fn connection_receive_no_panic(data in proptest::collection::vec(any::<u8>(), 0..8192)) {
@@ -127,7 +132,7 @@ proptest! {
         while conn.poll_event().is_some() {}
     }
 
-    /// Connection::receive with chunked arbitrary data never panics.
+    /// `Connection::receive` with chunked arbitrary data never panics.
     /// Feed the same data in random-sized chunks.
     #[test]
     fn connection_receive_chunked_no_panic(
@@ -145,6 +150,54 @@ proptest! {
             while conn.poll_event().is_some() {}
             offset = end;
         }
+        if offset < data.len() {
+            let _ = conn.receive(&data[offset..]);
+            while conn.poll_event().is_some() {}
+        }
+    }
+}
+
+proptest! {
+    /// A valid tagged stream has identical rows and completion when TCP splits
+    /// its bytes at arbitrary boundaries, including inside length prefixes.
+    #[test]
+    fn tagged_reply_stream_survives_arbitrary_chunk_boundaries(
+        value in "[a-zA-Z0-9 ,=é]{1,80}",
+        chunk_sizes in proptest::collection::vec(1..64usize, 1..100),
+    ) {
+        let tag = Tag::new();
+        let mut wire = Vec::new();
+        for words in [
+            vec![b"!re".to_vec(), format!(".tag={tag}").into_bytes(), format!("=name={value}").into_bytes()],
+            vec![b"!done".to_vec(), format!(".tag={tag}").into_bytes()],
+        ] {
+            for word in words {
+                codec::encode_word(&word, &mut wire);
+            }
+            codec::encode_terminator(&mut wire);
+        }
+        let mut connection = Connection::new();
+        connection.send_command(CommandBuilder::with_tag(tag).command("/test/listen").build()).unwrap();
+        let mut offset = 0;
+        for chunk_size in chunk_sizes {
+            if offset >= wire.len() { break; }
+            let end = (offset + chunk_size).min(wire.len());
+            connection.receive(&wire[offset..end]).unwrap();
+            offset = end;
+        }
+        if offset < wire.len() {
+            connection.receive(&wire[offset..]).unwrap();
+        }
+        let first = connection.poll_event().expect("reply event");
+        let Event::Reply { tag: reply_tag, response } = first else {
+            prop_assert!(false, "first event must be the tagged reply");
+            return Ok(());
+        };
+        prop_assert_eq!(reply_tag, tag);
+        prop_assert_eq!(response.attributes.get("name").and_then(Option::as_deref), Some(value.as_str()));
+        prop_assert!(matches!(connection.poll_event(), Some(Event::Done { tag: done_tag, .. }) if done_tag == tag), "done event should retain the tag");
+        prop_assert!(connection.poll_event().is_none());
+        prop_assert_eq!(connection.in_flight_count(), 0);
     }
 }
 

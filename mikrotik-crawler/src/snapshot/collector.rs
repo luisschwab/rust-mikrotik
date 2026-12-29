@@ -1,16 +1,20 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Required and optional `RouterOS` endpoint collection.
 
+use core::future::Future;
 use core::time::Duration;
 
-use mikrotik_client::client::Client;
+use mikrotik_client::Client;
+use mikrotik_client::Error as ClientError;
 use mikrotik_client::commands::PrintCommand;
 use mikrotik_client::commands::interface::Interface;
 use mikrotik_client::commands::ip::Ip;
 use mikrotik_client::commands::routing::Routing;
 use mikrotik_client::commands::system::System;
-use mikrotik_client::error::Error as ClientError;
 use mikrotik_common::debug_with_label;
 use mikrotik_common::warn_with_label;
+use mikrotik_types::api::system::Routerboard;
 use mikrotik_types::device::EndpointError;
 use mikrotik_types::device::EndpointErrorKind;
 use mikrotik_types::device::EndpointSnapshot;
@@ -19,43 +23,42 @@ use tokio::time::timeout;
 
 use crate::error::Error;
 use crate::error::Result;
-use crate::schema_audit::SchemaAuditRecorder;
+
+/// Typed print source for collecting a complete snapshot with a caller-selected decoding policy.
+pub trait SnapshotSource: Sync {
+    /// Read one endpoint using this source's field validation policy.
+    ///
+    /// # Errors
+    /// Returns command, transport or row decoding failures with endpoint context.
+    fn print<T: DeserializeOwned>(
+        &self,
+        command: PrintCommand,
+    ) -> impl Future<Output = core::result::Result<Vec<T>, ClientError>> + Send;
+}
+
+impl SnapshotSource for Client {
+    async fn print<T: DeserializeOwned>(&self, command: PrintCommand) -> core::result::Result<Vec<T>, ClientError> {
+        Self::print(self, command).await
+    }
+}
 
 /// Shared context and failure policy for endpoint print commands.
-pub(crate) struct EndpointCollector<'a> {
+pub(crate) struct EndpointCollector<'a, S> {
     /// Address used to label collection diagnostics.
     target_address: &'a str,
     /// Connected binary API client.
-    client: &'a Client,
+    client: &'a S,
     /// Maximum duration of one print command.
     command_timeout: Duration,
-    /// Optional raw-field recorder used only by explicit schema audits.
-    schema_audit: Option<&'a SchemaAuditRecorder>,
 }
 
-impl<'a> EndpointCollector<'a> {
+impl<'a, S: SnapshotSource> EndpointCollector<'a, S> {
     /// Create a collector for one connected target.
-    pub(crate) const fn new(target_address: &'a str, client: &'a Client, command_timeout: Duration) -> Self {
+    pub(crate) const fn new(target_address: &'a str, client: &'a S, command_timeout: Duration) -> Self {
         Self {
             target_address,
             client,
             command_timeout,
-            schema_audit: None,
-        }
-    }
-
-    /// Create a collector that permits and records unmodelled response fields.
-    pub(crate) const fn new_with_schema_audit(
-        target_address: &'a str,
-        client: &'a Client,
-        command_timeout: Duration,
-        schema_audit: &'a SchemaAuditRecorder,
-    ) -> Self {
-        Self {
-            target_address,
-            client,
-            command_timeout,
-            schema_audit: Some(schema_audit),
         }
     }
 
@@ -65,7 +68,7 @@ impl<'a> EndpointCollector<'a> {
         T: DeserializeOwned,
     {
         debug_with_label!(self.target_address, "running {command}");
-        let rows = match timeout(self.command_timeout, self.print(command)).await {
+        let rows = match timeout(self.command_timeout, self.client.print(command)).await {
             Err(_) => {
                 return Err(Error::CommandTimeout {
                     command: command.to_string(),
@@ -94,6 +97,19 @@ impl<'a> EndpointCollector<'a> {
             })
     }
 
+    /// CHR 7.25 omits the `RouterBOARD` menu. Keep other failures fatal for devices that expose it.
+    pub(super) async fn routerboard(&self) -> Result<EndpointSnapshot<Routerboard>> {
+        let command = PrintCommand::System(System::Routerboard);
+        match self.required_first(command).await {
+            Err(Error::Client(error @ ClientError::UnsupportedCommand { .. })) => Ok(endpoint_failure(
+                command.to_string(),
+                EndpointErrorKind::Unsupported,
+                error.to_string(),
+            )),
+            result => result,
+        }
+    }
+
     /// Collect every row from an optional endpoint, preserving any local failure.
     pub(super) async fn optional_many<T>(&self, command: PrintCommand) -> EndpointSnapshot<Vec<T>>
     where
@@ -101,7 +117,7 @@ impl<'a> EndpointCollector<'a> {
     {
         debug_with_label!(self.target_address, "running {command}");
         let command_name = command.to_string();
-        match timeout(self.command_timeout, self.print(command)).await {
+        match timeout(self.command_timeout, self.client.print(command)).await {
             Ok(Ok(rows)) => EndpointSnapshot::success(rows),
             Err(_) => endpoint_failure(
                 command_name,
@@ -111,7 +127,7 @@ impl<'a> EndpointCollector<'a> {
             Ok(Err(error)) => {
                 let kind = classify_client_error(command, &error);
                 let message = error.trap_message().map_or_else(|| error.to_string(), str::to_owned);
-                warn_with_label!(self.target_address, "recording {command} failure: {message}");
+                log_optional_failure(self.target_address, command, &error, &message);
                 endpoint_failure(command_name, kind, message)
             }
         }
@@ -128,23 +144,14 @@ impl<'a> EndpointCollector<'a> {
             error: result.error,
         }
     }
+}
 
-    /// Run one strict production print or permissive audited print.
-    async fn print<T>(&self, command: PrintCommand) -> core::result::Result<Vec<T>, ClientError>
-    where
-        T: DeserializeOwned,
-    {
-        if let Some(schema_audit) = self.schema_audit {
-            let result = self.client.print_audited(command).await;
-            if let Err(ClientError::Decode(error)) = &result {
-                schema_audit.record_decode_failure(error);
-            }
-            let audited = result?;
-            schema_audit.record(command, &audited);
-            Ok(audited.into_rows())
-        } else {
-            self.client.print(command).await
-        }
+/// Missing optional menus are expected across hardware, packages, and versions.
+fn log_optional_failure(target_address: &str, command: PrintCommand, error: &ClientError, message: &str) {
+    if matches!(error, ClientError::UnsupportedCommand { .. }) {
+        debug_with_label!(target_address, "recording {command} failure: {message}");
+    } else {
+        warn_with_label!(target_address, "recording {command} failure: {message}");
     }
 }
 
@@ -167,7 +174,7 @@ fn classify_client_error(command: PrintCommand, error: &ClientError) -> Endpoint
         ClientError::Transport { .. }
         | ClientError::Connection { .. }
         | ClientError::Login(_)
-        | ClientError::UnsupportedProtocol(_)
+        | ClientError::Tls(_)
         | ClientError::ConnectionClosed { .. }
         | ClientError::Fatal { .. } => EndpointErrorKind::Transport,
     }

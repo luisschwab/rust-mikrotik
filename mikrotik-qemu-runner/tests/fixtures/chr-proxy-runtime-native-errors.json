@@ -1,0 +1,68 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/ip/proxy/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/socks/connections/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/proxy/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/socks/connections/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "error - contact MikroTik support and send a supout file (3)"
+      }
+    ]
+  }
+]

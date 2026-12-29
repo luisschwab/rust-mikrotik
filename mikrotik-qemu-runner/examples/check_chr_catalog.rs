@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Validate the typed CHR catalog against `MikroTik`'s live release metadata and archives.
 
 use mikrotik_qemu_runner::ChrArch;

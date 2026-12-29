@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Typestate-enforced login handshake.
 //!
 //! The MikroTik RouterOS API requires a `/login` command to be sent and
@@ -144,7 +146,7 @@ impl Handshaking {
     pub fn advance(mut self) -> Result<LoginProgress, LoginError> {
         while let Some(event) = self.inner.poll_event() {
             match event {
-                Event::Done { tag } if tag == self.login_tag => {
+                Event::Done { tag, .. } if tag == self.login_tag => {
                     return Ok(LoginProgress::Complete(Authenticated { inner: self.inner }));
                 }
                 Event::Trap { tag, response } if tag == self.login_tag => {
@@ -248,7 +250,7 @@ mod tests {
 
         match hs.advance() {
             Err(LoginError::Authentication(trap)) => {
-                assert_eq!(trap.message, "invalid user name or password");
+                assert_eq!(trap.message.as_deref(), Some("invalid user name or password"));
             }
             other => panic!("expected Authentication error, got {other:?}"),
         }

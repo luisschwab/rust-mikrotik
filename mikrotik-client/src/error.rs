@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Error types returned by the client.
 
 use core::fmt;
@@ -11,6 +13,7 @@ use mikrotik_common::row::Row;
 use mikrotik_proto2::error::ConnectionError;
 use mikrotik_proto2::error::LoginError;
 use mikrotik_proto2::response::TrapCategory;
+use rustls::Error as RustlsError;
 
 /// Result type used by the [`crate::client::Client`].
 pub type Result<T> = core::result::Result<T, Error>;
@@ -41,8 +44,8 @@ pub enum Error {
     },
     /// Error returned by the `RouterOS` login handshake.
     Login(LoginError),
-    /// The configured service protocol is not supported by this client.
-    UnsupportedProtocol(&'static str),
+    /// Server identity validation or the TLS handshake failed.
+    Tls(io::Error),
     /// The transport closed before the current operation completed.
     ConnectionClosed {
         /// Exact command being executed, if the connection closed after login.
@@ -107,6 +110,24 @@ impl DecodeError {
             message,
             row: redact_command_row(command, row),
         }
+    }
+
+    /// A deserializer may quote or escape rejected values in its diagnostic.
+    /// Only retain that diagnostic when the entire row is safe to display.
+    pub(crate) fn deserialization(
+        command: &str,
+        row_index: usize,
+        model: &'static str,
+        source: &dyn fmt::Display,
+        row: &Row,
+    ) -> Self {
+        let mut error = Self::new(command, row_index, model, String::new(), row);
+        error.message = if error.row == *row {
+            source.to_string()
+        } else {
+            "invalid response containing sensitive fields".to_owned()
+        };
+        error
     }
 
     /// Build a decode error for fields not consumed by the response model.
@@ -183,7 +204,7 @@ impl fmt::Display for Error {
             } => write!(f, "RouterOS protocol error while running {command}: {source}"),
             Self::Connection { command: None, source } => write!(f, "RouterOS protocol connection error: {source}"),
             Self::Login(error) => write!(f, "RouterOS login error: {error}"),
-            Self::UnsupportedProtocol(protocol) => write!(f, "unsupported RouterOS protocol: {protocol}"),
+            Self::Tls(source) => write!(f, "RouterOS TLS error: {source}"),
             Self::ConnectionClosed { command: Some(command) } => {
                 write!(f, "RouterOS connection closed while running {command}")
             }
@@ -222,8 +243,8 @@ impl error::Error for Error {
             | Self::PermissionDenied { .. }
             | Self::UnsupportedCommand { .. }
             | Self::Trap { .. }
-            | Self::Fatal { .. }
-            | Self::UnsupportedProtocol(_) => None,
+            | Self::Fatal { .. } => None,
+            Self::Tls(source) => Some(source),
         }
     }
 }
@@ -258,7 +279,7 @@ impl Error {
             | Self::UnsupportedCommand { command, .. }
             | Self::Trap { command, .. }
             | Self::Fatal { command, .. } => Some(command),
-            Self::Timeout { .. } | Self::Login(_) | Self::UnsupportedProtocol(_) | Self::Decode(_) => None,
+            Self::Timeout { .. } | Self::Login(_) | Self::Tls(_) | Self::Decode(_) => None,
         }
     }
 
@@ -273,7 +294,7 @@ impl Error {
             | Self::Timeout { .. }
             | Self::Connection { .. }
             | Self::Login(_)
-            | Self::UnsupportedProtocol(_)
+            | Self::Tls(_)
             | Self::ConnectionClosed { .. }
             | Self::Fatal { .. }
             | Self::Decode(_) => None,
@@ -296,6 +317,18 @@ impl Error {
             Self::Timeout { duration, .. } => Some(*duration),
             _ => None,
         }
+    }
+
+    /// Return whether the peer omitted its certificate or failed certificate verification.
+    #[must_use]
+    pub fn is_certificate_failure(&self) -> bool {
+        let Self::Tls(error) = self else {
+            return false;
+        };
+        matches!(
+            error.get_ref().and_then(|source| source.downcast_ref::<RustlsError>()),
+            Some(RustlsError::InvalidCertificate(_) | RustlsError::NoCertificatesPresented)
+        )
     }
 
     /// Return whether `RouterOS` rejected the login credentials.
@@ -430,7 +463,10 @@ mod tests {
                 Error::Login(LoginError::Fatal("failed".to_owned())),
                 "RouterOS login error: fatal error during login: failed",
             ),
-            (Error::UnsupportedProtocol("ssh"), "unsupported RouterOS protocol: ssh"),
+            (
+                Error::Tls(io::Error::other("handshake")),
+                "RouterOS TLS error: handshake",
+            ),
             (Error::ConnectionClosed { command: None }, "RouterOS connection closed"),
             (
                 Error::ConnectionClosed {
@@ -511,7 +547,7 @@ mod tests {
         let auth = Error::from(LoginError::Authentication(TrapResponse {
             tag: Tag::new(),
             category: None,
-            message: "denied".to_owned(),
+            message: Some("denied".to_owned()),
         }));
         assert!(auth.is_authentication_failure());
 
@@ -552,7 +588,7 @@ mod tests {
         };
         assert_eq!(fatal.command(), Some("/a"));
         assert_eq!(fatal.trap_message(), None);
-        assert_eq!(Error::UnsupportedProtocol("ssh").command(), None);
+        assert_eq!(Error::Tls(io::Error::other("handshake")).command(), None);
     }
 
     #[test]

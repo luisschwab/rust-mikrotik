@@ -52,8 +52,8 @@ workspace = true
 
 [package.metadata.rbmt.lint]
 allowed_duplicates = [
-  "argh_shared",
   "getrandom",
   "syn",
+  "windows-link",
   "windows-sys",
 ]

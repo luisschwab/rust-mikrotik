@@ -1,0 +1,95 @@
+{
+  "router_os_version": "7.24.5",
+  "command": "/console/inspect",
+  "path": "ppp,profile,unset,value-name",
+  "rows": [
+    {
+      "type": "syntax",
+      "symbol": "ValueName",
+      "symbol-type": "definition",
+      "nested": "0",
+      "nonorm": "false",
+      "text": ""
+    },
+    {
+      "type": "syntax",
+      "symbol": "",
+      "symbol-type": "definition",
+      "nested": "1",
+      "nonorm": "false",
+      "text": "bridge | bridge-horizon | bridge-path-cost | bridge-port-priority | bridge-port-trusted | ..."
+    },
+    {
+      "type": "syntax",
+      "symbol": "dns-server",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "DNS server address"
+    },
+    {
+      "type": "syntax",
+      "symbol": "idle-timeout",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "The time limit when the link will be terminated if there is no activity"
+    },
+    {
+      "type": "syntax",
+      "symbol": "incoming-filter",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "Firewall chain name for incoming packets"
+    },
+    {
+      "type": "syntax",
+      "symbol": "local-address",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "Assigns an individual address to the PPP-server"
+    },
+    {
+      "type": "syntax",
+      "symbol": "outgoing-filter",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "Firewall chain name for outgoing packets"
+    },
+    {
+      "type": "syntax",
+      "symbol": "rate-limit",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "Data rate limitations for the client"
+    },
+    {
+      "type": "syntax",
+      "symbol": "remote-address",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "Assigns an individual address to the PPP"
+    },
+    {
+      "type": "syntax",
+      "symbol": "session-timeout",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "The maximum time the connection can stay up"
+    },
+    {
+      "type": "syntax",
+      "symbol": "wins-server",
+      "symbol-type": "explanation",
+      "nested": "2",
+      "nonorm": "false",
+      "text": "Windows Internet Naming Service server"
+    }
+  ]
+}

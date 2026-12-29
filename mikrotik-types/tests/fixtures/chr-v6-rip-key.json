@@ -1,0 +1,12 @@
+[
+  {
+    ".id": "*3",
+    "active": "true",
+    "chain": "audit-rip-probe-3",
+    "from-date": "oct/06/2026",
+    "from-time": "00:00:00",
+    "key-id": "1",
+    "to-date": "oct/07/2026",
+    "to-time": "00:00:00"
+  }
+]

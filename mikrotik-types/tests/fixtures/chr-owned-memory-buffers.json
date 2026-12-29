@@ -1,0 +1,438 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "responses": [
+      {
+        "command": "/system/logging/action/add",
+        "rows": [],
+        "completion": {
+          "ret": "*4"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/add",
+        "rows": [],
+        "completion": {
+          "ret": "*5"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/add",
+        "rows": [],
+        "completion": {
+          "ret": "*5"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/add",
+        "rows": [],
+        "completion": {
+          "ret": "*6"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/print",
+        "rows": [
+          {
+            ".id": "*0",
+            "name": "memory",
+            "target": "memory",
+            "memory-lines": "1000",
+            "memory-stop-on-full": "false",
+            "default": "true",
+            "managed": "false"
+          },
+          {
+            ".id": "*1",
+            "name": "disk",
+            "target": "disk",
+            "disk-file-name": "log",
+            "disk-lines-per-file": "1000",
+            "disk-file-count": "2",
+            "disk-stop-on-full": "false",
+            "default": "true",
+            "managed": "false"
+          },
+          {
+            ".id": "*2",
+            "name": "echo",
+            "target": "echo",
+            "remember": "true",
+            "default": "true",
+            "managed": "false"
+          },
+          {
+            ".id": "*3",
+            "name": "remote",
+            "target": "remote",
+            "remote": "0.0.0.0",
+            "remote-port": "514",
+            "src-address": "0.0.0.0",
+            "remote-log-format": "default",
+            "remote-protocol": "udp",
+            "vrf": "main",
+            "default": "true",
+            "managed": "false"
+          },
+          {
+            ".id": "*4",
+            "name": "auditMemoryfirst",
+            "target": "memory",
+            "memory-lines": "32",
+            "memory-stop-on-full": "false",
+            "default": "false",
+            "managed": "false"
+          },
+          {
+            ".id": "*5",
+            "name": "auditMemorypeer",
+            "target": "memory",
+            "memory-lines": "32",
+            "memory-stop-on-full": "false",
+            "default": "false",
+            "managed": "false"
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/info",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/info",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/print",
+        "rows": [
+          {
+            ".id": "*6",
+            "time": "2026-10-07 08:51:03",
+            "topics": "script,info",
+            "message": "audit-buffer-first",
+            "extra-info": ""
+          },
+          {
+            ".id": "*9",
+            "time": "2026-10-07 08:51:03",
+            "topics": "script,info",
+            "message": "audit-buffer-second",
+            "extra-info": ""
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/print",
+        "rows": [
+          {
+            ".id": "*7",
+            "time": "2026-10-07 08:51:03",
+            "topics": "script,info",
+            "message": "audit-buffer-first",
+            "extra-info": ""
+          },
+          {
+            ".id": "*A",
+            "time": "2026-10-07 08:51:03",
+            "topics": "script,info",
+            "message": "audit-buffer-second",
+            "extra-info": ""
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/clear",
+        "rows": [
+          {}
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/print",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/print",
+        "rows": [
+          {
+            ".id": "*7",
+            "time": "2026-10-07 08:51:03",
+            "topics": "script,info",
+            "message": "audit-buffer-first",
+            "extra-info": ""
+          },
+          {
+            ".id": "*A",
+            "time": "2026-10-07 08:51:03",
+            "topics": "script,info",
+            "message": "audit-buffer-second",
+            "extra-info": ""
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "responses": [
+      {
+        "command": "/system/logging/action/add",
+        "rows": [],
+        "completion": {
+          "ret": "*4"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/add",
+        "rows": [],
+        "completion": {
+          "ret": "*5"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/add",
+        "rows": [],
+        "completion": {
+          "ret": "*5"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/add",
+        "rows": [],
+        "completion": {
+          "ret": "*6"
+        },
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/print",
+        "rows": [
+          {
+            ".id": "*0",
+            "name": "memory",
+            "target": "memory",
+            "memory-lines": "1000",
+            "memory-stop-on-full": "false",
+            "default": "true"
+          },
+          {
+            ".id": "*1",
+            "name": "disk",
+            "target": "disk",
+            "disk-file-name": "log",
+            "disk-lines-per-file": "1000",
+            "disk-file-count": "2",
+            "disk-stop-on-full": "false",
+            "default": "true"
+          },
+          {
+            ".id": "*2",
+            "name": "echo",
+            "target": "echo",
+            "remember": "true",
+            "default": "true"
+          },
+          {
+            ".id": "*3",
+            "name": "remote",
+            "target": "remote",
+            "remote": "0.0.0.0",
+            "remote-port": "514",
+            "src-address": "0.0.0.0",
+            "bsd-syslog": "false",
+            "syslog-time-format": "bsd-syslog",
+            "syslog-facility": "daemon",
+            "syslog-severity": "auto",
+            "default": "true"
+          },
+          {
+            ".id": "*4",
+            "name": "auditMemoryfirst",
+            "target": "memory",
+            "memory-lines": "32",
+            "memory-stop-on-full": "false",
+            "default": "false"
+          },
+          {
+            ".id": "*5",
+            "name": "auditMemorypeer",
+            "target": "memory",
+            "memory-lines": "32",
+            "memory-stop-on-full": "false",
+            "default": "false"
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/info",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/info",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/print",
+        "rows": [
+          {
+            ".id": "*B",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-first"
+          },
+          {
+            ".id": "*F",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-second"
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/print",
+        "rows": [
+          {
+            ".id": "*C",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-first"
+          },
+          {
+            ".id": "*10",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-second"
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/clear",
+        "rows": [],
+        "completion": {},
+        "traps": [
+          {
+            "message": "no such command"
+          }
+        ]
+      },
+      {
+        "command": "/log/print",
+        "rows": [
+          {
+            ".id": "*B",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-first"
+          },
+          {
+            ".id": "*F",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-second"
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/log/print",
+        "rows": [
+          {
+            ".id": "*C",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-first"
+          },
+          {
+            ".id": "*10",
+            "time": "08:51:58",
+            "topics": "script,info",
+            "message": "audit-buffer-second"
+          }
+        ],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      },
+      {
+        "command": "/system/logging/action/remove",
+        "rows": [],
+        "completion": {},
+        "traps": []
+      }
+    ]
+  }
+]

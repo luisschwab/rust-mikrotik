@@ -1,0 +1,46 @@
+[
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "audit-return"
+      }
+    ],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "audit-expected-error"
+      }
+    ],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/return",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "audit-return"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/error",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "audit-expected-error"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "path": "interface,wifi,access-list,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "action | allow-signal-out-of-range | client-isolation | days | interface | ...",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "path": "interface,wifi,provisioning,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "address-ranges | common-name-regexp | identity-regexp | master-configuration | multi-link-mode | ...",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "path": "interface,wifi,security,multi-passphrase,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "expires | isolation | vlan-id",
+        "type": "syntax"
+      }
+    ]
+  }
+]

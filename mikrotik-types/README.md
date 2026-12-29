@@ -20,22 +20,27 @@ variability explicit with optional fields.
 
 ## Layout
 
-Module | Purpose
----|---
-`api` | RouterOS API response rows grouped by menu namespace.
-`primitives` | Reusable RouterOS scalar types such as IDs, byte sizes, durations, IP prefixes, and routing values.
-`target` | Connection target and credential types shared with `mikrotik-client`.
-`device` | Higher-level device snapshot models composed from API rows.
-`topology` | Higher-level topology/domain models.
+| Module       | Purpose                                                                                             |
+| :----------- | :-------------------------------------------------------------------------------------------------- |
+| `api`        | RouterOS API response rows grouped by menu namespace.                                               |
+| `primitives` | Reusable RouterOS scalar types such as IDs, byte sizes, durations, IP prefixes, and routing values. |
+| `target`     | Connection target and credential types shared with `mikrotik-client`.                               |
+| `device`     | Higher-level device snapshot models composed from API rows.                                         |
+| `topology`   | Higher-level topology/domain models.                                                                |
+
+Each module with children keeps its declarations and re-exports in
+`mod.rs`. Leaf files hold the types and implementations. For example,
+`src/api/ip/dhcp/lease.rs` defines `DhcpLease`. Import it through the
+public family path `mikrotik_types::api::ip::DhcpLease`.
 
 Endpoint structs follow the RouterOS menu path in `PascalCase`. For example:
 
-RouterOS command | Rust type
----|---
-`/interface/print` | `api::interface::Interface`
-`/interface/ethernet/switch/port/print` | `api::interface::EthernetSwitchPort`
-`/ip/settings/print` | `api::ip::IpSettings`
-`/routing/stats/origin/print` | `api::routing::RoutingStatsOrigin`
+| RouterOS command                        | Rust type                            |
+| :-------------------------------------- | :----------------------------------- |
+| `/interface/print`                      | `api::interface::Interface`          |
+| `/interface/ethernet/switch/port/print` | `api::interface::EthernetSwitchPort` |
+| `/ip/settings/print`                    | `api::ip::IpSettings`                |
+| `/routing/stats/origin/print`           | `api::routing::RoutingStatsOrigin`   |
 
 ## Usage
 
@@ -56,11 +61,11 @@ With `mikrotik-client`, typed print commands deserialize into these structs:
 
 ```rust,no_run
 # use mikrotik_client::commands;
-# use mikrotik_client::client::AsyncClient;
-# async fn example(client: &AsyncClient) -> mikrotik_client::error::Result<()> {
+# use mikrotik_client::Client;
+# async fn example(client: &Client) -> mikrotik_client::Result<()> {
 let resources = client
     .print::<mikrotik_client::types::api::system::Resource>(
-        commands::PrintCommand::System(commands::System::Resource),
+        commands::PrintCommand::System(commands::system::System::Resource),
     )
     .await?;
 println!("resource rows: {}", resources.len());

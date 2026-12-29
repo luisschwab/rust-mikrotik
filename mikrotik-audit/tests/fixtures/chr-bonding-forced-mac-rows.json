@@ -1,0 +1,58 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bonding/print",
+    "row": {
+      ".id": "*5",
+      "arp": "enabled",
+      "arp-interval": "100ms",
+      "arp-ip-targets": "",
+      "arp-timeout": "auto",
+      "disabled": "true",
+      "down-delay": "0ms",
+      "forced-mac-address": "02:00:00:00:FD:91",
+      "lacp-mode": "active",
+      "lacp-rate": "30secs",
+      "lacp-system-priority": "65535",
+      "link-monitoring": "mii",
+      "mac-address": "02:00:00:00:FD:91",
+      "mii-interval": "100ms",
+      "min-links": "0",
+      "mode": "active-backup",
+      "mtu": "1500",
+      "name": "audit-batch-interface-bonding-0",
+      "primary": "none",
+      "running": "false",
+      "slaves": "ether2",
+      "transmit-hash-policy": "layer-2",
+      "up-delay": "0ms"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bonding/print",
+    "row": {
+      ".id": "*4",
+      "arp": "enabled",
+      "arp-interval": "100ms",
+      "arp-ip-targets": "",
+      "arp-timeout": "auto",
+      "disabled": "true",
+      "down-delay": "0ms",
+      "forced-mac-address": "02:00:00:00:FD:91",
+      "lacp-rate": "30secs",
+      "link-monitoring": "mii",
+      "mac-address": "02:00:00:00:FD:91",
+      "mii-interval": "100ms",
+      "min-links": "0",
+      "mode": "active-backup",
+      "mtu": "1500",
+      "name": "audit-batch-interface-bonding-0",
+      "primary": "none",
+      "running": "false",
+      "slaves": "ether2",
+      "transmit-hash-policy": "layer-2",
+      "up-delay": "0ms"
+    }
+  }
+]

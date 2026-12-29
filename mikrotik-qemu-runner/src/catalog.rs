@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `RouterOS` CHR version catalog and image URL helpers.
 
 use core::result::Result as CoreResult;
@@ -47,6 +49,22 @@ pub enum RouterOsChannel {
 /// One `RouterOS` version supported by the QEMU runner CHR catalog.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub enum RouterOsVersion {
+    /// `RouterOS` 7.25.3.
+    V7_25_3,
+    /// `RouterOS` 7.25.2.
+    V7_25_2,
+    /// `RouterOS` 7.25.1.
+    V7_25_1,
+    /// `RouterOS` 7.25.
+    V7_25,
+    /// `RouterOS` 7.24.8.
+    V7_24_8,
+    /// `RouterOS` 7.24.7.
+    V7_24_7,
+    /// `RouterOS` 7.24.6.
+    V7_24_6,
+    /// `RouterOS` 7.24.5.
+    V7_24_5,
     /// `RouterOS` 7.24.2.
     #[default]
     V7_24_2,
@@ -54,6 +72,10 @@ pub enum RouterOsVersion {
     V7_24_1,
     /// `RouterOS` 7.24.
     V7_24,
+    /// `RouterOS` 7.23.8.
+    V7_23_8,
+    /// `RouterOS` 7.23.7.
+    V7_23_7,
     /// `RouterOS` 7.23.5.
     V7_23_5,
     /// `RouterOS` 7.23.4.
@@ -80,6 +102,12 @@ pub enum RouterOsVersion {
     V7_20_8,
     /// `RouterOS` 7.20.7.
     V7_20_7,
+    /// `RouterOS` 6.49.24.
+    V6_49_24,
+    /// `RouterOS` 6.49.23.
+    V6_49_23,
+    /// `RouterOS` 6.49.22.
+    V6_49_22,
     /// `RouterOS` 6.49.21.
     V6_49_21,
     /// `RouterOS` 6.49.20.
@@ -104,9 +132,19 @@ impl RouterOsVersion {
     /// Return the `RouterOS` version string as used by `download.mikrotik.com`.
     pub const fn as_str(self) -> &'static str {
         match self {
+            Self::V7_25_3 => "7.25.3",
+            Self::V7_25_2 => "7.25.2",
+            Self::V7_25_1 => "7.25.1",
+            Self::V7_25 => "7.25",
+            Self::V7_24_8 => "7.24.8",
+            Self::V7_24_7 => "7.24.7",
+            Self::V7_24_6 => "7.24.6",
+            Self::V7_24_5 => "7.24.5",
             Self::V7_24_2 => "7.24.2",
             Self::V7_24_1 => "7.24.1",
             Self::V7_24 => "7.24",
+            Self::V7_23_8 => "7.23.8",
+            Self::V7_23_7 => "7.23.7",
             Self::V7_23_5 => "7.23.5",
             Self::V7_23_4 => "7.23.4",
             Self::V7_23_3 => "7.23.3",
@@ -120,6 +158,9 @@ impl RouterOsVersion {
             Self::V7_21_4 => "7.21.4",
             Self::V7_20_8 => "7.20.8",
             Self::V7_20_7 => "7.20.7",
+            Self::V6_49_24 => "6.49.24",
+            Self::V6_49_23 => "6.49.23",
+            Self::V6_49_22 => "6.49.22",
             Self::V6_49_21 => "6.49.21",
             Self::V6_49_20 => "6.49.20",
             Self::V6_49_19 => "6.49.19",
@@ -135,7 +176,12 @@ impl RouterOsVersion {
     /// Return stable and/or long-term channels this version belongs to.
     pub const fn channels(self) -> &'static [RouterOsChannel] {
         match self {
-            Self::V7_24_2
+            Self::V7_25_3
+            | Self::V7_25_2
+            | Self::V7_25_1
+            | Self::V7_25
+            | Self::V7_24_5
+            | Self::V7_24_2
             | Self::V7_24_1
             | Self::V7_24
             | Self::V7_23_3
@@ -145,12 +191,24 @@ impl RouterOsVersion {
             | Self::V7_22_3
             | Self::V7_22_2
             | Self::V7_22_1 => &[RouterOsChannel::Stable],
-            Self::V7_23_5 | Self::V7_23_4 | Self::V7_21_5 | Self::V7_21_4 | Self::V7_20_8 | Self::V7_20_7 => {
-                &[RouterOsChannel::LongTerm]
-            }
-            Self::V6_49_21 | Self::V6_49_20 | Self::V6_49_19 | Self::V6_49_18 => {
-                &[RouterOsChannel::Stable, RouterOsChannel::LongTerm]
-            }
+            Self::V7_24_8
+            | Self::V7_24_7
+            | Self::V7_24_6
+            | Self::V7_23_8
+            | Self::V7_23_7
+            | Self::V7_23_5
+            | Self::V7_23_4
+            | Self::V7_21_5
+            | Self::V7_21_4
+            | Self::V7_20_8
+            | Self::V7_20_7 => &[RouterOsChannel::LongTerm],
+            Self::V6_49_24
+            | Self::V6_49_23
+            | Self::V6_49_22
+            | Self::V6_49_21
+            | Self::V6_49_20
+            | Self::V6_49_19
+            | Self::V6_49_18 => &[RouterOsChannel::Stable, RouterOsChannel::LongTerm],
             Self::V6_49_17 | Self::V6_49_16 | Self::V6_49_15 => &[RouterOsChannel::Stable],
             Self::V6_49_13 | Self::V6_49_10 => &[RouterOsChannel::LongTerm],
         }
@@ -159,9 +217,19 @@ impl RouterOsVersion {
     /// Return CHR image architectures available for this version.
     pub const fn image_arches(self) -> &'static [ChrArch] {
         match self {
-            Self::V7_24_2
+            Self::V7_25_3
+            | Self::V7_25_2
+            | Self::V7_25_1
+            | Self::V7_25
+            | Self::V7_24_8
+            | Self::V7_24_7
+            | Self::V7_24_6
+            | Self::V7_24_5
+            | Self::V7_24_2
             | Self::V7_24_1
             | Self::V7_24
+            | Self::V7_23_8
+            | Self::V7_23_7
             | Self::V7_23_5
             | Self::V7_23_4
             | Self::V7_23_3
@@ -175,7 +243,10 @@ impl RouterOsVersion {
             | Self::V7_21_4
             | Self::V7_20_8
             | Self::V7_20_7 => &[ChrArch::X86_64, ChrArch::Aarch64],
-            Self::V6_49_21
+            Self::V6_49_24
+            | Self::V6_49_23
+            | Self::V6_49_22
+            | Self::V6_49_21
             | Self::V6_49_20
             | Self::V6_49_19
             | Self::V6_49_18
@@ -210,14 +281,24 @@ impl<'de> Deserialize<'de> for RouterOsVersion {
     }
 }
 
-/// Default `RouterOS` version for new [`crate::MikrotikDConf`] values.
+/// Default `RouterOS` version for new [`crate::MikrotikDConfig`] values.
 pub const DEFAULT_ROUTEROS_VERSION: RouterOsVersion = RouterOsVersion::V7_24_2;
 
 /// Stable and long-term CHR versions shown by `MikroTik`'s CHR download page.
 pub const ROUTEROS_VERSIONS: &[RouterOsVersion] = &[
+    RouterOsVersion::V7_25_3,
+    RouterOsVersion::V7_25_2,
+    RouterOsVersion::V7_25_1,
+    RouterOsVersion::V7_25,
+    RouterOsVersion::V7_24_8,
+    RouterOsVersion::V7_24_7,
+    RouterOsVersion::V7_24_6,
+    RouterOsVersion::V7_24_5,
     RouterOsVersion::V7_24_2,
     RouterOsVersion::V7_24_1,
     RouterOsVersion::V7_24,
+    RouterOsVersion::V7_23_8,
+    RouterOsVersion::V7_23_7,
     RouterOsVersion::V7_23_5,
     RouterOsVersion::V7_23_4,
     RouterOsVersion::V7_23_3,
@@ -231,6 +312,9 @@ pub const ROUTEROS_VERSIONS: &[RouterOsVersion] = &[
     RouterOsVersion::V7_21_4,
     RouterOsVersion::V7_20_8,
     RouterOsVersion::V7_20_7,
+    RouterOsVersion::V6_49_24,
+    RouterOsVersion::V6_49_23,
+    RouterOsVersion::V6_49_22,
     RouterOsVersion::V6_49_21,
     RouterOsVersion::V6_49_20,
     RouterOsVersion::V6_49_19,
@@ -269,7 +353,7 @@ mod tests {
     #[test]
     fn catalog_versions_round_trip_and_expose_channels_and_architectures() {
         assert_eq!(RouterOsVersion::default(), DEFAULT_ROUTEROS_VERSION);
-        assert_eq!(ROUTEROS_VERSIONS.len(), 25);
+        assert_eq!(ROUTEROS_VERSIONS.len(), 38);
         for version in ROUTEROS_VERSIONS {
             assert_eq!(version.as_str().parse::<RouterOsVersion>().unwrap(), *version);
             assert!(!version.channels().is_empty());
@@ -281,10 +365,10 @@ mod tests {
             }
         }
 
-        assert_eq!(RouterOsVersion::V7_24_2.channels(), &[RouterOsChannel::Stable]);
-        assert_eq!(RouterOsVersion::V7_23_5.channels(), &[RouterOsChannel::LongTerm]);
+        assert_eq!(RouterOsVersion::V7_25_3.channels(), &[RouterOsChannel::Stable]);
+        assert_eq!(RouterOsVersion::V7_24_8.channels(), &[RouterOsChannel::LongTerm]);
         assert_eq!(
-            RouterOsVersion::V6_49_21.channels(),
+            RouterOsVersion::V6_49_24.channels(),
             &[RouterOsChannel::Stable, RouterOsChannel::LongTerm]
         );
         assert!("1.2.3".parse::<RouterOsVersion>().is_err());
@@ -292,8 +376,8 @@ mod tests {
 
     #[test]
     fn version_deserialization_uses_the_catalog_parser() {
-        let parsed: VersionConfig = toml::from_str("version = \"7.24.2\"").unwrap();
-        assert_eq!(parsed.version, RouterOsVersion::V7_24_2);
+        let parsed: VersionConfig = toml::from_str("version = \"7.24.5\"").unwrap();
+        assert_eq!(parsed.version, RouterOsVersion::V7_24_5);
         assert!(toml::from_str::<VersionConfig>("version = \"1.2.3\"").is_err());
     }
 

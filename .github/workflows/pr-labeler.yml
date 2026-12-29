@@ -32,10 +32,12 @@ jobs:
                         '.github/': 'ci',
                         'justfile': 'ci',
 
+                        'mikrotik-audit/': 'C-audit',
                         'mikrotik-client/': 'C-client',
                         'mikrotik-common/': 'C-common',
                         'mikrotik-crawler/': 'C-crawler',
                         'mikrotik-graphviz/': 'C-graphviz',
+                        'mikrotik-meta/': 'C-meta',
                         'mikrotik-proto2/': 'C-proto2',
                         'mikrotik-qemu-runner/': 'C-qemu',
                         'mikrotik-types/': 'C-types',

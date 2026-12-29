@@ -1,0 +1,146 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/queue/simple/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-empty-wire-queue",
+        "target": "192.0.2.254/32",
+        "parent": "none",
+        "packet-marks": "",
+        "priority": "8/8",
+        "queue": "default-small/default-small",
+        "limit-at": "0/0",
+        "max-limit": "0/0",
+        "burst-limit": "0/0",
+        "burst-threshold": "0/0",
+        "burst-time": "0s/0s",
+        "bucket-size": "0.1/0.1",
+        "bytes": "0/0",
+        "total-bytes": "0",
+        "packets": "0/0",
+        "total-packets": "0",
+        "dropped": "0/0",
+        "total-dropped": "0",
+        "rate": "0/0",
+        "total-rate": "0",
+        "packet-rate": "0/0",
+        "total-packet-rate": "0",
+        "queued-packets": "0/0",
+        "total-queued-packets": "0",
+        "queued-bytes": "0/0",
+        "total-queued-bytes": "0",
+        "invalid": "true",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/queue/simple/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-empty-wire-queue",
+        "target": "192.0.2.254/32",
+        "parent": "none",
+        "packet-marks": "audit-empty-mark",
+        "priority": "8/8",
+        "queue": "default-small/default-small",
+        "limit-at": "0/0",
+        "max-limit": "0/0",
+        "burst-limit": "0/0",
+        "burst-threshold": "0/0",
+        "burst-time": "0s/0s",
+        "bucket-size": "0.1/0.1",
+        "bytes": "0/0",
+        "total-bytes": "0",
+        "packets": "0/0",
+        "total-packets": "0",
+        "dropped": "0/0",
+        "total-dropped": "0",
+        "rate": "0/0",
+        "total-rate": "0",
+        "packet-rate": "0/0",
+        "total-packet-rate": "0",
+        "queued-packets": "0/0",
+        "total-queued-packets": "0",
+        "queued-bytes": "0/0",
+        "total-queued-bytes": "0",
+        "invalid": "true",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "audit-empty-wire-filter",
+        "action": "accept",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/filter/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "audit-empty-wire-filter",
+        "action": "accept",
+        "log": "true",
+        "log-prefix": "audit-empty-log",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/nat/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "audit-empty-wire-nat",
+        "action": "accept",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/nat/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "chain": "audit-empty-wire-nat",
+        "action": "accept",
+        "log": "true",
+        "log-prefix": "audit-empty-log",
+        "bytes": "0",
+        "packets": "0",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true"
+      }
+    ]
+  }
+]

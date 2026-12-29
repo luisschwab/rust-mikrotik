@@ -1,0 +1,266 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "0",
+      "output": "sata1: file-system: ext4"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "0",
+      "output": "sata1: progress: 0%"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "1",
+      "output": "sata1: file-system: ext4"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "1",
+      "output": "sata1: mke2fs -t ext4 -L sata1-fs /dev/sda "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "1",
+      "output": "sata1: mke2fs 1.46.5 (30-Dec-2021)"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "1",
+      "output": "sata1: Discarding device blocks: done                            "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: file-system: ext4"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: mke2fs -t ext4 -L sata1-fs /dev/sda "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: mke2fs 1.46.5 (30-Dec-2021)"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Discarding device blocks: done                            "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Creating filesystem with 65536 1k blocks and 16384 inodes"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Filesystem UUID: 76ca75ab-b45c-4c99-b47e-94f8d9893620"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Superblock backups stored on blocks: "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: 8193, 24577, 40961, 57345"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Allocating group tables: done                            "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Writing inode tables: done                            "
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Creating journal (4096 blocks): done"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: Writing superblocks and filesystem accounting information: done"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/disk/format",
+    "fixture": "/disk/format",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "2",
+      "output": "sata1: format done"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/disk/format-drive",
+    "fixture": "/disk/format-drive",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "0",
+      "formatted": "0"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/disk/format-drive",
+    "fixture": "/disk/format-drive",
+    "model": "mikrotik_types::api::service::disk_format::DiskFormatProgress",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".section": "1",
+      "formatted": "100"
+    }
+  }
+]

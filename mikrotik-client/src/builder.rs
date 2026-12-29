@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Connection configuration for binary `RouterOS` API sessions.
 
 use core::time::Duration;
@@ -6,56 +8,26 @@ use mikrotik_types::target::Credentials;
 use serde::Deserialize;
 use serde::Serialize;
 
+use crate::Result;
+use crate::TlsPolicy;
+use crate::TrustedCas;
+use crate::tls::invalid_ca;
+
 /// Default plaintext `RouterOS` API port.
 pub const API_PORT: u16 = 8728;
 
 /// Default TLS `RouterOS` API port.
 pub const API_SSL_PORT: u16 = 8729;
 
-/// Default SSH service port.
-pub const SSH_PORT: u16 = 22;
-
-/// Default Telnet service port.
-pub const TELNET_PORT: u16 = 23;
-
-/// Default FTP service port.
-pub const FTP_PORT: u16 = 21;
-
-/// Default HTTP service port.
-pub const HTTP_PORT: u16 = 80;
-
-/// Default HTTPS service port.
-pub const HTTPS_PORT: u16 = 443;
-
-/// Default `WinBox` service port.
-pub const WINBOX_PORT: u16 = 8291;
-
-/// Default MAC-Telnet service port.
-pub const MAC_TELNET_PORT: u16 = 20561;
-
 /// `RouterOS` management service protocol.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Protocol {
     /// Plaintext `RouterOS` API service.
-    #[default]
     Api,
     /// TLS `RouterOS` API service.
+    #[default]
     ApiSsl,
-    /// SSH terminal service.
-    Ssh,
-    /// Telnet terminal service.
-    Telnet,
-    /// FTP file service.
-    Ftp,
-    /// Plaintext HTTP web service.
-    Http,
-    /// TLS HTTP web service.
-    Https,
-    /// `WinBox` management service.
-    WinBox,
-    /// Layer-2 MAC-Telnet service.
-    MacTelnet,
 }
 
 impl Protocol {
@@ -64,13 +36,6 @@ impl Protocol {
         match self {
             Self::Api => API_PORT,
             Self::ApiSsl => API_SSL_PORT,
-            Self::Ssh => SSH_PORT,
-            Self::Telnet => TELNET_PORT,
-            Self::Ftp => FTP_PORT,
-            Self::Http => HTTP_PORT,
-            Self::Https => HTTPS_PORT,
-            Self::WinBox => WINBOX_PORT,
-            Self::MacTelnet => MAC_TELNET_PORT,
         }
     }
 }
@@ -79,36 +44,154 @@ impl Protocol {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ClientBuilder {
     /// Device host name or IP address without a port.
-    pub host: String,
+    pub(crate) host: String,
     /// Device service port.
-    pub port: u16,
+    pub(crate) port: u16,
     /// `RouterOS` management service protocol.
-    pub protocol: Protocol,
+    pub(crate) protocol: Protocol,
+    /// Verification policy applied to API-SSL sessions.
+    pub(crate) tls_policy: TlsPolicy,
     /// Credentials used during the `RouterOS` login handshake.
-    pub credentials: Credentials,
+    pub(crate) credentials: Credentials,
     /// Optional human-readable label used in client log events.
-    pub log_label: Option<String>,
+    pub(crate) log_label: Option<String>,
     /// Optional maximum time spent retrying transient connection failures.
-    pub connect_retry_timeout: Option<Duration>,
+    pub(crate) connect_retry_timeout: Option<Duration>,
     /// Optional maximum time spent in one TCP/login attempt.
-    pub connect_attempt_timeout: Option<Duration>,
+    pub(crate) connect_attempt_timeout: Option<Duration>,
     /// Optional maximum delay between transient connection retries.
-    pub connect_retry_max_delay: Option<Duration>,
+    pub(crate) connect_retry_max_delay: Option<Duration>,
 }
 
 impl ClientBuilder {
+    /// Replace the credentials used for login.
+    #[must_use]
+    pub fn with_credentials(mut self, credentials: Credentials) -> Self {
+        self.credentials = credentials;
+        self
+    }
+
+    /// Optional label for connection logs.
+    #[must_use]
+    pub fn log_label(&self) -> Option<&str> {
+        self.log_label.as_deref()
+    }
+
+    /// Configured connect retry timeout override.
+    #[must_use]
+    pub const fn connect_retry_timeout(&self) -> Option<Duration> {
+        self.connect_retry_timeout
+    }
+
+    /// Configured connect attempt timeout override.
+    #[must_use]
+    pub const fn connect_attempt_timeout(&self) -> Option<Duration> {
+        self.connect_attempt_timeout
+    }
+
+    /// Configured connect retry max delay override.
+    #[must_use]
+    pub const fn connect_retry_max_delay(&self) -> Option<Duration> {
+        self.connect_retry_max_delay
+    }
+
     /// Build client configuration using the protocol's default port.
     pub fn new(host: impl Into<String>, protocol: Protocol, credentials: Credentials) -> Self {
         Self {
             host: host.into(),
             port: protocol.default_port(),
             protocol,
+            tls_policy: TlsPolicy::Verify,
             credentials,
             log_label: None,
             connect_retry_timeout: None,
             connect_attempt_timeout: None,
             connect_retry_max_delay: None,
         }
+    }
+
+    /// Target hostname or IP address.
+    #[must_use]
+    pub fn host(&self) -> &str {
+        &self.host
+    }
+
+    /// Selected service port.
+    #[must_use]
+    pub const fn port(&self) -> u16 {
+        self.port
+    }
+
+    /// Selected binary API transport.
+    #[must_use]
+    pub const fn protocol(&self) -> Protocol {
+        self.protocol
+    }
+
+    /// Target login credentials.
+    #[must_use]
+    pub const fn credentials(&self) -> &Credentials {
+        &self.credentials
+    }
+
+    /// Certificate verification policy for API-SSL.
+    #[must_use]
+    pub const fn tls_policy(&self) -> &TlsPolicy {
+        &self.tls_policy
+    }
+
+    /// Replace the entire certificate policy, including any custom CAs. Plaintext API connections ignore this setting.
+    #[must_use]
+    pub fn with_tls_policy(mut self, policy: TlsPolicy) -> Self {
+        self.tls_policy = policy;
+        self
+    }
+
+    /// Add one or more PEM-encoded CA certificates to the current trust store.
+    ///
+    /// Enables verification even if [`TlsPolicy::Insecure`] was previously selected.
+    /// Repeated calls accumulate trust anchors. [`TlsPolicy::VerifyOnly`] stays private to the supplied CAs.
+    /// The server name is still checked.
+    ///
+    /// ```no_run
+    /// # use mikrotik_client::{ClientBuilder, Protocol, types::target::Credentials};
+    /// # fn example(credentials: Credentials) -> mikrotik_client::Result<()> {
+    /// let ca = std::fs::read("router-ca.pem")?;
+    /// let config = ClientBuilder::new("router.example.test", Protocol::ApiSsl, credentials)
+    ///     .with_trusted_ca_pem(&ca)?;
+    /// # Ok(())
+    /// # }
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::Tls`](crate::Error::Tls) for plaintext API, an empty bundle, or an invalid certificate.
+    pub fn with_trusted_ca_pem(self, pem: &[u8]) -> Result<Self> {
+        self.with_trust_anchors(TrustedCas::from_pem(pem)?)
+    }
+
+    /// Add a single DER-encoded CA certificate to the current trust store.
+    ///
+    /// Enables verification and accumulates anchors like [`Self::with_trusted_ca_pem`].
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::Tls`](crate::Error::Tls) for plaintext API or an invalid certificate.
+    pub fn with_trusted_ca_der(self, der: &[u8]) -> Result<Self> {
+        self.with_trust_anchors(TrustedCas::from_der(der)?)
+    }
+
+    /// Adding explicit trust anchors always enables certificate verification.
+    fn with_trust_anchors(mut self, roots: TrustedCas) -> Result<Self> {
+        if self.protocol != Protocol::ApiSsl {
+            return Err(invalid_ca("trusted CAs require API-SSL"));
+        }
+        self.tls_policy = match self.tls_policy {
+            TlsPolicy::VerifyOnly(existing) => TlsPolicy::VerifyOnly(existing.merge(roots)),
+            TlsPolicy::VerifyWith(existing) => TlsPolicy::VerifyWith(existing.merge(roots)),
+            TlsPolicy::Verify | TlsPolicy::Insecure => TlsPolicy::VerifyWith(roots),
+        };
+        Ok(self)
     }
 
     /// Override the service port.
@@ -147,17 +230,17 @@ impl ClientBuilder {
     }
 
     /// Return the maximum time spent retrying transient connection failures.
-    pub(crate) fn connect_retry_timeout(&self, default: Duration) -> Duration {
+    pub(crate) fn connect_retry_timeout_or(&self, default: Duration) -> Duration {
         self.connect_retry_timeout.unwrap_or(default)
     }
 
     /// Return the maximum time spent in one TCP/login attempt.
-    pub(crate) fn connect_attempt_timeout(&self, default: Duration) -> Duration {
+    pub(crate) fn connect_attempt_timeout_or(&self, default: Duration) -> Duration {
         self.connect_attempt_timeout.unwrap_or(default)
     }
 
     /// Return the maximum delay between transient connection retries.
-    pub(crate) fn connect_retry_max_delay(&self, default: Duration) -> Duration {
+    pub(crate) fn connect_retry_max_delay_or(&self, default: Duration) -> Duration {
         self.connect_retry_max_delay.unwrap_or(default)
     }
 
@@ -184,15 +267,12 @@ mod tests {
 
     #[test]
     fn protocol_default_ports_match_routeros_services() {
+        let config = ClientBuilder::new("router.example", Protocol::default(), credentials());
+        assert_eq!(config.protocol(), Protocol::ApiSsl);
+        assert_eq!(config.tls_policy(), &TlsPolicy::Verify);
+        assert!(serde_json::from_str::<Protocol>(r#""ssh""#).is_err());
         assert_eq!(Protocol::Api.default_port(), API_PORT);
         assert_eq!(Protocol::ApiSsl.default_port(), API_SSL_PORT);
-        assert_eq!(Protocol::Ssh.default_port(), SSH_PORT);
-        assert_eq!(Protocol::Telnet.default_port(), TELNET_PORT);
-        assert_eq!(Protocol::Ftp.default_port(), FTP_PORT);
-        assert_eq!(Protocol::Http.default_port(), HTTP_PORT);
-        assert_eq!(Protocol::Https.default_port(), HTTPS_PORT);
-        assert_eq!(Protocol::WinBox.default_port(), WINBOX_PORT);
-        assert_eq!(Protocol::MacTelnet.default_port(), MAC_TELNET_PORT);
     }
 
     #[test]
@@ -217,15 +297,15 @@ mod tests {
 
         assert_eq!(config.log_label.as_deref(), Some("R1"));
         assert_eq!(
-            config.connect_retry_timeout(Duration::from_secs(120)),
+            config.connect_retry_timeout_or(Duration::from_secs(120)),
             Duration::from_secs(300)
         );
         assert_eq!(
-            config.connect_attempt_timeout(Duration::from_secs(5)),
+            config.connect_attempt_timeout_or(Duration::from_secs(5)),
             Duration::from_secs(3)
         );
         assert_eq!(
-            config.connect_retry_max_delay(Duration::from_secs(5)),
+            config.connect_retry_max_delay_or(Duration::from_secs(5)),
             Duration::from_secs(2)
         );
     }

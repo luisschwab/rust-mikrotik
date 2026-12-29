@@ -1,0 +1,375 @@
+[
+  {
+    "command": "/routing/fantasy/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/enable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "false",
+        "disabled": "false",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/disable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "2",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/comment",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureChanged"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/enable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "false",
+        "disabled": "false",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/disable",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "2",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureFantasy"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/comment",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureFantasy",
+        "dst-address": "198.19.30.0",
+        "prefix-length": "24",
+        "gateway": "192.0.2.254",
+        "count": "1",
+        "invalid": "true",
+        "disabled": "true",
+        "comment": "auditCaptureChanged"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/fantasy/add",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/routing/fantasy/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  }
+]

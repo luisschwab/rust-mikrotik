@@ -1,0 +1,15 @@
+{
+  "/ip/route/rule/print": [
+    {".id":"*1","action":"lookup","comment":"audit-rule","disabled":"true","inactive":"false","src-address":"198.18.0.0/16","table":"main"},
+    {".id":"*2","action":"lookup","comment":"audit-rule-second","disabled":"true","inactive":"false","src-address":"198.19.0.0/16","table":"main"}
+  ],
+  "/ip/route/vrf/print": [{".id":"*1","comment":"audit-vrf","disabled":"true","interfaces":"audit-route-bridge","routing-mark":"audit-route-mark"}],
+  "/routing/filter/print": [
+    {".id":"*1","action":"accept","chain":"audit-filter","comment":"audit-filter","disabled":"true","invert-match":"false","prefix":"198.18.0.0/16"},
+    {".id":"*2","action":"accept","chain":"audit-filter","comment":"audit-filter-second","disabled":"true","invert-match":"false","prefix":"198.19.0.0/16"}
+  ],
+  "/routing/prefix-lists/print": [
+    {".id":"*1","action":"accept","chain":"audit-prefix","comment":"audit-prefix","disabled":"true","invert-match":"false","prefix":"198.18.0.0/16","prefix-length":"0-32"},
+    {".id":"*2","action":"accept","chain":"audit-prefix","comment":"audit-prefix-second","disabled":"true","invert-match":"false","prefix":"198.19.0.0/16","prefix-length":"0-32"}
+  ]
+}

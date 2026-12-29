@@ -1,0 +1,83 @@
+[
+  {
+    "router_os_version": "6.49.22",
+    "row": {
+      ".id": "*2",
+      "add-default-route": "no",
+      "address": "198.51.100.20/24",
+      "caps-managers": "198.51.100.4,198.51.100.5",
+      "dhcp-options": "hostname,clientid",
+      "dhcp-server": "192.0.2.2",
+      "disabled": "false",
+      "dynamic": "false",
+      "expires-after": "2m",
+      "gateway": "198.51.100.1",
+      "interface": "ether2",
+      "invalid": "false",
+      "primary-dns": "198.51.100.1",
+      "primary-ntp": "198.51.100.1",
+      "secondary-dns": "198.51.100.2",
+      "secondary-ntp": "198.51.100.2",
+      "status": "bound",
+      "use-peer-dns": "false",
+      "use-peer-ntp": "false"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "row": {
+      ".id": "*2",
+      "add-default-route": "no",
+      "address": "198.51.100.20/24",
+      "allow-reconfigure": "false",
+      "caps-managers": "198.51.100.4,198.51.100.5",
+      "check-gateway": "none",
+      "default-route-tables": "default",
+      "dhcp-options": "hostname,clientid",
+      "dhcp-server": "192.0.2.2",
+      "disabled": "false",
+      "dynamic": "false",
+      "expires-after": "2m",
+      "gateway": "198.51.100.1",
+      "interface": "ether2",
+      "invalid": "false",
+      "primary-dns": "198.51.100.1",
+      "primary-ntp": "198.51.100.1",
+      "secondary-dns": "198.51.100.2",
+      "secondary-ntp": "198.51.100.2",
+      "status": "bound",
+      "use-broadcast": "both",
+      "use-peer-dns": "false",
+      "use-peer-ntp": "false"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "row": {
+      ".id": "*2",
+      "add-default-route": "no",
+      "address": "198.51.100.20/24",
+      "allow-reconfigure": "false",
+      "caps-managers": "198.51.100.4,198.51.100.5",
+      "check-gateway": "none",
+      "default-route-tables": "default",
+      "dhcp-options": "hostname,clientid",
+      "dhcp-server": "192.0.2.2",
+      "disabled": "false",
+      "dynamic": "false",
+      "expires-after": "2m",
+      "gateway": "198.51.100.1",
+      "interface": "ether2",
+      "invalid": "false",
+      "name": "client2",
+      "primary-dns": "198.51.100.1",
+      "primary-ntp": "198.51.100.1",
+      "secondary-dns": "198.51.100.2",
+      "secondary-ntp": "198.51.100.2",
+      "status": "bound",
+      "use-broadcast": "both",
+      "use-peer-dns": "false",
+      "use-peer-ntp": "false"
+    }
+  }
+]

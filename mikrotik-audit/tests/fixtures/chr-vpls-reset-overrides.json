@@ -1,0 +1,609 @@
+[
+  {
+    "command": "/console/inspect",
+    "rows": [
+      {
+        "type": "syntax",
+        "symbol": "Peer",
+        "symbol-type": "explanation",
+        "nested": "0",
+        "nonorm": "false",
+        "text": "Address[@VRF]"
+      },
+      {
+        "type": "syntax",
+        "symbol": "Address",
+        "symbol-type": "definition",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "IPv4 | IPv6"
+      },
+      {
+        "type": "syntax",
+        "symbol": "IPv4",
+        "symbol-type": "explanation",
+        "nested": "2",
+        "nonorm": "false",
+        "text": "IPv4 address"
+      },
+      {
+        "type": "syntax",
+        "symbol": "IPv6",
+        "symbol-type": "explanation",
+        "nested": "2",
+        "nonorm": "false",
+        "text": "IPv6 address"
+      },
+      {
+        "type": "syntax",
+        "symbol": "VRF",
+        "symbol-type": "definition",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/add",
+    "rows": [],
+    "completion": {
+      "ret": "*5"
+    },
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/add",
+    "rows": [],
+    "completion": {
+      "ret": "*6"
+    },
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls0",
+        "mac-address": "02:1C:2C:8A:04:CF",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.20",
+        "vpls-id": "64512:20",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "auditCaptureVpls1",
+        "mac-address": "02:B8:FD:AE:B9:FE",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls0",
+        "mtu": "1400",
+        "mac-address": "02:1C:2C:8A:04:CF",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.20",
+        "vpls-id": "64512:20",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "auditCaptureVpls1",
+        "mac-address": "02:B8:FD:AE:B9:FE",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/get",
+    "rows": [],
+    "completion": {
+      "ret": "1400"
+    },
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls0",
+        "mtu": "1400",
+        "mac-address": "02:1C:2C:8A:04:CF",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.22",
+        "vpls-id": "64512:22",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "auditCaptureVpls1",
+        "mac-address": "02:B8:FD:AE:B9:FE",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/get",
+    "rows": [],
+    "completion": {
+      "ret": "1400"
+    },
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/interface/vpls/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/console/inspect",
+    "rows": [
+      {
+        "type": "syntax",
+        "symbol": "Peer",
+        "symbol-type": "explanation",
+        "nested": "0",
+        "nonorm": "false",
+        "text": "Address[@VRF]"
+      },
+      {
+        "type": "syntax",
+        "symbol": "Address",
+        "symbol-type": "definition",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "IPv4 | IPv6"
+      },
+      {
+        "type": "syntax",
+        "symbol": "IPv4",
+        "symbol-type": "explanation",
+        "nested": "2",
+        "nonorm": "false",
+        "text": "IPv4 address"
+      },
+      {
+        "type": "syntax",
+        "symbol": "IPv6",
+        "symbol-type": "explanation",
+        "nested": "2",
+        "nonorm": "false",
+        "text": "IPv6 address"
+      },
+      {
+        "type": "syntax",
+        "symbol": "VRF",
+        "symbol-type": "definition",
+        "nested": "1",
+        "nonorm": "false",
+        "text": "main"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/add",
+    "rows": [],
+    "completion": {
+      "ret": "*5"
+    },
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/add",
+    "rows": [],
+    "completion": {
+      "ret": "*6"
+    },
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls0",
+        "mac-address": "02:AD:63:CF:7A:D1",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.20",
+        "vpls-id": "64512:20",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "auditCaptureVpls1",
+        "mac-address": "02:F8:CF:B1:61:C2",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls0",
+        "mtu": "1400",
+        "mac-address": "02:AD:63:CF:7A:D1",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.20",
+        "vpls-id": "64512:20",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "auditCaptureVpls1",
+        "mac-address": "02:F8:CF:B1:61:C2",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/get",
+    "rows": [],
+    "completion": {
+      "ret": "1400"
+    },
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls0",
+        "mtu": "1400",
+        "mac-address": "02:AD:63:CF:7A:D1",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.22",
+        "vpls-id": "64512:22",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*6",
+        "name": "auditCaptureVpls1",
+        "mac-address": "02:F8:CF:B1:61:C2",
+        "arp-timeout": "auto",
+        "peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/get",
+    "rows": [],
+    "completion": {
+      "ret": "1400"
+    },
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/interface/vpls/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/console/inspect",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/add",
+    "rows": [],
+    "completion": {
+      "ret": "*4"
+    },
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/add",
+    "rows": [],
+    "completion": {
+      "ret": "*5"
+    },
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "name": "auditCaptureVpls0",
+        "mtu": "1500",
+        "mac-address": "02:7A:12:01:53:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "disable-running-check": "false",
+        "remote-peer": "192.0.2.20",
+        "vpls-id": "64512:20",
+        "cisco-style": "false",
+        "cisco-style-id": "0",
+        "advertised-l2mtu": "1500",
+        "pw-type": "raw-ethernet",
+        "use-control-word": "default",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls1",
+        "mtu": "1500",
+        "mac-address": "02:5E:B8:16:BE:9B",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "disable-running-check": "false",
+        "remote-peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "cisco-style": "false",
+        "cisco-style-id": "0",
+        "advertised-l2mtu": "1500",
+        "pw-type": "raw-ethernet",
+        "use-control-word": "default",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/set",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "name": "auditCaptureVpls0",
+        "mtu": "1400",
+        "mac-address": "02:7A:12:01:53:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "disable-running-check": "false",
+        "remote-peer": "192.0.2.20",
+        "vpls-id": "64512:20",
+        "cisco-style": "false",
+        "cisco-style-id": "0",
+        "advertised-l2mtu": "1500",
+        "pw-type": "raw-ethernet",
+        "use-control-word": "default",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls1",
+        "mtu": "1500",
+        "mac-address": "02:5E:B8:16:BE:9B",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "disable-running-check": "false",
+        "remote-peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "cisco-style": "false",
+        "cisco-style-id": "0",
+        "advertised-l2mtu": "1500",
+        "pw-type": "raw-ethernet",
+        "use-control-word": "default",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/get",
+    "rows": [],
+    "completion": {
+      "ret": "1400"
+    },
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "name": "auditCaptureVpls0",
+        "mtu": "1400",
+        "mac-address": "02:7A:12:01:53:00",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "disable-running-check": "false",
+        "remote-peer": "192.0.2.20",
+        "vpls-id": "64512:20",
+        "cisco-style": "false",
+        "cisco-style-id": "0",
+        "advertised-l2mtu": "1500",
+        "pw-type": "raw-ethernet",
+        "use-control-word": "default",
+        "running": "false",
+        "disabled": "true"
+      },
+      {
+        ".id": "*5",
+        "name": "auditCaptureVpls1",
+        "mtu": "1500",
+        "mac-address": "02:5E:B8:16:BE:9B",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "disable-running-check": "false",
+        "remote-peer": "192.0.2.21",
+        "vpls-id": "64512:21",
+        "cisco-style": "false",
+        "cisco-style-id": "0",
+        "advertised-l2mtu": "1500",
+        "pw-type": "raw-ethernet",
+        "use-control-word": "default",
+        "running": "false",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/get",
+    "rows": [],
+    "completion": {
+      "ret": "1400"
+    },
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  },
+  {
+    "command": "/interface/vpls/remove",
+    "rows": [],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "6.49.22"
+  }
+]

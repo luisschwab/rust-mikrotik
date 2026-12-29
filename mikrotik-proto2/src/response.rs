@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Response types for parsed command responses.
 //!
 //! The MikroTik RouterOS API produces several types of responses to commands:
@@ -13,11 +15,13 @@ use alloc::vec;
 use alloc::vec::Vec;
 use core::fmt;
 use core::fmt::Display;
+use core::str::FromStr;
 
 use crate::HashMap;
 use crate::codec::RawSentence;
 use crate::error::MissingWord;
 use crate::error::ProtocolError;
+use crate::error::SentenceError;
 use crate::error::TrapCategoryError;
 use crate::error::WordType;
 use crate::tag::Tag;
@@ -78,15 +82,7 @@ impl CommandResponse {
         })?;
 
         match category {
-            WordCategory::Done => {
-                let word = words.next().ok_or::<ProtocolError>(MissingWord::Tag.into())??;
-
-                let tag = word.tag().ok_or(ProtocolError::WordSequence {
-                    word: word.into(),
-                    expected: vec![WordType::Tag],
-                })?;
-                Ok(Self::Done(DoneResponse { tag }))
-            }
+            WordCategory::Done => Ok(Self::Done(parse_done(words)?)),
             WordCategory::Reply => {
                 let mut tag = None;
                 let mut attributes = HashMap::<String, Option<String>>::new();
@@ -132,7 +128,11 @@ impl CommandResponse {
                             value_raw: _,
                         }) => match key {
                             "category" => {
-                                category = value.map(TrapCategory::try_from).transpose()?;
+                                // An explicitly empty optional category carries no numeric code.
+                                category = value
+                                    .filter(|value| !value.is_empty())
+                                    .map(TrapCategory::try_from)
+                                    .transpose()?;
                             }
                             "message" => {
                                 message = value.map(String::from);
@@ -151,8 +151,6 @@ impl CommandResponse {
                 }
 
                 let tag = tag.ok_or::<ProtocolError>(MissingWord::Tag.into())?;
-                let message = message.ok_or(TrapCategoryError::MissingMessageAttribute)?;
-
                 Ok(Self::Trap(TrapResponse { tag, category, message }))
             }
             WordCategory::Fatal => {
@@ -178,16 +176,64 @@ impl CommandResponse {
     }
 }
 
+/// Retain scalar completion attributes while rejecting unexpected word types.
+fn parse_done<'a>(words: impl Iterator<Item = Result<Word<'a>, SentenceError>>) -> Result<DoneResponse, ProtocolError> {
+    let mut tag = None;
+    let mut attributes = HashMap::new();
+    let mut attributes_raw = HashMap::new();
+    for word in words {
+        match word? {
+            Word::Tag(value) => tag = Some(value),
+            Word::Attribute(WordAttribute { key, value, value_raw }) => {
+                attributes.insert(String::from(key), value.map(String::from));
+                attributes_raw.insert(String::from(key), value_raw.map(Vec::from));
+            }
+            word => {
+                return Err(ProtocolError::WordSequence {
+                    word: word.into(),
+                    expected: vec![WordType::Tag, WordType::Attribute],
+                });
+            }
+        }
+    }
+    let tag = tag.ok_or::<ProtocolError>(MissingWord::Tag.into())?;
+    Ok(DoneResponse {
+        tag,
+        attributes,
+        attributes_raw,
+    })
+}
+
 /// Represents a successful command completion response.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct DoneResponse {
     /// The tag associated with the command.
     pub tag: Tag,
+    /// Data returned on completion, such as `ret` from `get` or `add`.
+    pub attributes: HashMap<String, Option<String>>,
+    /// Byte-preserving completion attributes, including non-UTF-8 scalar results.
+    pub attributes_raw: HashMap<String, Option<Vec<u8>>>,
+}
+
+impl fmt::Debug for DoneResponse {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("DoneResponse")
+            .field("raw_attribute_count", &self.attributes_raw.len())
+            .field("tag", &self.tag)
+            .field("attribute_count", &self.attributes.len())
+            .finish()
+    }
 }
 
 impl Display for DoneResponse {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "DoneResponse {{ tag: {} }}", self.tag)
+        write!(
+            f,
+            "DoneResponse {{ tag: {}, attribute_count: {} }}",
+            self.tag,
+            self.attributes.len()
+        )
     }
 }
 
@@ -245,15 +291,15 @@ pub struct TrapResponse {
     pub tag: Tag,
     /// The category of the trap (if provided).
     pub category: Option<TrapCategory>,
-    /// The message associated with the trap.
-    pub message: String,
+    /// The message associated with the trap, when `RouterOS` supplied one.
+    pub message: Option<String>,
 }
 
 impl Display for TrapResponse {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "TrapResponse {{ tag: {}, category: {:?}, message: \"{}\" }}",
+            "TrapResponse {{ tag: {}, category: {:?}, message: {:?} }}",
             self.tag, self.category, self.message
         )
     }
@@ -299,6 +345,14 @@ impl TryFrom<u8> for TrapCategory {
             7 => Ok(Self::ReturnValue),
             n => Err(TrapCategoryError::OutOfRange(n)),
         }
+    }
+}
+
+impl FromStr for TrapCategory {
+    type Err = ProtocolError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Self::try_from(value)
     }
 }
 
@@ -407,6 +461,41 @@ mod tests {
     }
 
     #[test]
+    fn test_parse_done_with_scalar_data_and_tag_after_attributes() {
+        let data = build_sentence(&[
+            b"!done",
+            b"=ret=private-value",
+            b".tag=a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8",
+        ]);
+        let response = parse_response(&data).unwrap();
+        match response {
+            CommandResponse::Done(done) => {
+                assert_eq!(done.tag, TEST_TAG);
+                assert_eq!(done.attributes.get("ret"), Some(&Some(String::from("private-value"))));
+                assert!(!format!("{done:?}").contains("private-value"));
+                assert!(!format!("{done}").contains("private-value"));
+            }
+            other => panic!("expected Done, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn done_preserves_empty_scalar_without_conflating_binary_or_missing_values() {
+        for (word, expected) in [
+            (b"=ret=".as_slice(), Some(Some(String::new()))),
+            (b"=ret=\xff".as_slice(), Some(None)),
+            (b"=ret".as_slice(), Some(None)),
+            (b"=other=".as_slice(), None),
+        ] {
+            let data = build_sentence(&[b"!done", word, b".tag=a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8"]);
+            let CommandResponse::Done(done) = parse_response(&data).unwrap() else {
+                panic!("expected done");
+            };
+            assert_eq!(done.attributes.get("ret").cloned(), expected);
+        }
+    }
+
+    #[test]
     fn test_parse_trap_response() {
         let data = build_sentence(&[
             b"!trap",
@@ -419,7 +508,7 @@ mod tests {
             CommandResponse::Trap(trap) => {
                 assert_eq!(trap.tag, TEST_TAG);
                 assert_eq!(trap.category, Some(TrapCategory::MissingItemOrCommand));
-                assert_eq!(trap.message, "no such command");
+                assert_eq!(trap.message.as_deref(), Some("no such command"));
             }
             other => panic!("expected Trap, got {:?}", other),
         }
@@ -462,7 +551,11 @@ mod tests {
 
     #[test]
     fn response_tags_and_display_output_cover_every_variant() {
-        let done = DoneResponse { tag: TEST_TAG };
+        let done = DoneResponse {
+            tag: TEST_TAG,
+            attributes: HashMap::new(),
+            attributes_raw: HashMap::new(),
+        };
         let empty = EmptyResponse { tag: TEST_TAG };
         let reply = ReplyResponse {
             tag: TEST_TAG,
@@ -472,16 +565,19 @@ mod tests {
         let trap = TrapResponse {
             tag: TEST_TAG,
             category: Some(TrapCategory::GeneralFailure),
-            message: String::from("failed"),
+            message: Some(String::from("failed")),
         };
 
-        assert_eq!(format!("{done}"), format!("DoneResponse {{ tag: {TEST_TAG} }}"));
+        assert_eq!(
+            format!("{done}"),
+            format!("DoneResponse {{ tag: {TEST_TAG}, attribute_count: 0 }}")
+        );
         assert_eq!(format!("{empty}"), format!("EmptyResponse {{ tag: {TEST_TAG} }}"));
         assert_eq!(
             format!("{reply}"),
             format!("ReplyResponse {{ tag: {TEST_TAG}, attribute_count: 0 }}")
         );
-        assert!(format!("{trap}").contains("category: Some(GeneralFailure), message: \"failed\""));
+        assert!(format!("{trap}").contains("category: Some(GeneralFailure), message: Some(\"failed\")"));
 
         for response in [
             CommandResponse::Done(done),
@@ -509,7 +605,7 @@ mod tests {
 
         for (number, category) in (0_u8..=7).zip(categories) {
             assert_eq!(TrapCategory::try_from(number).unwrap(), category);
-            assert_eq!(TrapCategory::try_from(number.to_string().as_str()).unwrap(), category);
+            assert_eq!(number.to_string().parse::<TrapCategory>().unwrap(), category);
         }
         assert!(matches!(
             TrapCategory::try_from(8),
@@ -526,6 +622,27 @@ mod tests {
     }
 
     #[test]
+    fn completion_preserves_binary_scalar_empty_and_bare_attributes() {
+        let data = build_sentence(&[
+            b"!done",
+            b".tag=a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8",
+            b"=ret=\0\xff\xfeA\n\xffZ",
+            b"=empty=",
+            b"=bare",
+        ]);
+        let CommandResponse::Done(done) = parse_response(&data).unwrap() else {
+            panic!("expected completion");
+        };
+        assert_eq!(
+            done.attributes_raw.get("ret"),
+            Some(&Some(vec![0, 255, 254, 65, 10, 255, 90]))
+        );
+        assert_eq!(done.attributes_raw.get("empty"), Some(&Some(Vec::new())));
+        assert_eq!(done.attributes_raw.get("bare"), Some(&None));
+        assert!(!format!("{done:?}").contains("255"));
+    }
+
+    #[test]
     fn reply_preserves_non_utf8_attribute_values() {
         let data = build_sentence(&[
             b"!re",
@@ -539,12 +656,12 @@ mod tests {
 
         assert_eq!(reply.attributes.get("blob"), Some(&None));
         assert_eq!(reply.attributes_raw.get("blob"), Some(&Some(vec![0xff, 0])));
-        assert_eq!(reply.attributes.get("flag"), Some(&None));
-        assert_eq!(reply.attributes_raw.get("flag"), Some(&None));
+        assert_eq!(reply.attributes.get("flag"), Some(&Some(String::new())));
+        assert_eq!(reply.attributes_raw.get("flag"), Some(&Some(Vec::new())));
     }
 
     #[test]
-    fn trap_without_category_is_valid_but_requires_message_and_known_attributes() {
+    fn trap_without_category_or_message_is_valid_but_rejects_unknown_attributes() {
         let valid = build_sentence(&[
             b"!trap",
             b".tag=a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8",
@@ -557,10 +674,11 @@ mod tests {
         assert_eq!(trap.category, None);
 
         let missing_message = build_sentence(&[b"!trap", b".tag=a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8", b"=category=1"]);
-        assert!(matches!(
-            parse_response(&missing_message),
-            Err(ProtocolError::TrapCategory(TrapCategoryError::MissingMessageAttribute))
-        ));
+        let CommandResponse::Trap(trap) = parse_response(&missing_message).unwrap() else {
+            panic!("expected message-less trap");
+        };
+        assert_eq!(trap.category, Some(TrapCategory::ArgumentValueFailure));
+        assert_eq!(trap.message, None);
 
         let invalid_attribute = build_sentence(&[
             b"!trap",

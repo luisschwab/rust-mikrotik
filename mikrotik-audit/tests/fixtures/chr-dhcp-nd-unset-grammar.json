@@ -1,0 +1,79 @@
+[
+  {
+    "command": "/console/inspect",
+    "path": "ip,dhcp-server,lease,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "allow-dual-stack-queue | insert-queue-before | parent-queue | queue-type",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "command": "/console/inspect",
+    "path": "ip,dhcp-relay,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "command": "/console/inspect",
+    "path": "ipv6,nd,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "dns | pref64",
+        "type": "syntax"
+      },
+      {
+        "nested": "2",
+        "nonorm": "false",
+        "symbol": "dns",
+        "symbol-type": "explanation",
+        "text": "non system DNS servers to advertise",
+        "type": "syntax"
+      },
+      {
+        "nested": "2",
+        "nonorm": "false",
+        "symbol": "pref64",
+        "symbol-type": "explanation",
+        "text": "PREF64 prefixes",
+        "type": "syntax"
+      }
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use mikrotik_types::topology::NetworkNode;
 use mikrotik_types::topology::TopologyLink;
 use serde::Deserialize;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use core::net::IpAddr;
 use core::net::Ipv6Addr;
 use std::collections::BTreeSet;
@@ -75,34 +77,32 @@ fn edge_endpoint_label(
             addresses: vec![node.as_str().trim_start_matches("bgp:").to_owned()],
         });
     }
-    if interface.is_none() {
-        if let Some(address) = graph
+    if interface.is_none()
+        && let Some(address) = graph
             .nodes
             .iter()
             .find(|candidate| candidate.key == *node)
             .and_then(|candidate| candidate.inferred.as_ref())
             .and_then(|inferred| inferred.management_address)
-        {
-            return Some(EdgeEndpointLabel {
-                device: graphviz_node_label(node, graph).unwrap_or_else(|| node.to_string()),
-                interface: String::new(),
-                addresses: vec![address.to_string()],
-            });
-        }
+    {
+        return Some(EdgeEndpointLabel {
+            device: graphviz_node_label(node, graph).unwrap_or_else(|| node.to_string()),
+            interface: String::new(),
+            addresses: vec![address.to_string()],
+        });
     }
     let interface = interface?;
     let interface = interface.to_string();
     let mut addresses = relevant_addresses;
-    if addresses.is_empty() {
-        if let Some(address) = graph
+    if addresses.is_empty()
+        && let Some(address) = graph
             .nodes
             .iter()
             .find(|candidate| candidate.key == *node)
             .and_then(|candidate| candidate.inferred.as_ref())
             .and_then(|inferred| inferred.management_address)
-        {
-            addresses.push(address.to_string());
-        }
+    {
+        addresses.push(address.to_string());
     }
     Some(EdgeEndpointLabel {
         device: graphviz_node_label(node, graph).unwrap_or_else(|| node.to_string()),
@@ -149,10 +149,10 @@ fn relevant_endpoint_addresses(
         }
     }
 
-    if let Some(address) = management_address {
-        if !addresses.iter().any(|prefix| prefix_host_equals(prefix, &address)) {
-            addresses.insert(0, address);
-        }
+    if let Some(address) = management_address
+        && !addresses.iter().any(|prefix| prefix_host_equals(prefix, &address))
+    {
+        addresses.insert(0, address);
     }
 
     addresses

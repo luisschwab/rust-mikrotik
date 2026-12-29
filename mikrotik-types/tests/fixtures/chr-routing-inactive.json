@@ -1,0 +1,88 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/routing/rip/static-neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-rip-parent",
+        "address": "192.0.2.200",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/bsr/candidate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-pim-parent",
+        "address": "192.0.2.200%ether2",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/bsr/candidate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-pim-parent",
+        "address": "192.0.2.200%ether2",
+        "scope4": "239.0.0.0/8",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/bsr/candidate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-pim-parent",
+        "address": "192.0.2.200%ether2",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/pimsm/bsr/rp-candidate/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "instance": "audit-pim-parent",
+        "address": "192.0.2.201%ether2",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is not active"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/ospf/area/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "audit-ospf-area",
+        "instance": "audit-ospf-instance",
+        "area-id": "0.0.0.42",
+        "type": "default",
+        "inactive": "true",
+        "disabled": "false",
+        ".about": "instance is no active"
+      }
+    ]
+  }
+]

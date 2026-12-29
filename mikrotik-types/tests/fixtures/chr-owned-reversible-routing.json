@@ -1,0 +1,413 @@
+[
+  {
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether2",
+        "groups": "239.1.2.10",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether2",
+        "groups": "239.1.2.10",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether2",
+        "groups": "239.1.2.10",
+        "sources": "192.0.2.42",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether2",
+        "groups": "239.1.2.10",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether2",
+        "groups": "239.1.2.10",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether2",
+        "groups": "239.1.2.10",
+        "exclude": "",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether2",
+        "groups": "239.1.2.10",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureOrderNum",
+        "range": "64512-64520",
+        "comment": "auditCaptureOrder0"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureOrderNum",
+        "range": "64512-64520",
+        "comment": "auditCaptureOrder0"
+      },
+      {
+        ".id": "*2",
+        "list": "auditCaptureOrderNum",
+        "range": "64522-64530",
+        "comment": "auditCaptureOrder1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureOrderNum",
+        "range": "64512-64520",
+        "comment": "auditCaptureOrder0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "list": "auditCaptureOrderNum",
+        "range": "64522-64530",
+        "comment": "auditCaptureOrder1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/filter/num-list/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "list": "auditCaptureOrderNum",
+        "range": "64512-64520",
+        "comment": "auditCaptureOrder0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "list": "auditCaptureOrderNum",
+        "range": "64522-64530",
+        "comment": "auditCaptureOrder1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/isis/instance/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOrderIsis",
+        "afi": "ip",
+        "system-id": "0000.0000.0001",
+        "areas": "49.0001",
+        "inactive": "true",
+        "disabled": "true"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "false",
+        "disabled": "false",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      },
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.9.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*FFFFFFFF",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  }
+]

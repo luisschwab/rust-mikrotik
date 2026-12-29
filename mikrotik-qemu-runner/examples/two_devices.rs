@@ -1,22 +1,25 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Spawn two linked CHR devices and confirm both API clients are reachable.
 
+use std::io;
 use std::path::PathBuf;
 
 use mikrotik_common::info_with_label;
 use mikrotik_common::logging::init_tracing;
 use mikrotik_qemu_runner::Result;
 use mikrotik_qemu_runner::Scenario;
-use mikrotik_qemu_runner::ScenarioConf;
+use mikrotik_qemu_runner::ScenarioConfig;
 use tracing::Level;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    init_tracing(Level::INFO);
+    init_tracing(Level::INFO).map_err(io::Error::other)?;
 
     let scenario_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("scenarios")
         .join("two-router.toml");
-    let scenario_conf = ScenarioConf::read(scenario_path)?;
+    let scenario_conf = ScenarioConfig::read(scenario_path)?;
 
     info_with_label!(
         scenario_conf.name,
@@ -24,7 +27,7 @@ async fn main() -> Result<()> {
         scenario_conf.devices.len(),
         scenario_conf.links.len()
     );
-    let scenario = Scenario::new_with_conf(&scenario_conf).await?;
+    let scenario = Scenario::spawn(&scenario_conf).await?;
     info_with_label!(scenario.name(), "Scenario API is ready");
 
     for device in scenario.devices() {

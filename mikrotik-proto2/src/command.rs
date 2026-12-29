@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Command builder with typestate pattern and compile-time validation.
 //!
 //! Commands are built using the [`CommandBuilder`] which uses the typestate

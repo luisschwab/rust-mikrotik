@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Sans-IO connection state machine with multiplexed command/response correlation.
 //!
 //! The [`Connection`] type manages the entire protocol lifecycle without
@@ -35,7 +37,7 @@
 //! while let Some(event) = conn.poll_event() {
 //!     match event {
 //!         Event::Reply { tag, response } => { /* handle streaming reply */ }
-//!         Event::Done { tag } => { /* command completed */ }
+//!         Event::Done { tag, .. } => { /* command completed */ }
 //!         Event::Trap { tag, response } => { /* handle error */ }
 //!         Event::Fatal { reason } => { /* connection dead */ }
 //!         Event::Empty { tag } => { /* empty response */ }
@@ -57,6 +59,7 @@ use crate::command::Command;
 use crate::command::CommandBuilder;
 use crate::error::ConnectionError;
 use crate::response::CommandResponse;
+use crate::response::DoneResponse;
 use crate::response::ReplyResponse;
 use crate::response::TrapResponse;
 use crate::tag::Tag;
@@ -81,6 +84,8 @@ pub enum Event {
     Done {
         /// The command tag that completed.
         tag: Tag,
+        /// Completion data, including scalar `ret` values when present.
+        response: DoneResponse,
     },
 
     /// An empty response was received (`RouterOS` 7.18+).
@@ -386,7 +391,7 @@ impl Connection {
             CommandResponse::Done(done) => {
                 let tag = done.tag;
                 self.in_flight.remove(&tag);
-                self.events.push_back(Event::Done { tag });
+                self.events.push_back(Event::Done { tag, response: done });
             }
 
             CommandResponse::Empty(empty) => {
@@ -419,7 +424,7 @@ impl Connection {
                 response: TrapResponse {
                     tag,
                     category: None,
-                    message: format!("Protocol error: {error}"),
+                    message: Some(format!("Protocol error: {error}")),
                 },
             });
         }
@@ -514,7 +519,7 @@ mod tests {
         conn.receive(&wire).unwrap();
 
         match conn.poll_event().unwrap() {
-            Event::Done { tag: t } => assert_eq!(t, tag),
+            Event::Done { tag: t, .. } => assert_eq!(t, tag),
             other => panic!("expected Done, got {other:?}"),
         }
         assert_eq!(conn.in_flight_count(), 0);
@@ -571,7 +576,7 @@ mod tests {
 
         // Done
         match conn.poll_event().unwrap() {
-            Event::Done { tag: t } => assert_eq!(t, tag),
+            Event::Done { tag: t, .. } => assert_eq!(t, tag),
             other => panic!("expected Done, got {other:?}"),
         }
 
@@ -591,7 +596,7 @@ mod tests {
         match conn.poll_event().unwrap() {
             Event::Trap { tag: t, response } => {
                 assert_eq!(t, tag);
-                assert_eq!(response.message, "no such command");
+                assert_eq!(response.message.as_deref(), Some("no such command"));
             }
             other => panic!("expected Trap, got {other:?}"),
         }
@@ -638,7 +643,7 @@ mod tests {
         }
 
         match conn.poll_event().unwrap() {
-            Event::Done { tag: t } => assert_eq!(t, tag),
+            Event::Done { tag: t, .. } => assert_eq!(t, tag),
             other => panic!("expected Done, got {other:?}"),
         }
     }
@@ -698,11 +703,11 @@ mod tests {
 
         // Should get both events
         match conn.poll_event().unwrap() {
-            Event::Done { tag } => assert_eq!(tag, tag1),
+            Event::Done { tag, .. } => assert_eq!(tag, tag1),
             other => panic!("expected Done for tag1, got {other:?}"),
         }
         match conn.poll_event().unwrap() {
-            Event::Done { tag } => assert_eq!(tag, tag2),
+            Event::Done { tag, .. } => assert_eq!(tag, tag2),
             other => panic!("expected Done for tag2, got {other:?}"),
         }
         assert_eq!(conn.in_flight_count(), 0);
@@ -761,7 +766,12 @@ mod tests {
                 response,
             } => {
                 assert_eq!(event_tag, tag);
-                assert!(response.message.starts_with("Protocol error:"));
+                assert!(
+                    response
+                        .message
+                        .as_deref()
+                        .is_some_and(|message| message.starts_with("Protocol error:"))
+                );
             }
             other => panic!("expected protocol-error trap, got {other:?}"),
         }

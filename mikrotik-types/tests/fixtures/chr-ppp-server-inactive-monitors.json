@@ -1,0 +1,74 @@
+[
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/l2tp-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/ovpn-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/pppoe-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser",
+      "service": ""
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/pptp-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/sstp-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/l2tp-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/pptp-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/sstp-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/pppoe-server/monitor",
+    "row": {
+      "user": "auditCaptureInactiveUser",
+      "service": "auditCaptureService"
+    }
+  }
+]

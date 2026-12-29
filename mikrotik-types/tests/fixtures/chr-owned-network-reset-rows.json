@@ -1,0 +1,1728 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureMstBridge",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "FE:69:8A:15:56:2E",
+        "protocol-mode": "mstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "region-name": "",
+        "region-revision": "0",
+        "max-hops": "20",
+        "vlan-filtering": "true",
+        "ether-type": "0x8100",
+        "pvid": "1",
+        "frame-types": "admit-all",
+        "ingress-filtering": "true",
+        "dhcp-snooping": "false",
+        "dhcpv6-snooping": "false",
+        "ra-guard": "false",
+        "port-cost-mode": "long",
+        "mvrp": "false",
+        "max-learned-entries": "auto",
+        "mlag-peer-port": "none",
+        "mlag-priority": "128",
+        "mlag-heartbeat": "5s",
+        "managed": "false",
+        "dynamic": "false",
+        "running": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/print",
+    "rows": [
+      {
+        ".id": "*0",
+        ".nextid": "*FFFFFFFF",
+        "interface": "ether2",
+        "bridge": "auditCaptureMstBridge",
+        "priority": "0x80",
+        "edge": "auto",
+        "point-to-point": "auto",
+        "learn": "auto",
+        "horizon": "none",
+        "hw": "true",
+        "auto-isolate": "false",
+        "restricted-role": "false",
+        "restricted-tcn": "false",
+        "pvid": "1",
+        "frame-types": "admit-all",
+        "ingress-filtering": "true",
+        "unknown-unicast-flood": "true",
+        "unknown-multicast-flood": "true",
+        "broadcast-flood": "true",
+        "tag-stacking": "false",
+        "bpdu-guard": "false",
+        "trusted": "false",
+        "trusted-ra": "false",
+        "trusted-dhcpv6": "false",
+        "mvrp-registrar-state": "normal",
+        "mvrp-applicant-state": "normal-participant",
+        "multicast-router": "temporary-query",
+        "fast-leave": "false",
+        "status": "inactive",
+        "hw-offload": "false",
+        "inactive": "true",
+        "dynamic": "false",
+        "managed": "false",
+        "disabled": "false",
+        ".about": "waiting on detnet"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "33333",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:F2:14:22:36:EC",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:88:BD:4E:24:C7",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:88:BD:4E:24:C7",
+        "max-mtu": "1400",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:41:50:75:28:9C",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:41:50:75:28:9C",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "false",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:41:50:75:28:9C",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:41:50:75:28:9C",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:41:50:75:28:9C",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "push-routes-ipv6": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.4",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14043",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14043",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14044",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14043",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14043",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14043",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14043",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/reverse-proxy/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "sni": "audit.invalid",
+        "ip-address": "192.0.2.10",
+        "port": "14043",
+        "certificate": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "false",
+        "disabled": "false",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "name": "auditCaptureMstBridge",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "7A:A4:C7:4E:4F:E4",
+        "protocol-mode": "mstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "region-name": "",
+        "region-revision": "0",
+        "max-hops": "20",
+        "vlan-filtering": "true",
+        "ether-type": "0x8100",
+        "pvid": "1",
+        "frame-types": "admit-all",
+        "ingress-filtering": "true",
+        "dhcp-snooping": "false",
+        "port-cost-mode": "long",
+        "mvrp": "false",
+        "max-learned-entries": "auto",
+        "dynamic": "false",
+        "running": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/print",
+    "rows": [
+      {
+        ".id": "*0",
+        ".nextid": "*FFFFFFFF",
+        "interface": "ether2",
+        "bridge": "auditCaptureMstBridge",
+        "priority": "0x80",
+        "edge": "auto",
+        "point-to-point": "auto",
+        "learn": "auto",
+        "horizon": "none",
+        "hw": "true",
+        "auto-isolate": "false",
+        "restricted-role": "false",
+        "restricted-tcn": "false",
+        "pvid": "1",
+        "frame-types": "admit-all",
+        "ingress-filtering": "true",
+        "unknown-unicast-flood": "true",
+        "unknown-multicast-flood": "true",
+        "broadcast-flood": "true",
+        "tag-stacking": "false",
+        "bpdu-guard": "false",
+        "trusted": "false",
+        "mvrp-registrar-state": "normal",
+        "mvrp-applicant-state": "normal-participant",
+        "multicast-router": "temporary-query",
+        "fast-leave": "false",
+        "status": "inactive",
+        "hw-offload": "false",
+        "inactive": "true",
+        "dynamic": "false",
+        "disabled": "false",
+        ".about": "waiting on detnet"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "33333",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:66:2F:74:0A:95",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:4E:0D:10:25:C6",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:4E:0D:10:25:C6",
+        "max-mtu": "1400",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:ED:12:44:40:0F",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:ED:12:44:40:0F",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "false",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:ED:12:44:40:0F",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:ED:12:44:40:0F",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOvpnServer",
+        "port": "11950",
+        "mode": "ip",
+        "protocol": "tcp",
+        "netmask": "24",
+        "mac-address": "FE:ED:12:44:40:0F",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "tls-version": "any",
+        "auth": "sha1,md5,sha256,sha512",
+        "cipher": "blowfish128,aes128-cbc",
+        "reneg-sec": "3600",
+        "redirect-gateway": "disabled",
+        "push-routes": "",
+        "enable-tun-ipv6": "false",
+        "tun-server-ipv6": "::",
+        "ipv6-prefix-len": "64",
+        "vrf": "main",
+        "user-auth-method": "pap",
+        "inactive": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.4",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/gmp/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interfaces": "ether3",
+        "groups": "239.1.2.3",
+        "disabled": "true"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.6.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "false",
+        "disabled": "false",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "7.20.7",
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "198.19.5.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "name": "auditCaptureMstBridge",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "56:ED:ED:93:E8:CB",
+        "protocol-mode": "mstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "region-name": "",
+        "region-revision": "0",
+        "max-hops": "20",
+        "vlan-filtering": "true",
+        "ether-type": "0x8100",
+        "pvid": "1",
+        "frame-types": "admit-all",
+        "ingress-filtering": "false",
+        "dhcp-snooping": "false",
+        "running": "true",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/port/print",
+    "rows": [
+      {
+        ".id": "*0",
+        ".nextid": "*FFFFFFFF",
+        "interface": "ether2",
+        "bridge": "auditCaptureMstBridge",
+        "priority": "0x80",
+        "path-cost": "10",
+        "internal-path-cost": "10",
+        "edge": "auto",
+        "point-to-point": "auto",
+        "learn": "auto",
+        "horizon": "none",
+        "hw": "true",
+        "auto-isolate": "false",
+        "restricted-role": "false",
+        "restricted-tcn": "false",
+        "pvid": "1",
+        "frame-types": "admit-all",
+        "ingress-filtering": "false",
+        "unknown-unicast-flood": "true",
+        "unknown-multicast-flood": "true",
+        "broadcast-flood": "true",
+        "tag-stacking": "false",
+        "bpdu-guard": "false",
+        "trusted": "false",
+        "multicast-router": "temporary-query",
+        "fast-leave": "false",
+        "status": "in-bridge",
+        "port-number": "1",
+        "role": "designated-port",
+        "edge-port": "false",
+        "edge-port-discovery": "true",
+        "point-to-point-port": "true",
+        "external-fdb-status": "false",
+        "sending-rstp": "true",
+        "learning": "false",
+        "forwarding": "false",
+        "hw-offload": "false",
+        "debug-info": " prio 0x80 num 1\n role:Dsgn (Dsbl) learn 0 forward 0 infoIs Mine edge 0 sendRSTP 1 isolate 0\n proposing 1 agreed 0 agree 0 synced 1 sync 0 newInfo 0 disputed 0 infoInternal 0 tcProp 0\n migration:CHK_RSTP tc:Inactive\n mtimes: messageAge: 0(0) maxAge: 0(0) forwardDelay: 0(0) helloTime: 0(0) remainingHops: 0\n mprio: RootId: 8000:000000000000 extRPC: 0 RRootId: 8000:000000000000 intRPC: 0 dsgnBrId: 8000:000000000000 tP: 0x0 rP: 0x0\n ptimes: messageAge: 0(0) maxAge: 5120(20) forwardDelay: 3840(15) helloTime: 512(2) remainingHops: 20\n pprio: RootId: 8000:025200000001 extRPC: 0 RRootId: 8000:025200000001 intRPC: 0 dsgnBrId: 8000:025200000001 tP: 0x8001 rP: 0x8001\n dtimes: messageAge: 0(0) maxAge: 5120(20) forwardDelay: 3840(15) helloTime: 512(2) remainingHops: 20\n dprio: RootId: 8000:025200000001 extRPC: 0 RRootId: 8000:025200000001 intRPC: 0 dsgnBrId: 8000:025200000001 tP: 0x8001 rP: 0x8001\n timers: mdelayWhile: 3 edgeDelayWhile: 3 helloWhen: 2 rcvdInfoWhile: 0 tcWhile: 0 fdWhile: 20 rrWhile: 0 rbWhile: 0\n",
+        "inactive": "false",
+        "dynamic": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "10",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "10",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "33333",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "33333",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureResetRow"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "33333",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/bridge/port/mst-override/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether2",
+        "identifier": "1",
+        "priority": "0x80",
+        "internal-path-cost": "33333",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureExplicitComment"
+      }
+    ]
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/interface/ovpn-server/server/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "port": "1194",
+        "mode": "ip",
+        "netmask": "24",
+        "mac-address": "FE:DB:AA:73:D8:DF",
+        "max-mtu": "1500",
+        "keepalive-timeout": "60",
+        "default-profile": "default",
+        "certificate": "*0",
+        "require-client-certificate": "false",
+        "auth": "sha1,md5",
+        "cipher": "blowfish128,aes128"
+      }
+    ]
+  }
+]

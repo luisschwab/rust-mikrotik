@@ -1,0 +1,29 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/user/group/get",
+    "rows": [],
+    "completion": {
+      "ret": "read;test;api;!local;!telnet;!ssh;!ftp;!reboot;!write;!policy;!winbox;!password;!web;!sniff;!sensitive;!romon;!rest-api"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/user/group/get",
+    "rows": [],
+    "completion": {
+      "ret": "read;test;api;!local;!telnet;!ssh;!ftp;!reboot;!write;!policy;!winbox;!password;!web;!sniff;!sensitive;!romon;!dude;!tikapp"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.20.7",
+    "command": "/user/group/get",
+    "rows": [],
+    "completion": {
+      "ret": "read;test;api;!local;!telnet;!ssh;!ftp;!reboot;!write;!policy;!winbox;!password;!web;!sniff;!sensitive;!romon;!rest-api"
+    },
+    "traps": []
+  }
+]

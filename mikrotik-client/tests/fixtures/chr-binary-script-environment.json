@@ -1,0 +1,116 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/system/script/environment/print",
+    "sentences_hex": [
+      [
+        "217265",
+        "3d2e69643d2a31",
+        "3d6e616d653d6175646974526f6f744279746573",
+        "3d76616c75653dff00fe"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ],
+    "expected_bytes": [
+      255,
+      0,
+      254
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/environment/print",
+    "sentences_hex": [
+      [
+        "217265",
+        "3d2e69643d2a31",
+        "3d6e616d653d6175646974526f6f744279746573",
+        "3d76616c75653d00feff41"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ],
+    "expected_bytes": [
+      0,
+      254,
+      255,
+      65
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/environment/print",
+    "sentences_hex": [
+      [
+        "217265",
+        "3d2e69643d2a31",
+        "3d6e616d653d6175646974526f6f744279746573",
+        "3d76616c75653d"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ],
+    "expected_bytes": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/environment/print",
+    "sentences_hex": [
+      [
+        "217265",
+        "3d2e69643d2a31",
+        "3d6e616d653d6175646974526f6f744279746573",
+        "3d76616c75653dff00fe"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ],
+    "expected_bytes": [
+      255,
+      0,
+      254
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/environment/print",
+    "sentences_hex": [
+      [
+        "217265",
+        "3d2e69643d2a31",
+        "3d6e616d653d6175646974526f6f744279746573",
+        "3d76616c75653d00feff41"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ],
+    "expected_bytes": [
+      0,
+      254,
+      255,
+      65
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/environment/print",
+    "sentences_hex": [
+      [
+        "217265",
+        "3d2e69643d2a31",
+        "3d6e616d653d6175646974526f6f744279746573",
+        "3d76616c75653d"
+      ],
+      [
+        "21646f6e65"
+      ]
+    ],
+    "expected_bytes": []
+  }
+]

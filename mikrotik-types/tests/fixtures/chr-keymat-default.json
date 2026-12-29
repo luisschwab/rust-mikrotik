@@ -1,0 +1,21 @@
+{
+  "router_os_version": "7.24.5",
+  "command": "/system/keymat-provider/print",
+  "fixture": "menu:/system/keymat-provider",
+  "model": "mikrotik_types::api::system::additional::SystemKeymatProvider",
+  "projection": null,
+  "synthetic_fields": [],
+  "row": {
+    ".id": "*3E8",
+    "disabled": "true",
+    "hkdf-hash": "sha256",
+    "key-size": "0",
+    "name": "default",
+    "qkd-address": "",
+    "qkd-cache-size": "0",
+    "qkd-certificate": "*0",
+    "qkd-kme-id": "",
+    "qkd-peer-sae-id": "",
+    "type": "qkd"
+  }
+}

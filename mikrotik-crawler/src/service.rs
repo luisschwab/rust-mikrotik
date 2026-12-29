@@ -1,7 +1,11 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Long-running crawler service orchestration.
 
+use core::fmt;
+use core::net::SocketAddr;
+use core::num::NonZeroUsize;
 use core::time::Duration;
-use std::collections::btree_map::Entry;
 use std::sync::Arc;
 use std::time::Instant;
 
@@ -10,6 +14,7 @@ use mikrotik_types::target::DeviceTarget;
 use tokio::sync::Notify;
 use tokio::sync::RwLock;
 use tokio::sync::broadcast;
+use tokio::task::JoinError;
 use tokio::task::JoinSet;
 use tokio::time::MissedTickBehavior;
 use tokio::time::interval;
@@ -28,7 +33,7 @@ use crate::state::publish_event;
 use crate::state::record_snapshot_result;
 use crate::state::snapshot_targets_by_retry_priority;
 
-/// Read-only handle for the long-running crawler service.
+/// Control handle for the long-running crawler service.
 #[derive(Debug, Clone)]
 pub struct CrawlerHandle {
     /// Shared crawler state.
@@ -52,6 +57,7 @@ impl CrawlerHandle {
             targets: state.targets.len(),
             snapshots: state.snapshots.len(),
             failures: state.failures.clone(),
+            statuses: state.statuses.clone(),
         }
     }
 
@@ -63,17 +69,73 @@ impl CrawlerHandle {
 
     /// Insert or replace a target and request an immediate collection pass.
     pub async fn upsert_target(&self, target: DeviceTarget) {
-        let address = target.address;
-        self.state.write().await.targets.insert(address, target);
-        publish_event(&self.events, SnapshotEvent::TargetDiscovered { address });
+        self.state.write().await.register(target, &self.events);
         self.snapshot_requested.notify_one();
+    }
+
+    /// Clear a failed target's backoff or pause and request a snapshot pass.
+    ///
+    /// Returns false if the address is unknown or has no outstanding failure.
+    pub async fn retry_target(&self, address: SocketAddr) -> bool {
+        let mut state = self.state.write().await;
+        if !state.failures.contains_key(&address) {
+            return false;
+        }
+        state.reset(address, &self.events);
+        self.snapshot_requested.notify_one();
+        true
+    }
+
+    /// Forget a target and its snapshots. Future discovery may register it again.
+    ///
+    /// Returns false for an unknown address.
+    pub async fn remove_target(&self, address: SocketAddr) -> bool {
+        let mut state = self.state.write().await;
+        if !state.remove(address) {
+            return false;
+        }
+        publish_event(&self.events, SnapshotEvent::TargetRemoved { address });
+        true
+    }
+}
+
+/// Failure to start or supervise the background crawler.
+#[derive(Debug)]
+pub enum ServiceError {
+    /// A required interval or timeout was zero.
+    ZeroDuration(&'static str),
+    /// A worker returned before shutdown.
+    WorkerExited,
+    /// A worker panicked or was cancelled.
+    WorkerFailed(JoinError),
+    /// No workers remain to supervise.
+    NoWorkers,
+}
+
+impl fmt::Display for ServiceError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::ZeroDuration(field) => write!(f, "{field} must be positive"),
+            Self::WorkerExited => f.write_str("crawler worker exited unexpectedly"),
+            Self::WorkerFailed(error) => write!(f, "crawler worker failed: {error}"),
+            Self::NoWorkers => f.write_str("crawler has no active workers"),
+        }
+    }
+}
+
+impl core::error::Error for ServiceError {
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
+        match self {
+            Self::WorkerFailed(error) => Some(error),
+            _ => None,
+        }
     }
 }
 
 /// Long-running crawler service with separate discovery and snapshot loops.
 #[derive(Debug)]
 pub struct CrawlerService {
-    /// Read-only handle exposed to consumers.
+    /// Control handle exposed to consumers.
     handle: CrawlerHandle,
     /// Observable background tasks.
     tasks: JoinSet<()>,
@@ -81,20 +143,36 @@ pub struct CrawlerService {
 
 impl CrawlerService {
     /// Start the long-running crawler using the default binary API factory and resolver.
-    #[must_use]
-    pub fn start(config: &CrawlerServiceConfig) -> Self {
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if any interval or timeout is zero.
+    pub fn start(config: CrawlerServiceConfig) -> Result<Self, ServiceError> {
         let factory: Arc<dyn SnapshotClientConnector> = Arc::new(RouterOsApiConnector::new(config.protocol));
         let target_resolver: Arc<dyn TargetResolver> = Arc::new(DirectTargetResolver);
-        Self::start_with_parts(config, &factory, &target_resolver)
+        Self::start_with_parts(config, factory, target_resolver)
     }
 
     /// Start the long-running crawler with explicit transport and target resolver dependencies.
-    #[must_use]
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if any interval or timeout is zero.
     pub fn start_with_parts(
-        config: &CrawlerServiceConfig,
-        factory: &Arc<dyn SnapshotClientConnector>,
-        target_resolver: &Arc<dyn TargetResolver>,
-    ) -> Self {
+        config: CrawlerServiceConfig,
+        factory: Arc<dyn SnapshotClientConnector>,
+        target_resolver: Arc<dyn TargetResolver>,
+    ) -> Result<Self, ServiceError> {
+        for (name, duration) in [
+            ("discovery_interval", config.discovery_interval),
+            ("snapshot_interval", config.snapshot_interval),
+            ("connect_timeout", config.connect_timeout),
+            ("command_timeout", config.command_timeout),
+        ] {
+            if duration.is_zero() {
+                return Err(ServiceError::ZeroDuration(name));
+            }
+        }
         let (events, _) = broadcast::channel(256);
         let state = Arc::new(RwLock::new(CrawlerStateSnapshot::default()));
         let snapshot_requested = Arc::new(Notify::new());
@@ -104,25 +182,29 @@ impl CrawlerService {
             snapshot_requested: Arc::clone(&snapshot_requested),
         };
 
-        let snapshot_config = config.clone();
+        let CrawlerServiceConfig {
+            address_family,
+            discovery_interval,
+            ..
+        } = config;
         let mut tasks = JoinSet::new();
         tasks.spawn(snapshot_loop(
             Arc::clone(&state),
             events.clone(),
-            Arc::clone(factory),
+            factory,
             Arc::clone(&snapshot_requested),
-            snapshot_config,
+            config,
         ));
         tasks.spawn(discovery_loop(
             Arc::clone(&state),
             events,
-            Arc::clone(target_resolver),
+            target_resolver,
             snapshot_requested,
-            config.address_family,
-            config.discovery_interval,
+            address_family,
+            discovery_interval,
         ));
 
-        Self { handle, tasks }
+        Ok(Self { handle, tasks })
     }
 
     /// Return a handle for reading crawler state and subscribing to updates.
@@ -139,11 +221,11 @@ impl CrawlerService {
     /// # Errors
     ///
     /// Returns an error when a crawler loop exits or panics.
-    pub async fn completed(&mut self) -> Result<(), String> {
+    pub async fn completed(&mut self) -> Result<(), ServiceError> {
         match self.tasks.join_next().await {
-            Some(Ok(())) => Err("crawler worker exited unexpectedly".to_owned()),
-            Some(Err(error)) => Err(format!("crawler worker failed: {error}")),
-            None => Err("crawler has no active workers".to_owned()),
+            Some(Ok(())) => Err(ServiceError::WorkerExited),
+            Some(Err(error)) => Err(ServiceError::WorkerFailed(error)),
+            None => Err(ServiceError::NoWorkers),
         }
     }
 
@@ -172,6 +254,8 @@ async fn snapshot_loop(
     let mut timer = interval(config.snapshot_interval);
     timer.set_missed_tick_behavior(MissedTickBehavior::Delay);
 
+    // The first interval tick is immediate. Consume it before the initial pass.
+    timer.tick().await;
     loop {
         Box::pin(snapshot_once(
             &state,
@@ -198,9 +282,8 @@ async fn register_seed_targets(
     let mut state = state.write().await;
     for seed in seeds {
         let address = seed.address;
-        if let Entry::Vacant(entry) = state.targets.entry(address) {
-            entry.insert(seed);
-            publish_event(events, SnapshotEvent::TargetDiscovered { address });
+        if !state.targets.contains_key(&address) {
+            state.register(seed, events);
         }
     }
 }
@@ -210,7 +293,7 @@ async fn snapshot_once(
     state: &Arc<RwLock<CrawlerStateSnapshot>>,
     events: &broadcast::Sender<SnapshotEvent>,
     factory: Arc<dyn SnapshotClientConnector>,
-    snapshot_concurrency: usize,
+    snapshot_concurrency: NonZeroUsize,
     connect_timeout: Duration,
     command_timeout: Duration,
 ) {
@@ -220,13 +303,17 @@ async fn snapshot_once(
     };
     let mut in_flight = JoinSet::new();
     let mut targets = targets.into_iter();
-    let snapshot_concurrency = snapshot_concurrency.max(1);
+    let snapshot_concurrency = snapshot_concurrency.get();
 
     loop {
         while in_flight.len() < snapshot_concurrency {
             let Some(target) = targets.next() else {
                 break;
             };
+            // A previous job may have occupied the last slot while a target was replaced.
+            if !state.read().await.is_current(&target) {
+                continue;
+            }
             let task_factory = Arc::clone(&factory);
             in_flight.spawn(async move {
                 let result = collect_target_snapshot_with_timeouts(
@@ -236,7 +323,7 @@ async fn snapshot_once(
                     target.command_timeout,
                 )
                 .await;
-                (target.target, result)
+                (target, result)
             });
         }
 
@@ -251,214 +338,4 @@ async fn snapshot_once(
 }
 
 #[cfg(test)]
-mod tests {
-    use mikrotik_types::device::RouterOsSnapshot;
-    use mikrotik_types::target::Credentials;
-    use time::OffsetDateTime;
-
-    use super::*;
-    use crate::CollectedSnapshot;
-    use crate::connector::BoxFuture;
-    use crate::connector::DiscoveryClient;
-    use crate::error::Error;
-    use crate::error::Result;
-
-    struct FakeClient;
-
-    impl DiscoveryClient for FakeClient {
-        fn snapshot<'a>(&'a self, target_address: &'a str) -> BoxFuture<'a, Result<CollectedSnapshot>> {
-            Box::pin(async move {
-                Ok(CollectedSnapshot {
-                    target_address: target_address.parse().unwrap(),
-                    collected_at: OffsetDateTime::UNIX_EPOCH,
-                    snapshot_duration: Duration::ZERO,
-                    snapshot: RouterOsSnapshot::default(),
-                })
-            })
-        }
-    }
-
-    struct FakeConnector {
-        fail: bool,
-    }
-
-    impl SnapshotClientConnector for FakeConnector {
-        fn connect<'a>(&'a self, _target: &'a DeviceTarget) -> BoxFuture<'a, Result<Arc<dyn DiscoveryClient>>> {
-            Box::pin(async move {
-                if self.fail {
-                    Err(Error::InvalidTarget {
-                        address: "invalid".to_owned(),
-                        message: "failed".to_owned(),
-                    })
-                } else {
-                    Ok(Arc::new(FakeClient) as Arc<dyn DiscoveryClient>)
-                }
-            })
-        }
-    }
-
-    fn target(address: &str, username: &str) -> DeviceTarget {
-        DeviceTarget {
-            address: address.parse().unwrap(),
-            credentials: Credentials {
-                username: username.to_owned(),
-                password: None,
-            },
-        }
-    }
-
-    fn handle() -> CrawlerHandle {
-        let (events, _) = broadcast::channel(8);
-        CrawlerHandle {
-            state: Arc::new(RwLock::new(CrawlerStateSnapshot::default())),
-            events,
-            snapshot_requested: Arc::new(Notify::new()),
-        }
-    }
-
-    #[tokio::test]
-    async fn handle_upserts_targets_projects_state_and_publishes_events() {
-        let handle = handle();
-        let mut events = handle.subscribe();
-        let first = target("192.0.2.1:8728", "first");
-        handle.upsert_target(first.clone()).await;
-        assert!(matches!(
-            events.recv().await.unwrap(),
-            SnapshotEvent::TargetDiscovered { address } if address == first.address
-        ));
-
-        let replacement = target("192.0.2.1:8728", "replacement");
-        handle.upsert_target(replacement.clone()).await;
-        assert_eq!(
-            handle
-                .state()
-                .await
-                .targets
-                .get(&replacement.address)
-                .unwrap()
-                .credentials
-                .username,
-            "replacement"
-        );
-        let projection = handle.projection().await;
-        assert_eq!(projection.targets, 1);
-        assert_eq!(projection.snapshots, 0);
-        assert!(projection.failures.is_empty());
-    }
-
-    #[tokio::test]
-    async fn seed_registration_deduplicates_addresses_without_replacing_credentials() {
-        let state = Arc::new(RwLock::new(CrawlerStateSnapshot::default()));
-        let (events, mut receiver) = broadcast::channel(8);
-        register_seed_targets(
-            &state,
-            &events,
-            vec![target("192.0.2.1:8728", "first"), target("192.0.2.1:8728", "second")],
-        )
-        .await;
-        assert_eq!(state.read().await.targets.len(), 1);
-        assert_eq!(
-            state.read().await.targets.values().next().unwrap().credentials.username,
-            "first"
-        );
-        assert!(matches!(
-            receiver.recv().await.unwrap(),
-            SnapshotEvent::TargetDiscovered { .. }
-        ));
-        assert!(receiver.try_recv().is_err());
-    }
-
-    #[tokio::test]
-    async fn snapshot_pass_records_successes_and_failures_with_zero_concurrency_limit() {
-        let state = Arc::new(RwLock::new(CrawlerStateSnapshot::default()));
-        let target = target("192.0.2.1:8728", "admin");
-        state.write().await.targets.insert(target.address, target.clone());
-        let (events, mut receiver) = broadcast::channel(8);
-        let connector: Arc<dyn SnapshotClientConnector> = Arc::new(FakeConnector { fail: false });
-
-        snapshot_once(
-            &state,
-            &events,
-            connector,
-            0,
-            Duration::from_secs(1),
-            Duration::from_secs(1),
-        )
-        .await;
-        assert_eq!(state.read().await.snapshots.len(), 1);
-        assert!(matches!(
-            receiver.recv().await.unwrap(),
-            SnapshotEvent::SnapshotUpdated { .. }
-        ));
-
-        let connector: Arc<dyn SnapshotClientConnector> = Arc::new(FakeConnector { fail: true });
-        snapshot_once(
-            &state,
-            &events,
-            connector,
-            1,
-            Duration::from_secs(1),
-            Duration::from_secs(1),
-        )
-        .await;
-        assert!(state.read().await.failures.contains_key(&target.address));
-        assert!(matches!(
-            receiver.recv().await.unwrap(),
-            SnapshotEvent::SnapshotFailed { .. }
-        ));
-    }
-
-    #[tokio::test]
-    async fn completed_reports_empty_normal_and_panicking_worker_sets() {
-        let mut empty = CrawlerService {
-            handle: handle(),
-            tasks: JoinSet::new(),
-        };
-        assert_eq!(empty.completed().await.unwrap_err(), "crawler has no active workers");
-
-        let mut completed = CrawlerService {
-            handle: handle(),
-            tasks: JoinSet::new(),
-        };
-        completed.tasks.spawn(async {});
-        assert_eq!(
-            completed.completed().await.unwrap_err(),
-            "crawler worker exited unexpectedly"
-        );
-
-        let mut panicked = CrawlerService {
-            handle: handle(),
-            tasks: JoinSet::new(),
-        };
-        panicked.tasks.spawn(async { panic!("worker panic") });
-        assert!(
-            panicked
-                .completed()
-                .await
-                .unwrap_err()
-                .starts_with("crawler worker failed:")
-        );
-    }
-
-    #[tokio::test]
-    async fn service_start_exposes_a_handle_and_shutdown_aborts_workers() {
-        let config = CrawlerServiceConfig::new(vec![target("192.0.2.1:8728", "admin")]);
-        let connector: Arc<dyn SnapshotClientConnector> = Arc::new(FakeConnector { fail: false });
-        let resolver: Arc<dyn TargetResolver> = Arc::new(DirectTargetResolver);
-        let mut service = CrawlerService::start_with_parts(&config, &connector, &resolver);
-        let service_handle = service.handle();
-
-        tokio::time::timeout(Duration::from_secs(1), async {
-            loop {
-                if !service_handle.state().await.targets.is_empty() {
-                    break;
-                }
-                tokio::task::yield_now().await;
-            }
-        })
-        .await
-        .unwrap();
-        service.shutdown().await;
-        assert!(service.tasks.is_empty());
-    }
-}
+mod tests;

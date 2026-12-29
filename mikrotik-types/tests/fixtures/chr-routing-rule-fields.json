@@ -1,0 +1,553 @@
+[
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "false",
+        "disabled": "false",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.9.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      },
+      {
+        ".id": "*1",
+        ".nextid": "*FFFFFFFF",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        ".nextid": "*2",
+        "src-address": "198.19.5.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule0"
+      },
+      {
+        ".id": "*2",
+        ".nextid": "*1",
+        "src-address": "198.19.6.0/24",
+        "dst-address": "198.19.90.0/24",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureScopedRule1"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.2"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "drop",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "unreachable",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "interface": "ether2",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "interface": "ether2",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "min-prefix": "8",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "routing-mark": "main",
+        "interface": "ether2",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "min-prefix": "8",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.24.5"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "lookup",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "drop",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "unreachable",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "interface": "ether2",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "interface": "ether2",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "min-prefix": "8",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  },
+  {
+    "command": "/routing/rule/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "src-address": "192.0.2.42",
+        "dst-address": "198.19.90.42",
+        "routing-mark": "main",
+        "interface": "ether2",
+        "action": "lookup-only-in-table",
+        "table": "main",
+        "min-prefix": "8",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "auditCaptureRuleFields"
+      }
+    ],
+    "completion": {},
+    "traps": [],
+    "router_os_version": "7.20.7"
+  }
+]

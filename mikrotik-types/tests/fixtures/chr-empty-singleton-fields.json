@@ -1,0 +1,189 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/interface/list/print",
+    "rows": [
+      {
+        ".id": "*2000000",
+        "name": "all",
+        "dynamic": "false",
+        "include": "",
+        "exclude": "",
+        "builtin": "true",
+        "comment": "contains all interfaces"
+      },
+      {
+        ".id": "*2000001",
+        "name": "none",
+        "dynamic": "false",
+        "include": "",
+        "exclude": "",
+        "builtin": "true",
+        "comment": "contains no interfaces"
+      },
+      {
+        ".id": "*2000002",
+        "name": "dynamic",
+        "dynamic": "false",
+        "include": "",
+        "exclude": "",
+        "builtin": "true",
+        "comment": "contains dynamic interfaces"
+      },
+      {
+        ".id": "*2000003",
+        "name": "static",
+        "dynamic": "false",
+        "include": "",
+        "exclude": "",
+        "builtin": "true",
+        "comment": "contains static interfaces"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dns/print",
+    "rows": [
+      {
+        "servers": "",
+        "dynamic-servers": "10.64.1.3",
+        "use-doh-server": "",
+        "verify-doh-cert": "false",
+        "doh-max-server-connections": "5",
+        "doh-max-concurrent-queries": "50",
+        "doh-timeout": "5s",
+        "allow-remote-requests": "false",
+        "max-udp-packet-size": "4096",
+        "query-server-timeout": "2s",
+        "query-total-timeout": "10s",
+        "max-concurrent-queries": "100",
+        "max-concurrent-tcp-sessions": "20",
+        "cache-size": "2048",
+        "cache-max-ttl": "1w",
+        "address-list-extra-time": "0s",
+        "vrf": "main",
+        "mdns-repeat-ifaces": "",
+        "cache-used": "45"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ppp/profile/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "default",
+        "bridge-learning": "default",
+        "use-ipv6": "yes",
+        "use-mpls": "default",
+        "use-compression": "default",
+        "use-encryption": "default",
+        "only-one": "default",
+        "change-tcp-mss": "yes",
+        "use-upnp": "default",
+        "address-list": "",
+        "on-up": "",
+        "on-down": "",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFFE",
+        "name": "default-encryption",
+        "bridge-learning": "default",
+        "use-ipv6": "yes",
+        "use-mpls": "default",
+        "use-compression": "default",
+        "use-encryption": "yes",
+        "only-one": "default",
+        "change-tcp-mss": "yes",
+        "use-upnp": "default",
+        "address-list": "",
+        "on-up": "",
+        "on-down": "",
+        "default": "true"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/bandwidth-server/print",
+    "rows": [
+      {
+        "enabled": "true",
+        "authenticate": "true",
+        "allocate-udp-ports-from": "2000",
+        "max-sessions": "100",
+        "allowed-addresses4": "",
+        "allowed-addresses6": ""
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/romon/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "id": "00:00:00:00:00:00",
+        "secrets": ""
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/romon/port/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "all",
+        "forbid": "false",
+        "cost": "100",
+        "secrets": "",
+        "default": "true",
+        "dynamic": "false",
+        "disabled": "false"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/l2tp-server/server/print",
+    "rows": [
+      {
+        "enabled": "false",
+        "max-mtu": "1450",
+        "max-mru": "1450",
+        "mrru": "disabled",
+        "authentication": "pap,chap,mschap1,mschap2",
+        "keepalive-timeout": "30",
+        "max-sessions": "unlimited",
+        "default-profile": "default-encryption",
+        "use-ipsec": "no",
+        "ipsec-secret": "",
+        "caller-id-type": "ip-address",
+        "one-session-per-host": "false",
+        "allow-fast-path": "false",
+        "l2tpv3-circuit-id": "",
+        "l2tpv3-cookie-length": "0",
+        "l2tpv3-digest-hash": "md5",
+        "accept-pseudowire-type": "all",
+        "accept-proto-version": "all"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/user/aaa/print",
+    "rows": [
+      {
+        "use-radius": "false",
+        "accounting": "true",
+        "interim-update": "0s",
+        "default-group": "read",
+        "exclude-groups": ""
+      }
+    ]
+  }
+]

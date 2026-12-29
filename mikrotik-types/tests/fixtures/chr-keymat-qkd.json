@@ -1,0 +1,20 @@
+{
+  "router_os_version": "7.24.5",
+  "command": "/system/keymat-provider/print",
+  "row": {
+    ".id": "*3E9",
+    "disabled": "true",
+    "hkdf-hash": "sha256",
+    "key-size": "256",
+    "name": "audit-owned-qkd-provider",
+    "qkd-address": "10.64.1.2:52589",
+    "qkd-cache-size": "2",
+    "qkd-cache-state": "0",
+    "qkd-certificate": "audit-owned-qkd-sae.pem.txt_0",
+    "qkd-kme-id": "audit-owned-kme",
+    "qkd-peer-sae-id": "audit-owned-peer-sae",
+    "qkd-total-keys-received": "0",
+    "type": "qkd"
+  },
+  "source": "redacted native strict decoding failure"
+}

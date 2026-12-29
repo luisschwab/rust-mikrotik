@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use core::net::SocketAddr;
 
 use mikrotik_types::device::DeviceRole;
@@ -10,6 +12,7 @@ use mikrotik_types::topology::NetworkNodeStatus;
 
 use super::escape::push_dot_escaped;
 use super::model::NetworkGraph;
+use crate::classification::LayerAssignment;
 use crate::constants::GRAPHVIZ_API_REFUSED_LABEL;
 use crate::constants::GRAPHVIZ_COLLECTED_DEVICE_FILL;
 use crate::constants::GRAPHVIZ_COLLECTED_DEVICE_STROKE;
@@ -32,6 +35,7 @@ pub(super) fn push_graphviz_node(
     options: &DotExportOptions,
     node_url_prefix: Option<&str>,
     indent: &str,
+    assignment: Option<&LayerAssignment>,
 ) {
     let failure = graphviz_node_failure(node);
     let mut label = node.graphviz_label();
@@ -44,6 +48,9 @@ pub(super) fn push_graphviz_node(
     } else if failure == Some(InferredDeviceFailure::Unreachable) {
         label.push('\n');
         label.push_str("ERROR: UNREACHABLE");
+    }
+    if assignment.is_some_and(LayerAssignment::uncertain) {
+        label.push_str("\n[inferred layer]");
     }
     let (fill_color, stroke_color) = graphviz_node_colors(node, options);
     let style = if graphviz_node_is_failure(node) {
@@ -69,7 +76,11 @@ pub(super) fn push_graphviz_node(
         push_dot_escaped(dot, node.key.as_str());
         dot.push_str("\", target=\"_top\"");
     }
-    if let Some(tooltip) = graphviz_node_tooltip(node) {
+    let mut tooltip = graphviz_node_tooltip(node).unwrap_or_default();
+    if let Some(assignment) = assignment {
+        tooltip.push_str(&format!("\nLayer: {}\n{}", assignment.layer, assignment.reason));
+    }
+    if !tooltip.is_empty() {
         if node.snapshot.is_none() || node_url_prefix.is_none() {
             dot.push_str(", URL=\"#\"");
         }

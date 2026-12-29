@@ -1,0 +1,74 @@
+[
+  {
+    "command": "/tool/sniffer/packet/get",
+    "phase": "getter",
+    "printed": "0.055",
+    "property": "time",
+    "router": "peer-client",
+    "router_os_version": "6.49.22",
+    "scalar": "55"
+  },
+  {
+    "command": "/tool/sniffer/protocol/get",
+    "phase": "getter",
+    "printed": "100",
+    "property": "share",
+    "router": "peer-client",
+    "router_os_version": "6.49.22",
+    "scalar": "10000"
+  },
+  {
+    "command": "/tool/sniffer/packet/get",
+    "phase": "getter",
+    "printed": "0.005",
+    "property": "time",
+    "router": "peer-server",
+    "router_os_version": "6.49.22",
+    "scalar": "5"
+  },
+  {
+    "command": "/tool/sniffer/protocol/get",
+    "phase": "getter",
+    "printed": "100",
+    "property": "share",
+    "router": "peer-server",
+    "router_os_version": "6.49.22",
+    "scalar": "10000"
+  },
+  {
+    "command": "/tool/sniffer/packet/get",
+    "phase": "getter",
+    "printed": "0.105",
+    "property": "time",
+    "router": "peer-client",
+    "router_os_version": "7.24.5",
+    "scalar": "105"
+  },
+  {
+    "command": "/tool/sniffer/protocol/get",
+    "phase": "getter",
+    "printed": "100",
+    "property": "share",
+    "router": "peer-client",
+    "router_os_version": "7.24.5",
+    "scalar": "10000"
+  },
+  {
+    "command": "/tool/sniffer/packet/get",
+    "phase": "getter",
+    "printed": "0.033",
+    "property": "time",
+    "router": "peer-server",
+    "router_os_version": "7.24.5",
+    "scalar": "33"
+  },
+  {
+    "command": "/tool/sniffer/protocol/get",
+    "phase": "getter",
+    "printed": "100",
+    "property": "share",
+    "router": "peer-server",
+    "router_os_version": "7.24.5",
+    "scalar": "10000"
+  }
+]

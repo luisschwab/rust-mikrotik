@@ -1,0 +1,46 @@
+[
+  {
+    "command": "/tool/sniffer/print",
+    "phase": "configured",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "file-limit": "1000",
+        "filter-direction": "any",
+        "filter-interface": "ether2",
+        "filter-ip-protocol": "tcp",
+        "filter-operator-between-entries": "or",
+        "filter-port": "btserv",
+        "filter-stream": "false",
+        "memory-limit": "2048",
+        "memory-scroll": "true",
+        "only-headers": "true",
+        "running": "false",
+        "streaming-enabled": "false",
+        "streaming-server": "0.0.0.0:37008"
+      }
+    ]
+  },
+  {
+    "command": "/tool/sniffer/print",
+    "phase": "configured",
+    "router_os_version": "6.49.22",
+    "rows": [
+      {
+        "file-limit": "1000",
+        "filter-direction": "any",
+        "filter-interface": "ether2",
+        "filter-ip-protocol": "tcp",
+        "filter-operator-between-entries": "or",
+        "filter-port": "btserv",
+        "filter-stream": "false",
+        "memory-limit": "2048",
+        "memory-scroll": "true",
+        "only-headers": "true",
+        "running": "false",
+        "streaming-enabled": "false",
+        "streaming-server": "0.0.0.0:37008"
+      }
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/ip/dhcp-client/print",
+    "fixture": "menu:/ip/dhcp-client",
+    "model": "mikrotik_types::api::ip::DhcpClient",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "add-default-route": "no",
+      "allow-reconfigure": "false",
+      "check-gateway": "none",
+      "comment": "audit-batch-ip-dhcp-client-0",
+      "default-route-tables": "default",
+      "disabled": "true",
+      "dynamic": "false",
+      "interface": "ether2",
+      "name": "client2",
+      "status": "stopped",
+      "use-broadcast": "both",
+      "use-peer-dns": "false",
+      "use-peer-ntp": "false"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/dhcp-client/print",
+    "fixture": "menu:/ip/dhcp-client",
+    "model": "mikrotik_types::api::ip::DhcpClient",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "add-default-route": "no",
+      "comment": "audit-batch-ip-dhcp-client-0",
+      "disabled": "true",
+      "dynamic": "false",
+      "interface": "ether2",
+      "invalid": "true",
+      "use-peer-dns": "false",
+      "use-peer-ntp": "false"
+    }
+  },
+  {
+    "router_os_version": "6.49.20",
+    "command": "/ip/dhcp-client/print",
+    "fixture": "menu:/ip/dhcp-client",
+    "model": "mikrotik_types::api::ip::DhcpClient",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*2",
+      "add-default-route": "no",
+      "comment": "audit-batch-dhcp-client-changed",
+      "dhcp-options": "hostname",
+      "disabled": "true",
+      "dynamic": "false",
+      "interface": "ether2",
+      "invalid": "true",
+      "use-peer-dns": "false",
+      "use-peer-ntp": "false"
+    }
+  }
+]

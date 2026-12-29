@@ -2,7 +2,7 @@ name: Update
 
 on:
     schedule:
-        - cron: '0 9 * * 3' # Monday, 09:00:00 UTC
+        - cron: '0 9 1 * *' # First of the month @ 09:00:00 UTC
     workflow_dispatch:
 
 permissions: {}
@@ -11,40 +11,35 @@ env:
     RUST_BACKTRACE: 1
     RBMT_LOG_LEVEL: verbose
 
+concurrency:
+    # Scheduled and manual updates share the same bot branch.
+    group: ${{ github.workflow }}
+    queue: max
+
 jobs:
     update:
         name: Tools and Toolchains
         runs-on: ubuntu-latest
+        environment: redox-updates
         permissions:
-            contents: write
-            pull-requests: write
+            contents: read
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
 
             - name: Setup Rust Cache
-              uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2.9.1
+              uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
               with:
                   cache-on-failure: true
 
             - name: Setup cargo-rbmt
               uses: $/.github/actions/setup-rbmt
 
-            - name: Configure the Clanker's Git Identity
-              env:
-                  PGP_FINGERPRINT: ${{ secrets.REDOX_CLANKER_PGP_FINGERPRINT }}
-                  PGP_SECKEY: ${{ secrets.REDOX_CLANKER_PGP_SECKEY }}
-              run: |
-                  printf '%s' "$PGP_SECKEY" | gpg --batch --import
-                  git config user.name "Reduction-Oxidation Clanker"
-                  git config user.email "redox-clanker@luisschwab.net"
-                  git config user.signingkey "$PGP_FINGERPRINT"
-                  git config commit.gpgsign true
-
             - name: Snapshot Current Tool and Toolchain Versions
+              shell: bash
               run: |
                   cargo metadata --no-deps --format-version=1 |
                       jq --compact-output --exit-status \
@@ -55,6 +50,7 @@ jobs:
                   cargo rbmt toolchains --nightly > "$RUNNER_TEMP/nightly-before.txt"
 
             - name: Update Tools and Toolchains
+              shell: bash
               env:
                   RBMT_LOG_LEVEL: progress
               run: |
@@ -64,6 +60,7 @@ jobs:
                   cargo rbmt fmt
 
             - name: Snapshot Updated Tool and Toolchain Versions
+              shell: bash
               run: |
                   cargo metadata --no-deps --format-version=1 |
                       jq --compact-output --exit-status \
@@ -170,6 +167,18 @@ jobs:
                       core.setOutput('pr_body', prBody);
                       core.setOutput('commit_title', commitTitle);
                       core.setOutput('commit_body', commitBody);
+
+            - name: Configure the Clanker's Git Identity
+              shell: bash
+              env:
+                  PGP_FINGERPRINT: ${{ vars.REDOX_CLANKER_PGP_FINGERPRINT }}
+                  PGP_SECKEY: ${{ secrets.REDOX_CLANKER_PGP_SECKEY }}
+              run: |
+                  printf '%s' "$PGP_SECKEY" | gpg --batch --import
+                  git config user.name "Reduction-Oxidation Clanker"
+                  git config user.email "redox-clanker@luisschwab.net"
+                  git config user.signingkey "$PGP_FINGERPRINT"
+                  git config commit.gpgsign true
 
             - name: Create Pull Request
               uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1

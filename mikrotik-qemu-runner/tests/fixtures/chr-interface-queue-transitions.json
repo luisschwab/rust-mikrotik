@@ -1,0 +1,262 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether2",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*4",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*1",
+        "interface": "lo",
+        "queue": "no-queue",
+        "default-queue": "no-queue",
+        "active-queue": "no-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether2",
+        "queue": "default-small",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "default-small"
+      },
+      {
+        ".id": "*4",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*1",
+        "interface": "lo",
+        "queue": "no-queue",
+        "default-queue": "no-queue",
+        "active-queue": "no-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether2",
+        "queue": "default",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "default"
+      },
+      {
+        ".id": "*4",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*1",
+        "interface": "lo",
+        "queue": "no-queue",
+        "default-queue": "no-queue",
+        "active-queue": "no-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether2",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*4",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*1",
+        "interface": "lo",
+        "queue": "no-queue",
+        "default-queue": "no-queue",
+        "active-queue": "no-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "queue": "default-small",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "default-small"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "queue": "default",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "default"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/queue/interface/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "interface": "ether1",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*2",
+        "interface": "ether2",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      },
+      {
+        ".id": "*3",
+        "interface": "ether3",
+        "queue": "only-hardware-queue",
+        "default-queue": "only-hardware-queue",
+        "active-queue": "only-hardware-queue"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

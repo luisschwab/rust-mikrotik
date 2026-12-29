@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `RouterOS` routing print command paths.
 
 /// `RouterOS` print command `/routing/bgp/session/print`.
@@ -45,6 +47,117 @@ const ROUTING_ROUTING_TABLE_PRINT: &str = "/routing/table/print";
 /// `RouterOS` print commands in this command family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Routing {
+    /// `/routing/bfd/interface/print`.
+    RoutingBfdInterface,
+    /// `/routing/bfd/configuration/print`.
+    RoutingBfdConfiguration,
+    /// `/routing/mme/print`.
+    RoutingMme,
+    /// `/routing/rip/print`.
+    RoutingRip,
+    /// `/routing/rule/print`.
+    RoutingRule,
+    /// `/routing/route/rule/print`.
+    RoutingRouteRule,
+    /// `/routing/ospf/area/print`.
+    RoutingOspfArea,
+    /// `/routing/ospf/instance/print`.
+    RoutingOspfInstance,
+    /// `/routing/ospf/area/range/print`.
+    RoutingOspfAreaRange,
+    /// `/routing/ospf/static-neighbor/print`.
+    RoutingOspfStaticNeighbor,
+    /// `/routing/ospf/interface-template/print`.
+    RoutingOspfInterfaceTemplate,
+    /// `/routing/ospf/lsa/print`.
+    RoutingOspfLsa,
+    /// `/routing/isis/instance/print`.
+    RoutingIsisInstance,
+    /// `/routing/isis/interface-template/print`.
+    RoutingIsisInterfaceTemplate,
+    /// `/routing/isis/interface/print`.
+    RoutingIsisInterface,
+    /// `/routing/isis/lsp/print`.
+    RoutingIsisLsp,
+    /// `/routing/pimsm/instance/print`.
+    RoutingPimsmInstance,
+    /// `/routing/pimsm/interface-template/print`.
+    RoutingPimsmInterfaceTemplate,
+    /// `/routing/pimsm/static-rp/print`.
+    RoutingPimsmStaticRp,
+    /// `/routing/pimsm/bsr/candidate/print`.
+    RoutingPimsmBsrCandidate,
+    /// `/routing/pimsm/bsr/rp-candidate/print`.
+    RoutingPimsmBsrRpCandidate,
+    /// `/routing/filter/rule/print`.
+    RoutingFilterRule,
+    /// `/routing/filter/select-rule/print`.
+    RoutingFilterSelectRule,
+    /// `/routing/filter/community-list/print`.
+    RoutingCommunityList,
+    /// `/routing/filter/community-ext-list/print`.
+    RoutingExtendedCommunityList,
+    /// `/routing/filter/community-large-list/print`.
+    RoutingLargeCommunityList,
+    /// `/routing/rip/instance/print`.
+    RoutingRipInstance,
+    /// `/routing/rip/interface-template/print`.
+    RoutingRipInterfaceTemplate,
+    /// `/routing/rip/static-neighbor/print`.
+    RoutingRipStaticNeighbor,
+    /// `/routing/rip/keys/print`.
+    RoutingRipKey,
+    /// `/routing/rpki/print`.
+    RoutingRpki,
+    /// `/routing/igmp-proxy/interface/print`.
+    RoutingIgmpProxyInterface,
+    /// `/routing/gmp/print`.
+    RoutingGmp,
+    /// `/routing/fantasy/print`.
+    RoutingFantasy,
+    /// `/routing/filter/num-list/print`.
+    RoutingFilterNumList,
+    /// `RouterOS` 6 `/routing/filter/print`.
+    RoutingFilterV6,
+    /// `RouterOS` 6 `/routing/prefix-lists/print`.
+    RoutingPrefixListV6,
+    /// `RouterOS` 6 `/routing/ospf/network/print`.
+    RoutingOspfNetworkV6,
+    /// `RouterOS` 6 `/routing/rip/network/print`.
+    RoutingRipNetworkV6,
+    /// `RouterOS` 6 `/routing/bgp/network/print`.
+    RoutingBgpNetworkV6,
+    /// `RouterOS` 6 `/routing/bgp/aggregate/print`.
+    RoutingBgpAggregateV6,
+    /// `RouterOS` 6 `/routing/bgp/instance/vrf/print`.
+    RoutingBgpInstanceVrfV6,
+    /// `RouterOS` 6 `/routing/rip/interface/print`.
+    RoutingRipInterfaceV6,
+    /// `RouterOS` 6 `/routing/ospf/interface/print`.
+    RoutingOspfInterfaceV6,
+    /// `RouterOS` 6 `/routing/ospf/nbma-neighbor/print`.
+    RoutingOspfNbmaNeighborV6,
+    /// `RouterOS` 6 `/routing/ospf/sham-link/print`.
+    RoutingOspfShamLinkV6,
+    /// `/routing/ospf/virtual-link/print` on legacy releases.
+    RoutingOspfVirtualLinkV6,
+    /// `RouterOS` 6 `/routing/rip/neighbor/print`.
+    RoutingRipNeighborV6,
+    /// `RouterOS` 6 `/routing/mme/interface/print`.
+    RoutingMmeInterfaceV6,
+    /// `RouterOS` 6 `/routing/mme/network/print`.
+    RoutingMmeNetworkV6,
+    /// `RouterOS` print command `/routing/bgp/instance/print`.
+    BgpInstance,
+    /// `/routing/bgp/vpls/print`.
+    BgpVpls,
+    /// `/routing/bgp/evpn/print`.
+    BgpEvpn,
+    /// `/routing/bgp/vpn/print`.
+    BgpVpn,
+
+    /// `/routing/bgp/advertisements/print`.
+    BgpAdvertisement,
     /// `RouterOS` print command.
     BgpConnection,
     /// `RouterOS` print command.
@@ -78,6 +191,61 @@ pub enum Routing {
 impl Routing {
     /// All command variants in generated order.
     pub const ALL: &[Self] = &[
+        Self::RoutingBfdInterface,
+        Self::RoutingBfdConfiguration,
+        Self::RoutingMme,
+        Self::RoutingRip,
+        Self::RoutingRule,
+        Self::RoutingRouteRule,
+        Self::RoutingOspfArea,
+        Self::RoutingOspfInstance,
+        Self::RoutingOspfAreaRange,
+        Self::RoutingOspfStaticNeighbor,
+        Self::RoutingOspfInterfaceTemplate,
+        Self::RoutingOspfLsa,
+        Self::RoutingIsisInstance,
+        Self::RoutingIsisInterfaceTemplate,
+        Self::RoutingIsisInterface,
+        Self::RoutingIsisLsp,
+        Self::RoutingPimsmInstance,
+        Self::RoutingPimsmInterfaceTemplate,
+        Self::RoutingPimsmStaticRp,
+        Self::RoutingPimsmBsrCandidate,
+        Self::RoutingPimsmBsrRpCandidate,
+        Self::RoutingFilterRule,
+        Self::RoutingFilterSelectRule,
+        Self::RoutingCommunityList,
+        Self::RoutingExtendedCommunityList,
+        Self::RoutingLargeCommunityList,
+        Self::RoutingRipInstance,
+        Self::RoutingRipInterfaceTemplate,
+        Self::RoutingRipStaticNeighbor,
+        Self::RoutingRipKey,
+        Self::RoutingRpki,
+        Self::RoutingIgmpProxyInterface,
+        Self::RoutingGmp,
+        Self::RoutingFantasy,
+        Self::RoutingFilterNumList,
+        Self::RoutingFilterV6,
+        Self::RoutingPrefixListV6,
+        Self::RoutingOspfNetworkV6,
+        Self::RoutingRipNetworkV6,
+        Self::RoutingBgpNetworkV6,
+        Self::RoutingBgpAggregateV6,
+        Self::RoutingBgpInstanceVrfV6,
+        Self::RoutingRipInterfaceV6,
+        Self::RoutingOspfInterfaceV6,
+        Self::RoutingOspfNbmaNeighborV6,
+        Self::RoutingOspfShamLinkV6,
+        Self::RoutingOspfVirtualLinkV6,
+        Self::RoutingRipNeighborV6,
+        Self::RoutingMmeInterfaceV6,
+        Self::RoutingMmeNetworkV6,
+        Self::BgpInstance,
+        Self::BgpVpls,
+        Self::BgpEvpn,
+        Self::BgpVpn,
+        Self::BgpAdvertisement,
         Self::BgpConnection,
         Self::BgpPeer,
         Self::BgpSession,
@@ -97,6 +265,61 @@ impl Routing {
     /// Return the `RouterOS` API command path.
     pub const fn as_path(self) -> &'static str {
         match self {
+            Self::BgpAdvertisement => "/routing/bgp/advertisements/print",
+            Self::RoutingBfdInterface => "/routing/bfd/interface/print",
+            Self::RoutingBfdConfiguration => "/routing/bfd/configuration/print",
+            Self::RoutingMme => "/routing/mme/print",
+            Self::RoutingRip => "/routing/rip/print",
+            Self::RoutingRule => "/routing/rule/print",
+            Self::RoutingRouteRule => "/routing/route/rule/print",
+            Self::RoutingOspfArea => "/routing/ospf/area/print",
+            Self::RoutingOspfInstance => "/routing/ospf/instance/print",
+            Self::RoutingOspfAreaRange => "/routing/ospf/area/range/print",
+            Self::RoutingOspfStaticNeighbor => "/routing/ospf/static-neighbor/print",
+            Self::RoutingOspfInterfaceTemplate => "/routing/ospf/interface-template/print",
+            Self::RoutingOspfLsa => "/routing/ospf/lsa/print",
+            Self::RoutingIsisInstance => "/routing/isis/instance/print",
+            Self::RoutingIsisInterfaceTemplate => "/routing/isis/interface-template/print",
+            Self::RoutingIsisInterface => "/routing/isis/interface/print",
+            Self::RoutingIsisLsp => "/routing/isis/lsp/print",
+            Self::RoutingPimsmInstance => "/routing/pimsm/instance/print",
+            Self::RoutingPimsmInterfaceTemplate => "/routing/pimsm/interface-template/print",
+            Self::RoutingPimsmStaticRp => "/routing/pimsm/static-rp/print",
+            Self::RoutingPimsmBsrCandidate => "/routing/pimsm/bsr/candidate/print",
+            Self::RoutingPimsmBsrRpCandidate => "/routing/pimsm/bsr/rp-candidate/print",
+            Self::RoutingFilterRule => "/routing/filter/rule/print",
+            Self::RoutingFilterSelectRule => "/routing/filter/select-rule/print",
+            Self::RoutingCommunityList => "/routing/filter/community-list/print",
+            Self::RoutingExtendedCommunityList => "/routing/filter/community-ext-list/print",
+            Self::RoutingLargeCommunityList => "/routing/filter/community-large-list/print",
+            Self::RoutingRipInstance => "/routing/rip/instance/print",
+            Self::RoutingRipInterfaceTemplate => "/routing/rip/interface-template/print",
+            Self::RoutingRipStaticNeighbor => "/routing/rip/static-neighbor/print",
+            Self::RoutingRipKey => "/routing/rip/keys/print",
+            Self::RoutingRpki => "/routing/rpki/print",
+            Self::RoutingIgmpProxyInterface => "/routing/igmp-proxy/interface/print",
+            Self::RoutingFantasy => "/routing/fantasy/print",
+            Self::RoutingGmp => "/routing/gmp/print",
+            Self::RoutingFilterNumList => "/routing/filter/num-list/print",
+            Self::RoutingFilterV6 => "/routing/filter/print",
+            Self::RoutingPrefixListV6 => "/routing/prefix-lists/print",
+            Self::RoutingOspfNetworkV6 => "/routing/ospf/network/print",
+            Self::RoutingRipNetworkV6 => "/routing/rip/network/print",
+            Self::RoutingBgpNetworkV6 => "/routing/bgp/network/print",
+            Self::RoutingBgpAggregateV6 => "/routing/bgp/aggregate/print",
+            Self::RoutingBgpInstanceVrfV6 => "/routing/bgp/instance/vrf/print",
+            Self::RoutingRipInterfaceV6 => "/routing/rip/interface/print",
+            Self::RoutingOspfInterfaceV6 => "/routing/ospf/interface/print",
+            Self::RoutingOspfNbmaNeighborV6 => "/routing/ospf/nbma-neighbor/print",
+            Self::RoutingOspfShamLinkV6 => "/routing/ospf/sham-link/print",
+            Self::RoutingOspfVirtualLinkV6 => "/routing/ospf/virtual-link/print",
+            Self::RoutingRipNeighborV6 => "/routing/rip/neighbor/print",
+            Self::RoutingMmeInterfaceV6 => "/routing/mme/interface/print",
+            Self::RoutingMmeNetworkV6 => "/routing/mme/network/print",
+            Self::BgpVpls => "/routing/bgp/vpls/print",
+            Self::BgpEvpn => "/routing/bgp/evpn/print",
+            Self::BgpVpn => "/routing/bgp/vpn/print",
+            Self::BgpInstance => "/routing/bgp/instance/print",
             Self::BgpConnection => ROUTING_BGP_CONNECTION_PRINT,
             Self::BgpPeer => ROUTING_BGP_PEER_PRINT,
             Self::BgpSession => ROUTING_BGP_SESSION_PRINT,

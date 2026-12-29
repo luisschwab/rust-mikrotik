@@ -1,0 +1,507 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/resolve",
+    "rows": [],
+    "completion": {
+      "ret": "192.0.2.200"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/resolve",
+    "rows": [],
+    "completion": {
+      "ret": "192.0.2.201"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ping",
+    "rows": [
+      {
+        "seq": "0",
+        "host": "127.0.0.1",
+        "size": "56",
+        "ttl": "64",
+        "time": "2ms230us",
+        "sent": "1",
+        "received": "1",
+        "packet-loss": "0",
+        "min-rtt": "2ms230us",
+        "avg-rtt": "2ms230us",
+        "max-rtt": "2ms230us"
+      },
+      {
+        "seq": "1",
+        "host": "127.0.0.1",
+        "size": "56",
+        "ttl": "64",
+        "time": "765us",
+        "sent": "2",
+        "received": "2",
+        "packet-loss": "0",
+        "min-rtt": "765us",
+        "avg-rtt": "1ms497us",
+        "max-rtt": "2ms230us"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/tool/ping",
+    "rows": [
+      {
+        "seq": "0",
+        "host": "127.0.0.1",
+        "size": "56",
+        "ttl": "64",
+        "time": "279us",
+        "sent": "1",
+        "received": "1",
+        "packet-loss": "0",
+        "min-rtt": "279us",
+        "avg-rtt": "279us",
+        "max-rtt": "279us"
+      },
+      {
+        "seq": "1",
+        "host": "127.0.0.1",
+        "size": "56",
+        "ttl": "64",
+        "time": "505us",
+        "sent": "2",
+        "received": "2",
+        "packet-loss": "0",
+        "min-rtt": "279us",
+        "avg-rtt": "392us",
+        "max-rtt": "505us"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/history/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "redo": "/ip dns static remove *2\r\n",
+        "undo": "/ip dns static add address=192.0.2.201 disabled=false name=\\\r\n    audit-root-resolve-1.invalid ttl=1d type=A\r\n",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2/action:1",
+        "undoable": "true"
+      },
+      {
+        ".id": "*3",
+        "redo": "/ip dns static add address=192.0.2.201 name=\\\r\n    audit-root-resolve-1.invalid\r\n",
+        "undo": "/ip dns static remove *2\r\n",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2",
+        "undoable": "true"
+      },
+      {
+        ".id": "*2",
+        "redo": "/ip dns static remove *1\r\n",
+        "undo": "/ip dns static add address=192.0.2.200 disabled=false name=\\\r\n    audit-root-resolve-0.invalid ttl=1d type=A\r\n",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2/action:0",
+        "undoable": "true"
+      },
+      {
+        ".id": "*1",
+        "redo": "/ip dns static add address=192.0.2.200 name=\\\r\n    audit-root-resolve-0.invalid\r\n",
+        "undo": "/ip dns static remove *1\r\n",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2",
+        "undoable": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/add",
+    "rows": [],
+    "completion": {
+      "ret": "*4"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/history/print",
+    "rows": [
+      {
+        ".id": "*5",
+        "redo": "/interface bridge add name=audit-undo-bridge\r\n",
+        "undo": "/interface bridge remove audit-undo-bridge\r\n",
+        "action": "device added",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2",
+        "undoable": "true"
+      },
+      {
+        ".id": "*4",
+        "redo": "/ip dns static remove *2\r\n",
+        "undo": "/ip dns static add address=192.0.2.201 disabled=false name=\\\r\n    audit-root-resolve-1.invalid ttl=1d type=A\r\n",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2/action:1",
+        "undoable": "true"
+      },
+      {
+        ".id": "*3",
+        "redo": "/ip dns static add address=192.0.2.201 name=\\\r\n    audit-root-resolve-1.invalid\r\n",
+        "undo": "/ip dns static remove *2\r\n",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2",
+        "undoable": "true"
+      },
+      {
+        ".id": "*2",
+        "redo": "/ip dns static remove *1\r\n",
+        "undo": "/ip dns static add address=192.0.2.200 disabled=false name=\\\r\n    audit-root-resolve-0.invalid ttl=1d type=A\r\n",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2/action:0",
+        "undoable": "true"
+      },
+      {
+        ".id": "*1",
+        "redo": "/ip dns static add address=192.0.2.200 name=\\\r\n    audit-root-resolve-0.invalid\r\n",
+        "undo": "/ip dns static remove *1\r\n",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "2026-10-07 06:55:29",
+        "trace": "api:admin@10.64.1.2",
+        "undoable": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/undo",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/print",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/redo",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/interface/bridge/print",
+    "rows": [
+      {
+        ".id": "*4",
+        "name": "audit-undo-bridge",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "A6:31:A8:E8:3E:5C",
+        "protocol-mode": "rstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "vlan-filtering": "false",
+        "dhcp-snooping": "false",
+        "dhcpv6-snooping": "false",
+        "ra-guard": "false",
+        "port-cost-mode": "long",
+        "max-learned-entries": "auto",
+        "mlag-peer-port": "none",
+        "mlag-priority": "128",
+        "mlag-heartbeat": "5s",
+        "managed": "false",
+        "dynamic": "false",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/resolve",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/resolve",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "unknown parameter"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ping",
+    "rows": [
+      {
+        "seq": "0",
+        "host": "127.0.0.1",
+        "size": "56",
+        "ttl": "64",
+        "time": "3ms",
+        "sent": "1",
+        "received": "1",
+        "packet-loss": "0",
+        "min-rtt": "3ms",
+        "avg-rtt": "3ms",
+        "max-rtt": "3ms"
+      },
+      {
+        "seq": "1",
+        "host": "127.0.0.1",
+        "size": "56",
+        "ttl": "64",
+        "time": "1ms",
+        "sent": "2",
+        "received": "2",
+        "packet-loss": "0",
+        "min-rtt": "1ms",
+        "avg-rtt": "2ms",
+        "max-rtt": "3ms"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/tool/ping",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/history/print",
+    "rows": [
+      {
+        ".id": "*7",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      },
+      {
+        ".id": "*5",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      },
+      {
+        ".id": "*3",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      },
+      {
+        ".id": "*1",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/bridge/add",
+    "rows": [],
+    "completion": {
+      "ret": "*3"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/history/print",
+    "rows": [
+      {
+        ".id": "*9",
+        "action": "device added",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      },
+      {
+        ".id": "*7",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      },
+      {
+        ".id": "*5",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      },
+      {
+        ".id": "*3",
+        "action": "static dns entry removed",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      },
+      {
+        ".id": "*1",
+        "action": "static dns entry added",
+        "by": "admin",
+        "policy": "write",
+        "time": "oct/07/2026 06:56:28",
+        "undoable": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/undo",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/bridge/print",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/redo",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/interface/bridge/print",
+    "rows": [
+      {
+        ".id": "*3",
+        "name": "audit-undo-bridge",
+        "mtu": "auto",
+        "actual-mtu": "1500",
+        "l2mtu": "65535",
+        "arp": "enabled",
+        "arp-timeout": "auto",
+        "mac-address": "76:E1:D6:E6:8E:76",
+        "protocol-mode": "rstp",
+        "fast-forward": "true",
+        "igmp-snooping": "false",
+        "auto-mac": "true",
+        "ageing-time": "5m",
+        "priority": "0x8000",
+        "max-message-age": "20s",
+        "forward-delay": "15s",
+        "transmit-hold-count": "6",
+        "vlan-filtering": "false",
+        "dhcp-snooping": "false",
+        "running": "true",
+        "disabled": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/resolve",
+    "rows": [],
+    "completion": {
+      "ret": "192.0.2.200"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/resolve",
+    "rows": [],
+    "completion": {
+      "ret": "192.0.2.201"
+    },
+    "traps": []
+  }
+]

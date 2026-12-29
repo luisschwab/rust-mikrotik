@@ -1,0 +1,39 @@
+[
+  {
+    "router_os_version": "7.24.5",
+    "phase": "waiting",
+    "command": "/ip/dhcp-server/lease/print",
+    "rows": [
+      {
+        ".id": "*2",
+        "active-address": "198.51.100.20",
+        "active-client-id": "1:2:52:0:0:0:2",
+        "active-mac-address": "02:52:00:00:00:02",
+        "active-server": "audit-live-dhcp",
+        "address": "198.51.100.20",
+        "address-lists": "audit-dhcp-one,audit-dhcp-two",
+        "age": "6s",
+        "allow-dual-stack-queue": "false",
+        "always-broadcast": "true",
+        "blocked": "false",
+        "client-id": "1:2:52:0:0:0:2",
+        "disabled": "false",
+        "dynamic": "false",
+        "expires-after": "2m56s",
+        "host-name": "audit-dhcp-client",
+        "last-seen": "4s",
+        "lease-time": "3m",
+        "mac-address": "02:52:00:00:00:02",
+        "queue-type": "default-small",
+        "radius": "false",
+        "rate-limit": "1M/2M",
+        "reconfigure-key": "<redacted>",
+        "reconfigure-last-sent": "0",
+        "reconfigure-status": "Waiting to send FORCERENEW",
+        "server": "audit-live-dhcp",
+        "status": "bound",
+        "use-src-mac": "true"
+      }
+    ]
+  }
+]

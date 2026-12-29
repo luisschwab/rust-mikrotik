@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Error types for the MikroTik protocol implementation.
 //!
 //! This module provides a unified error hierarchy covering all levels of
@@ -126,8 +128,6 @@ pub enum TrapCategoryError {
         /// The key of the invalid attribute.
         key: String,
     },
-    /// The required `message` attribute is missing from a trap response.
-    MissingMessageAttribute,
 }
 
 impl fmt::Display for TrapCategoryError {
@@ -136,7 +136,6 @@ impl fmt::Display for TrapCategoryError {
             Self::Invalid(error) => write!(f, "Invalid trap category value: {error}"),
             Self::OutOfRange(value) => write!(f, "Trap category out of range: {value} (valid range: 0-7)"),
             Self::InvalidAttribute { key } => write!(f, "Invalid trap attribute: key={key}"),
-            Self::MissingMessageAttribute => write!(f, "Missing message attribute in trap response"),
         }
     }
 }
@@ -311,10 +310,6 @@ mod tests {
             ),
             "Invalid trap attribute: key=detail"
         );
-        assert_eq!(
-            format!("{}", TrapCategoryError::MissingMessageAttribute),
-            "Missing message attribute in trap response"
-        );
     }
 
     #[test]
@@ -369,7 +364,7 @@ mod tests {
         let trap = TrapResponse {
             tag: TEST_TAG,
             category: Some(TrapCategory::APIFailure),
-            message: String::from("denied"),
+            message: Some(String::from("denied")),
         };
         assert!(format!("{}", LoginError::Authentication(trap)).contains("authentication failed: TrapResponse"));
         assert_eq!(

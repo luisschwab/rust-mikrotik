@@ -1,0 +1,68 @@
+[
+  {
+    "path": "routing,bfd,configuration,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "address-list | addresses | forbid-bfd | interfaces | min-rx | ...",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "path": "routing,bgp,template,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "afi | as | cisco-vpls-nlri-len-fmt | hold-time | input.accept-communities | ...",
+        "type": "syntax"
+      }
+    ]
+  },
+  {
+    "path": "routing,isis,instance,unset,value-name",
+    "router_os_version": "7.24.5",
+    "rows": [
+      {
+        "nested": "0",
+        "nonorm": "false",
+        "symbol": "ValueName",
+        "symbol-type": "definition",
+        "text": "",
+        "type": "syntax"
+      },
+      {
+        "nested": "1",
+        "nonorm": "false",
+        "symbol": "",
+        "symbol-type": "definition",
+        "text": "in-filter-chain | l1.lsp-max-age | l1.lsp-max-size | l1.lsp-refresh-interval | l1.lsp-update-interval | ...",
+        "type": "syntax"
+      }
+    ]
+  }
+]

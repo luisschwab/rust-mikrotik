@@ -18,5 +18,9 @@ mikrotik-types = { path = "../mikrotik-types" }
 # External Dependencies
 serde = { workspace = true }
 
+[dev-dependencies]
+serde_json = { workspace = true, features = ["std"] }
+toml = { version = "0.8.23" }
+
 [lints]
 workspace = true

@@ -1,0 +1,173 @@
+[
+  [
+    {
+      ".id": "*1",
+      ".nextid": "*2",
+      "src-address": "198.19.5.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule0"
+    },
+    {
+      ".id": "*2",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      ".nextid": "*2",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule0"
+    },
+    {
+      ".id": "*2",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      ".nextid": "*2",
+      "src-address": "198.19.5.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule0"
+    },
+    {
+      ".id": "*2",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      ".nextid": "*2",
+      "src-address": "198.19.5.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "false",
+      "disabled": "false",
+      "comment": "auditCaptureScopedRule0"
+    },
+    {
+      ".id": "*2",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      ".nextid": "*2",
+      "src-address": "198.19.5.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule0"
+    },
+    {
+      ".id": "*2",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    }
+  ],
+  [
+    {
+      ".id": "*2",
+      ".nextid": "*1",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    },
+    {
+      ".id": "*1",
+      ".nextid": "*FFFFFFFF",
+      "src-address": "198.19.5.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule0"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      ".nextid": "*2",
+      "src-address": "198.19.5.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule0"
+    },
+    {
+      ".id": "*2",
+      ".nextid": "*1",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    }
+  ],
+  [
+    {
+      ".id": "*1",
+      ".nextid": "*2",
+      "src-address": "198.19.9.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule0"
+    },
+    {
+      ".id": "*2",
+      ".nextid": "*1",
+      "src-address": "198.19.6.0/24",
+      "action": "lookup",
+      "table": "main",
+      "inactive": "true",
+      "disabled": "true",
+      "comment": "auditCaptureScopedRule1"
+    }
+  ],
+  []
+]

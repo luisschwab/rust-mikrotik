@@ -1,0 +1,1024 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "inactive": "true",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "alert",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null6",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "peers": "",
+        "dynamic": "false",
+        "egress": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048575",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "alert",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null6",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "none",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "inactive": "true",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048575",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "alert",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null6",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048575",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1048576",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "alert",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "expl-null6",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.20.7",
+    "command": "/mpls/ldp/remote-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "vrf": "main",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "inactive": "true",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/ldp/neighbor/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "transport": "192.0.2.200",
+        "send-targeted": "false",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "none",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/local-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "impl-null",
+        "peers": "",
+        "dynamic": "false",
+        "egress": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/mpls/remote-bindings/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "dst-address": "192.0.2.0/24",
+        "label": "1000",
+        "nexthop": "192.0.2.200",
+        "active": "false",
+        "dynamic": "false",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "true",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  },
+  {
+    "version": "7.24.5",
+    "command": "/mpls/ldp/local-mapping/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "label": "1000",
+        "inactive": "true",
+        "disabled": "false",
+        "comment": "audit-static-mpls"
+      }
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 //! Wire-format codec for MikroTik API length-prefixed words and sentences.
 //!
 //! The MikroTik RouterOS API uses a binary, length-prefixed protocol.

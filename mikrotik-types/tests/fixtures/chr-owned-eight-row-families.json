@@ -1,0 +1,1326 @@
+[
+  {
+    "version": "7.24.5",
+    "command": "/ip/address/add",
+    "rows": [],
+    "completion": {
+      "ret": "*2"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/address/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "10.64.1.100/24",
+        "network": "10.64.1.0",
+        "interface": "ether1",
+        "actual-interface": "ether1",
+        "vrf": "main",
+        "invalid": "false",
+        "dynamic": "true",
+        "slave": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "address": "198.18.200.10/32",
+        "network": "198.18.200.10",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "vrf": "main",
+        "invalid": "false",
+        "dynamic": "false",
+        "slave": "false",
+        "disabled": "true",
+        "comment": "auditCaptureAddress"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/address/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/address/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "10.64.1.100/24",
+        "network": "10.64.1.0",
+        "interface": "ether1",
+        "actual-interface": "ether1",
+        "vrf": "main",
+        "invalid": "false",
+        "dynamic": "true",
+        "slave": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "address": "198.18.200.10/32",
+        "network": "198.18.200.10",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "vrf": "main",
+        "invalid": "false",
+        "dynamic": "false",
+        "slave": "false",
+        "disabled": "true",
+        "comment": "auditCaptureAddress"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/address/add",
+    "rows": [],
+    "completion": {
+      "ret": "*4"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/address/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "::1/128",
+        "from-pool": "",
+        "interface": "lo",
+        "actual-interface": "lo",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "address": "fe80::52:ff:fe00:1/64",
+        "from-pool": "",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "true",
+        "link-local": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "address": "fe80::52:ff:fe00:0/64",
+        "from-pool": "",
+        "interface": "ether1",
+        "actual-interface": "ether1",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "true",
+        "link-local": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "address": "2001:db8:200::10/128",
+        "from-pool": "",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "false",
+        "global": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "true",
+        "comment": "auditCaptureAddress"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/address/get",
+    "rows": [],
+    "completion": {
+      "ret": "false"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/address/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ipv6/address/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "::1/128",
+        "from-pool": "",
+        "interface": "lo",
+        "actual-interface": "lo",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "address": "fe80::52:ff:fe00:1/64",
+        "from-pool": "",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "true",
+        "link-local": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*3",
+        "address": "fe80::52:ff:fe00:0/64",
+        "from-pool": "",
+        "interface": "ether1",
+        "actual-interface": "ether1",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "true",
+        "link-local": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "false"
+      },
+      {
+        ".id": "*4",
+        "address": "2001:db8:200::10/128",
+        "from-pool": "",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "vrf": "main",
+        "eui-64": "false",
+        "advertise": "false",
+        "no-dad": "false",
+        "auto-link-local": "true",
+        "invalid": "false",
+        "dynamic": "false",
+        "global": "true",
+        "slave": "false",
+        "deprecated": "false",
+        "disabled": "true",
+        "comment": "auditCaptureAddress"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-client/option/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*FFFFFFF4",
+        "name": "clientid_duid",
+        "code": "61",
+        "value": "0xff$(CLIENT_DUID)",
+        "raw-value": "ff",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF5",
+        "name": "clientid",
+        "code": "61",
+        "value": "0x01$(CLIENT_MAC)",
+        "raw-value": "01",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF6",
+        "name": "hostname",
+        "code": "12",
+        "value": "$(HOSTNAME)",
+        "raw-value": "434852",
+        "default": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-client/option/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureClientOption"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-client/option/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*FFFFFFF4",
+        "name": "clientid_duid",
+        "code": "61",
+        "value": "0xff$(CLIENT_DUID)",
+        "raw-value": "ff",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF5",
+        "name": "clientid",
+        "code": "61",
+        "value": "0x01$(CLIENT_MAC)",
+        "raw-value": "01",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF6",
+        "name": "hostname",
+        "code": "12",
+        "value": "$(HOSTNAME)",
+        "raw-value": "434852",
+        "default": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureServerOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureServerOption"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureServerOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/sets/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureServerOption"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/sets/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureOptionSet"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/sets/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/ip/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureServerOption"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/table/add",
+    "rows": [],
+    "completion": {
+      "ret": "*400"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/table/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "main",
+        "fib": "",
+        "dynamic": "true",
+        "invalid": "false"
+      },
+      {
+        ".id": "*400",
+        "name": "auditCaptureTable",
+        "invalid": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/table/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureTable"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/table/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/routing/table/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "main",
+        "fib": "",
+        "dynamic": "true",
+        "invalid": "false"
+      },
+      {
+        ".id": "*400",
+        "name": "auditCaptureTable",
+        "invalid": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureScript",
+        "owner": "admin",
+        "policy": "read,write,test",
+        "dont-require-permissions": "false",
+        "run-count": "0",
+        "source": ":local audit 1;",
+        "invalid": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureScript"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/get",
+    "rows": [],
+    "completion": {
+      "ret": "read;write;test"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/script/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureScript",
+        "owner": "admin",
+        "policy": "read,write,test",
+        "dont-require-permissions": "false",
+        "run-count": "0",
+        "source": ":local audit 1;",
+        "invalid": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/logging/action/add",
+    "rows": [],
+    "completion": {
+      "ret": "*4"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/logging/action/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "memory",
+        "target": "memory",
+        "memory-lines": "1000",
+        "memory-stop-on-full": "false",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*1",
+        "name": "disk",
+        "target": "disk",
+        "disk-file-name": "log",
+        "disk-lines-per-file": "1000",
+        "disk-file-count": "2",
+        "disk-stop-on-full": "false",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "echo",
+        "target": "echo",
+        "remember": "true",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*3",
+        "name": "remote",
+        "target": "remote",
+        "remote": "0.0.0.0",
+        "remote-port": "514",
+        "src-address": "0.0.0.0",
+        "remote-log-format": "default",
+        "remote-protocol": "udp",
+        "vrf": "main",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureMemory",
+        "target": "memory",
+        "memory-lines": "32",
+        "memory-stop-on-full": "false",
+        "default": "false",
+        "managed": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/logging/action/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureMemory"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/logging/action/get",
+    "rows": [],
+    "completion": {
+      "ret": "32"
+    },
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/logging/action/reset",
+    "rows": [],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "7.24.5",
+    "command": "/system/logging/action/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "memory",
+        "target": "memory",
+        "memory-lines": "1000",
+        "memory-stop-on-full": "false",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*1",
+        "name": "disk",
+        "target": "disk",
+        "disk-file-name": "log",
+        "disk-lines-per-file": "1000",
+        "disk-file-count": "2",
+        "disk-stop-on-full": "false",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*2",
+        "name": "echo",
+        "target": "echo",
+        "remember": "true",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*3",
+        "name": "remote",
+        "target": "remote",
+        "remote": "0.0.0.0",
+        "remote-port": "514",
+        "src-address": "0.0.0.0",
+        "remote-log-format": "default",
+        "remote-protocol": "udp",
+        "vrf": "main",
+        "default": "true",
+        "managed": "false"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureMemory",
+        "target": "memory",
+        "memory-lines": "32",
+        "memory-stop-on-full": "false",
+        "default": "false",
+        "managed": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/address/add",
+    "rows": [],
+    "completion": {
+      "ret": "*2"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/address/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "10.64.1.100/24",
+        "network": "10.64.1.0",
+        "interface": "ether1",
+        "actual-interface": "ether1",
+        "invalid": "false",
+        "dynamic": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "address": "198.18.200.10/32",
+        "network": "198.18.200.10",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureAddress"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/address/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/address/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "address": "10.64.1.100/24",
+        "network": "10.64.1.0",
+        "interface": "ether1",
+        "actual-interface": "ether1",
+        "invalid": "false",
+        "dynamic": "true",
+        "disabled": "false"
+      },
+      {
+        ".id": "*2",
+        "address": "198.18.200.10/32",
+        "network": "198.18.200.10",
+        "interface": "ether2",
+        "actual-interface": "ether2",
+        "invalid": "false",
+        "dynamic": "false",
+        "disabled": "true",
+        "comment": "auditCaptureAddress"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/address/add",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ipv6/address/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-client/option/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*FFFFFFF4",
+        "name": "clientid_duid",
+        "code": "61",
+        "value": "0xff$(CLIENT_DUID)",
+        "raw-value": "ff",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF5",
+        "name": "clientid",
+        "code": "61",
+        "value": "0x01$(CLIENT_MAC)",
+        "raw-value": "01",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF6",
+        "name": "hostname",
+        "code": "12",
+        "value": "$(HOSTNAME)",
+        "raw-value": "4d696b726f54696b",
+        "default": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-client/option/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureClientOption"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-client/option/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-client/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureClientOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      },
+      {
+        ".id": "*FFFFFFF4",
+        "name": "clientid_duid",
+        "code": "61",
+        "value": "0xff$(CLIENT_DUID)",
+        "raw-value": "ff",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF5",
+        "name": "clientid",
+        "code": "61",
+        "value": "0x01$(CLIENT_MAC)",
+        "raw-value": "01",
+        "default": "true"
+      },
+      {
+        ".id": "*FFFFFFF6",
+        "name": "hostname",
+        "code": "12",
+        "value": "$(HOSTNAME)",
+        "raw-value": "4d696b726f54696b",
+        "default": "true"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureServerOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureServerOption"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureServerOption",
+        "code": "200",
+        "value": "0x0102",
+        "raw-value": "0102"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/sets/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureServerOption"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/sets/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureOptionSet"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/sets/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/ip/dhcp-server/option/sets/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureOptionSet",
+        "options": "auditCaptureServerOption"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/table/add",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/routing/table/print",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command prefix"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/add",
+    "rows": [],
+    "completion": {
+      "ret": "*1"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureScript",
+        "owner": "admin",
+        "policy": "read,write,test",
+        "dont-require-permissions": "false",
+        "run-count": "0",
+        "source": ":local audit 1;",
+        "invalid": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureScript"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/get",
+    "rows": [],
+    "completion": {
+      "ret": "read;write;test"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/script/print",
+    "rows": [
+      {
+        ".id": "*1",
+        "name": "auditCaptureScript",
+        "owner": "admin",
+        "policy": "read,write,test",
+        "dont-require-permissions": "false",
+        "run-count": "0",
+        "source": ":local audit 1;",
+        "invalid": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/logging/action/add",
+    "rows": [],
+    "completion": {
+      "ret": "*4"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/logging/action/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "memory",
+        "target": "memory",
+        "memory-lines": "1000",
+        "memory-stop-on-full": "false",
+        "default": "true"
+      },
+      {
+        ".id": "*1",
+        "name": "disk",
+        "target": "disk",
+        "disk-file-name": "log",
+        "disk-lines-per-file": "1000",
+        "disk-file-count": "2",
+        "disk-stop-on-full": "false",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "echo",
+        "target": "echo",
+        "remember": "true",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "remote",
+        "target": "remote",
+        "remote": "0.0.0.0",
+        "remote-port": "514",
+        "src-address": "0.0.0.0",
+        "bsd-syslog": "false",
+        "syslog-time-format": "bsd-syslog",
+        "syslog-facility": "daemon",
+        "syslog-severity": "auto",
+        "default": "true"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureMemory",
+        "target": "memory",
+        "memory-lines": "32",
+        "memory-stop-on-full": "false",
+        "default": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/logging/action/get",
+    "rows": [],
+    "completion": {
+      "ret": "auditCaptureMemory"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/logging/action/get",
+    "rows": [],
+    "completion": {
+      "ret": "32"
+    },
+    "traps": []
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/logging/action/reset",
+    "rows": [],
+    "completion": {},
+    "traps": [
+      {
+        "message": "no such command"
+      }
+    ]
+  },
+  {
+    "version": "6.49.22",
+    "command": "/system/logging/action/print",
+    "rows": [
+      {
+        ".id": "*0",
+        "name": "memory",
+        "target": "memory",
+        "memory-lines": "1000",
+        "memory-stop-on-full": "false",
+        "default": "true"
+      },
+      {
+        ".id": "*1",
+        "name": "disk",
+        "target": "disk",
+        "disk-file-name": "log",
+        "disk-lines-per-file": "1000",
+        "disk-file-count": "2",
+        "disk-stop-on-full": "false",
+        "default": "true"
+      },
+      {
+        ".id": "*2",
+        "name": "echo",
+        "target": "echo",
+        "remember": "true",
+        "default": "true"
+      },
+      {
+        ".id": "*3",
+        "name": "remote",
+        "target": "remote",
+        "remote": "0.0.0.0",
+        "remote-port": "514",
+        "src-address": "0.0.0.0",
+        "bsd-syslog": "false",
+        "syslog-time-format": "bsd-syslog",
+        "syslog-facility": "daemon",
+        "syslog-severity": "auto",
+        "default": "true"
+      },
+      {
+        ".id": "*4",
+        "name": "auditCaptureMemory",
+        "target": "memory",
+        "memory-lines": "32",
+        "memory-stop-on-full": "false",
+        "default": "false"
+      }
+    ],
+    "completion": {},
+    "traps": []
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "router_os_version": "6.49.22",
+    "row": {
+      ".id": "*1",
+      "address": "198.51.100.0/24",
+      "gateway": "198.51.100.1",
+      "dns-server": "",
+      "wins-server": "",
+      "ntp-server": "",
+      "caps-manager": "198.51.100.4,198.51.100.5",
+      "dhcp-option": "",
+      "dynamic": "false"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "row": {
+      ".id": "*1",
+      "address": "198.51.100.0/24",
+      "gateway": "198.51.100.1",
+      "dns-server": "",
+      "wins-server": "",
+      "ntp-server": "",
+      "caps-manager": "198.51.100.4,198.51.100.5",
+      "dhcp-option": "",
+      "dynamic": "false"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "row": {
+      ".id": "*1",
+      "address": "198.51.100.0/24",
+      "caps-manager": "",
+      "dhcp-option": "",
+      "dns-server": "198.51.100.1,198.51.100.2",
+      "domain": "audit.invalid",
+      "dynamic": "false",
+      "gateway": "198.51.100.1",
+      "ntp-server": "198.51.100.1,198.51.100.2",
+      "wins-server": "198.51.100.3"
+    }
+  },
+  {
+    "router_os_version": "7.20.7",
+    "row": {
+      ".id": "*1",
+      "address": "198.51.100.0/24",
+      "caps-manager": "",
+      "dhcp-option": "",
+      "dns-server": "198.51.100.1,198.51.100.2",
+      "domain": "audit.invalid",
+      "dynamic": "false",
+      "gateway": "198.51.100.1",
+      "ntp-server": "198.51.100.1,198.51.100.2",
+      "wins-server": "198.51.100.3"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "row": {
+      ".id": "*1",
+      "address": "198.51.100.0/24",
+      "caps-manager": "",
+      "dhcp-option": "",
+      "dns-server": "198.51.100.1,198.51.100.2",
+      "domain": "audit.invalid",
+      "dynamic": "false",
+      "gateway": "198.51.100.1",
+      "ntp-server": "198.51.100.1,198.51.100.2",
+      "wins-server": "198.51.100.3"
+    }
+  }
+]

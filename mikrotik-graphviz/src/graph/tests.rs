@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 use core::net::SocketAddr;
 use std::collections::BTreeSet;
 
@@ -22,15 +24,13 @@ use mikrotik_types::topology::TopologyLink;
 
 use super::rank::is_radio_name;
 use super::*;
-use crate::constants::GRAPHVIZ_LAYERED_LAYOUT;
-use crate::constants::GRAPHVIZ_RECURSIVE_RADIAL_LAYOUT;
+use crate::Layout;
 use crate::constants::GRAPHVIZ_SECTION_BORDER_Y;
 use crate::constants::GRAPHVIZ_SECTION_CORE_Y;
 use crate::constants::GRAPHVIZ_SECTION_CUSTOMER_Y;
 use crate::constants::GRAPHVIZ_SECTION_NODE_SPACING;
 use crate::constants::GRAPHVIZ_SECTION_OWNED_BGP_Y;
 use crate::constants::GRAPHVIZ_SECTION_UPSTREAM_Y;
-use crate::constants::GRAPHVIZ_SFDP_LAYOUT;
 use crate::snapshot::GraphSnapshot;
 
 #[test]
@@ -56,7 +56,7 @@ fn layered_rank_uses_seed_context_and_bgp_state_not_names() {
         root_node: Some(edge_border.to_string()),
         seed_nodes: vec![edge_border.to_string(), secondary_seed.to_string()],
         owned_bgp_nodes: vec![owned_bgp.to_string()],
-        ..DotExportOptions::for_layout(GRAPHVIZ_LAYERED_LAYOUT)
+        ..DotExportOptions::for_layout(Layout::Layered)
     };
 
     assert_eq!(
@@ -84,7 +84,7 @@ fn sfdp_output_anchors_all_seed_nodes_to_edge_border_rank() {
     let options = DotExportOptions {
         root_node: Some(root.to_string()),
         seed_nodes: vec![root.to_string(), secondary_seed.to_string()],
-        ..DotExportOptions::for_layout(GRAPHVIZ_SFDP_LAYOUT)
+        ..DotExportOptions::for_layout(Layout::Sfdp)
     };
 
     let dot = graph.to_graphviz_dot_with_options(&options);
@@ -122,7 +122,7 @@ fn recursive_radial_layout_uses_horizontal_kind_sections() {
     let options = DotExportOptions {
         root_node: Some(border.to_string()),
         owned_bgp_nodes: vec![owned_bgp.to_string()],
-        ..DotExportOptions::for_layout(GRAPHVIZ_RECURSIVE_RADIAL_LAYOUT)
+        ..DotExportOptions::for_layout(Layout::RecursiveRadial)
     };
 
     let positions = recursive_radial_positions(&graph, &graphviz_edges, &visible_nodes, &options);
@@ -160,7 +160,7 @@ fn radio_chain_uses_uncapped_downstream_depth() {
     };
     let options = DotExportOptions {
         root_node: Some(border.to_string()),
-        ..DotExportOptions::for_layout(GRAPHVIZ_SFDP_LAYOUT)
+        ..DotExportOptions::for_layout(Layout::Sfdp)
     };
 
     assert_eq!(graphviz_rank(&radio_a, &graph, &options), GRAPHVIZ_RANK_CORE_OSPF);
@@ -191,7 +191,7 @@ fn sfdp_output_adds_invisible_radio_chain_constraints() {
     };
     let options = DotExportOptions {
         root_node: Some(border.to_string()),
-        ..DotExportOptions::for_layout(GRAPHVIZ_SFDP_LAYOUT)
+        ..DotExportOptions::for_layout(Layout::Sfdp)
     };
 
     let dot = graph.to_graphviz_dot_with_options(&options);
@@ -210,7 +210,7 @@ fn graph_adds_wireless_edge_from_collected_radio_neighbor_evidence() {
 
     let snapshots = vec![snapshot_router, snapshot_radio].into_boxed_slice();
     let graph = build_graph_with_neighbor_evidence(
-        snapshots.as_ref(),
+        snapshots,
         [InferredNeighborEvidence {
             neighbor: graph_neighbor("ether1", "bridge", "10.100.0.230", "Sonata-Orbitel"),
             local_node: router,
@@ -235,7 +235,7 @@ fn graph_does_not_add_wireless_edge_from_plain_neighbor_evidence() {
 
     let snapshots = vec![snapshot_a, snapshot_b].into_boxed_slice();
     let graph = build_graph_with_neighbor_evidence(
-        snapshots.as_ref(),
+        snapshots,
         [InferredNeighborEvidence {
             neighbor: graph_neighbor("ether1", "ether2", "10.0.0.2", "Rt_B"),
             local_node: router_a,
@@ -258,7 +258,7 @@ fn graph_does_not_turn_shared_location_tokens_into_wireless_cliques() {
 
     let snapshots = vec![snapshot_a, snapshot_b].into_boxed_slice();
     let graph = build_graph_with_neighbor_evidence(
-        snapshots.as_ref(),
+        snapshots,
         [InferredNeighborEvidence {
             neighbor: graph_neighbor("bridge", "wlan1", "10.100.0.149", "CTC_INFRAERO-PATIO"),
             local_node: radio_a,
@@ -271,7 +271,6 @@ fn graph_does_not_turn_shared_location_tokens_into_wireless_cliques() {
 }
 
 #[test]
-#[allow(clippy::large_stack_arrays)]
 fn one_sided_legacy_registration_creates_confidence_95_wireless_edge() {
     let ap = key("serial-ap");
     let station = key("serial-station");
@@ -291,7 +290,7 @@ fn one_sided_legacy_registration_creates_confidence_95_wireless_edge() {
             ..WirelessRegistration::default()
         });
 
-    let graph = build_graph(&[snapshot_ap, snapshot_station], []);
+    let graph = build_graph(vec![snapshot_ap, snapshot_station], []);
 
     assert_eq!(graph.edges.len(), 1);
     assert!(graph.edges[0].is_registration_wireless());
@@ -301,7 +300,6 @@ fn one_sided_legacy_registration_creates_confidence_95_wireless_edge() {
 }
 
 #[test]
-#[allow(clippy::large_stack_arrays)]
 fn reciprocal_mixed_stack_registration_collapses_to_confidence_100() {
     let legacy = key("serial-legacy");
     let wifi = key("serial-wifi");
@@ -331,7 +329,7 @@ fn reciprocal_mixed_stack_registration_collapses_to_confidence_100() {
             ..WifiRegistration::default()
         });
 
-    let graph = build_graph(&[snapshot_legacy, snapshot_wifi], []);
+    let graph = build_graph(vec![snapshot_legacy, snapshot_wifi], []);
 
     assert_eq!(graph.edges.len(), 1);
     assert!(graph.edges[0].is_registration_wireless());
@@ -339,7 +337,6 @@ fn reciprocal_mixed_stack_registration_collapses_to_confidence_100() {
 }
 
 #[test]
-#[allow(clippy::large_stack_arrays)]
 fn duplicate_peer_mac_does_not_create_registration_edge_or_anonymous_node() {
     let ap = key("serial-ap");
     let station_a = key("serial-station-a");
@@ -361,7 +358,7 @@ fn duplicate_peer_mac_does_not_create_registration_edge_or_anonymous_node() {
             ..WirelessRegistration::default()
         });
 
-    let graph = build_graph(&[snapshot_ap, snapshot_a, snapshot_b], []);
+    let graph = build_graph(vec![snapshot_ap, snapshot_a, snapshot_b], []);
 
     assert!(!graph.edges.iter().any(TopologyLink::is_registration_wireless));
     assert_eq!(graph.nodes.len(), 3);
@@ -379,7 +376,7 @@ fn successfully_collected_empty_wifi_table_suppresses_name_fallback() {
 
     let snapshots = vec![snapshot_router, snapshot_radio].into_boxed_slice();
     let graph = build_graph_with_neighbor_evidence(
-        snapshots.as_ref(),
+        snapshots,
         [InferredNeighborEvidence {
             neighbor: graph_neighbor("ether1", "wifi1", "10.100.0.230", "Sonata-Orbitel"),
             local_node: router,
@@ -413,7 +410,7 @@ fn unresolved_live_wifi_registration_allows_name_fallback_without_anonymous_node
 
     let snapshots = vec![snapshot_router, snapshot_radio].into_boxed_slice();
     let graph = build_graph_with_neighbor_evidence(
-        snapshots.as_ref(),
+        snapshots,
         [InferredNeighborEvidence {
             neighbor: graph_neighbor("ether1", "wifi1", "10.100.0.230", "Sonata-Orbitel"),
             local_node: router,
@@ -429,7 +426,6 @@ fn unresolved_live_wifi_registration_allows_name_fallback_without_anonymous_node
 }
 
 #[test]
-#[allow(clippy::large_stack_arrays)]
 fn reciprocal_mndp_on_radio_ethernet_creates_physical_attachment() {
     let router = key("serial-router");
     let radio = key("serial-radio");
@@ -455,7 +451,7 @@ fn reciprocal_mndp_on_radio_ethernet_creates_physical_attachment() {
         "6C:3B:6B:32:42:45",
     );
 
-    let graph = build_graph(&[snapshot_router, snapshot_radio], []);
+    let graph = build_graph(vec![snapshot_router, snapshot_radio], []);
     let attachment = graph
         .edges
         .iter()
@@ -477,7 +473,6 @@ fn reciprocal_mndp_on_radio_ethernet_creates_physical_attachment() {
 }
 
 #[test]
-#[allow(clippy::large_stack_arrays)]
 fn mndp_seen_on_radio_wireless_interface_does_not_create_attachment() {
     let router = key("serial-router");
     let radio = key("serial-radio");
@@ -503,13 +498,12 @@ fn mndp_seen_on_radio_wireless_interface_does_not_create_attachment() {
         "00:11:22:33:44:01",
     );
 
-    let graph = build_graph(&[snapshot_router, snapshot_radio], []);
+    let graph = build_graph(vec![snapshot_router, snapshot_radio], []);
 
     assert!(!graph.edges.iter().any(TopologyLink::is_mndp_attachment));
 }
 
 #[test]
-#[allow(clippy::large_stack_arrays)]
 fn ambiguous_reciprocal_mndp_radio_ethernet_neighbors_do_not_create_attachments() {
     let router_a = key("serial-router-a");
     let router_b = key("serial-router-b");
@@ -553,7 +547,7 @@ fn ambiguous_reciprocal_mndp_radio_ethernet_neighbors_do_not_create_attachments(
         "00:11:22:33:44:02",
     );
 
-    let graph = build_graph(&[snapshot_a, snapshot_b, snapshot_radio], []);
+    let graph = build_graph(vec![snapshot_a, snapshot_b, snapshot_radio], []);
 
     assert!(!graph.edges.iter().any(TopologyLink::is_mndp_attachment));
 }

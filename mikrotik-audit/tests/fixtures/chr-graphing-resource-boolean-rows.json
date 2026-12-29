@@ -1,0 +1,44 @@
+[
+  {
+    "router_os_version": "7.20.7",
+    "command": "/tool/graphing/resource/print",
+    "fixture": "menu:/tool/graphing/resource",
+    "model": "mikrotik_types::api::tool::additional::ToolGraphingResource",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "allow-address": "192.0.2.10/32",
+      "disabled": "true",
+      "store-on-disk": "false"
+    }
+  },
+  {
+    "router_os_version": "7.24.5",
+    "command": "/tool/graphing/resource/print",
+    "fixture": "menu:/tool/graphing/resource",
+    "model": "mikrotik_types::api::tool::additional::ToolGraphingResource",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "allow-address": "192.0.2.10/32",
+      "disabled": "true",
+      "store-on-disk": "false"
+    }
+  },
+  {
+    "router_os_version": "6.49.22",
+    "command": "/tool/graphing/resource/print",
+    "fixture": "menu:/tool/graphing/resource",
+    "model": "mikrotik_types::api::tool::additional::ToolGraphingResource",
+    "projection": null,
+    "synthetic_fields": [],
+    "row": {
+      ".id": "*1",
+      "allow-address": "192.0.2.10/32",
+      "disabled": "true",
+      "store-on-disk": "false"
+    }
+  }
+]

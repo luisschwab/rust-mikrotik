@@ -8,6 +8,7 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::process;
 
+use tokio::time::timeout;
 use xshell::Shell;
 
 use super::*;
@@ -107,8 +108,8 @@ fn linked_interface_index_comes_from_the_routeros_ethernet_name() {
     assert_eq!(MikrotikD::link_interface_index(&endpoint), 3);
 }
 
-#[test]
-fn start_builds_qemu_artifacts_and_both_sides_of_socket_links() {
+#[tokio::test]
+async fn start_builds_qemu_artifacts_and_both_sides_of_socket_links() {
     let root = std::env::temp_dir().join(format!("mikrotikd-start-test-{}", process::id()));
     if root.exists() {
         fs::remove_dir_all(&root).unwrap();
@@ -179,7 +180,18 @@ fn start_builds_qemu_artifacts_and_both_sides_of_socket_links() {
             crate::catalog::ChrArch::Aarch64 => assert!(arguments.contains("pcie-root-port,id=link0bus")),
             crate::catalog::ChrArch::X86_64 => assert!(arguments.contains("virtio-net-pci,netdev=link0")),
         }
-        assert!(router_artifact_path(&run_dir, device.name(), QEMU_LOG_SUFFIX).exists());
+        let log = router_artifact_path(&run_dir, device.name(), QEMU_LOG_SUFFIX);
+        assert!(log.exists());
+        // The stand-in process exits immediately, long before the API retry deadline.
+        fs::write(&log, "warning\nfailed to initialize kvm: Permission denied\n").unwrap();
+        let error = timeout(Duration::from_secs(5), device.wait_for_client())
+            .await
+            .unwrap()
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains(device.name()));
+        assert!(error.contains("QEMU exited before API login"));
+        assert!(error.contains("failed to initialize kvm: Permission denied"));
         device.shutdown();
     }
 

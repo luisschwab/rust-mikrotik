@@ -29,6 +29,7 @@ use mikrotik_common::info_with_label;
 use mikrotik_types::target::Credentials;
 use mikrotik_types::target::DeviceTarget;
 use tokio::time::Instant;
+use tokio::time::sleep;
 
 use crate::BootstrapResponseAudit;
 use crate::DEFAULT_BOOT_TIMEOUT;
@@ -297,7 +298,7 @@ impl MikrotikD {
     /// available for inspection and normal cleanup.
     pub async fn power_cycle(&mut self) -> Result<()> {
         self.inner.power_cycle()?;
-        Self::wait_for_client(self.name(), self.api_socket().port()).await?;
+        self.wait_for_client().await?;
         Ok(())
     }
 
@@ -308,25 +309,50 @@ impl MikrotikD {
     }
 
     /// Wait until one router accepts API login and return a connected client.
-    pub(crate) async fn wait_for_client(router_name: &str, api_port: u16) -> Result<Client> {
-        let config = Self::client_config(router_name, api_port);
-
+    pub(crate) async fn wait_for_client(&mut self) -> Result<Client> {
+        let api_port = self.api_socket().port();
+        let config = Self::client_config(self.name(), api_port);
         let start = Instant::now();
         info_with_label!(
-            router_name,
+            self.name(),
             "Waiting for API readiness at localhost:{api_port}, this may take a while..."
         );
 
-        let client = Client::connect(config).await.map_err(|error| {
-            Error::Tool(format!(
-                "router {router_name} did not accept API login on localhost:{api_port} after {} seconds: {error}",
-                start.elapsed().as_secs()
-            ))
-        })?;
-
-        let elapsed = start.elapsed().as_secs();
-        info_with_label!(router_name, "API ready on localhost:{api_port} after {elapsed} seconds");
-        Ok(client)
+        // Keep one login retry budget while checking whether QEMU can still accept connections.
+        let login = Client::connect(config);
+        tokio::pin!(login);
+        loop {
+            match self.process_state()? {
+                GuestProcessState::Running => {}
+                GuestProcessState::Exited(status) => {
+                    let log = router_artifact_path(self.run_dir(), self.name(), QEMU_LOG_SUFFIX);
+                    let detail = fs::read_to_string(&log).map_or_else(
+                        |error| format!("cannot read QEMU log: {error}"),
+                        |text| text.lines().last().unwrap_or("empty QEMU log").to_owned(),
+                    );
+                    return Err(Error::Tool(format!(
+                        "router {}: QEMU exited before API login ({status}): {detail} (see {})",
+                        self.name(),
+                        log.display()
+                    )));
+                }
+                GuestProcessState::Stopped => {
+                    return Err(Error::Tool(format!("router {} stopped before API login", self.name())));
+                }
+            }
+            tokio::select! {
+                result = &mut login => {
+                    let elapsed = start.elapsed().as_secs();
+                    let router_name = self.name();
+                    let client = result.map_err(|error| Error::Tool(format!(
+                        "router {router_name} did not accept API login on localhost:{api_port} after {elapsed} seconds: {error}"
+                    )))?;
+                    info_with_label!(router_name, "API ready on localhost:{api_port} after {elapsed} seconds");
+                    return Ok(client);
+                }
+                () = sleep(Duration::from_millis(250)) => {}
+            }
+        }
     }
 
     /// Convert a linked `etherN` endpoint into a deterministic NIC index.

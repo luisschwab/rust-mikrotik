@@ -226,7 +226,7 @@ async fn boot(
         let guest = start(router, &[]);
         async move {
             let mut guest = guest?;
-            MikrotikD::wait_for_client(guest.name(), guest.api_socket().port()).await?;
+            guest.wait_for_client().await?;
             let applied = Box::pin(device_mode::activate_traffic_generation(&mut guest)).await?;
             guest.shutdown();
             Ok((router.index, applied))
@@ -241,7 +241,7 @@ async fn boot(
         let applied = activated.get(&router.index).copied().unwrap_or_default();
         async move {
             let mut device = guest?;
-            let mut client = MikrotikD::wait_for_client(device.name(), device.api_socket().port()).await?;
+            let mut client = device.wait_for_client().await?;
             device.traffic_generation_update_applied = applied;
             if !linked && needs_activation(router) {
                 device.traffic_generation_update_applied =

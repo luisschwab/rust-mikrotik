@@ -79,9 +79,14 @@ jobs:
             - name: Install CHR Runtime Tools
               run: |
                   sudo apt update
-                  sudo apt install -y acl qemu-system-x86 qemu-utils
+                  sudo apt install -y qemu-system-x86 qemu-utils
                   if [[ -c /dev/kvm ]]; then
-                      sudo setfacl -m "u:$(id -u):rw" /dev/kvm
+                      # KVM change events can reset device permissions between guest launches.
+                      printf 'KERNEL=="kvm", GROUP:="%s", MODE:="0660"\n' "$(id -gn)" |
+                          sudo tee /etc/udev/rules.d/99-runner-kvm.rules
+                      sudo udevadm control --reload-rules
+                      sudo udevadm trigger --action=change --settle /sys/class/misc/kvm
+                      [[ -r /dev/kvm && -w /dev/kvm ]]
                   else
                       echo "::warning::KVM unavailable, QEMU will use software emulation"
                   fi
